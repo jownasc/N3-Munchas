@@ -36,12 +36,21 @@ function clampInt(value, min, max, fallback) {
   return Math.min(max, Math.max(min, Math.round(n)));
 }
 
+const ICONES = ['⚔️', '🧙', '🗡️', '🔮', '🛡️', '🏹', '✨', '🐉', '👑', '🪄'];
+const SEX_ICONS = { f: '♀️', m: '♂️' };
+
 function sanitizePlayer(raw, index) {
   if (!raw || typeof raw !== 'object') return null;
   const id = raw.id != null && String(raw.id).trim() ? String(raw.id).trim().slice(0, 64) : `p${index + 1}`;
   const nome = String(raw.nome ?? '').trim().slice(0, 24) || `Jogador ${index + 1}`;
-  const icone = String(raw.icone ?? '').slice(0, 16) || '⚔️';
   const sexo = raw.sexo === 'f' || raw.sexo === 'm' ? raw.sexo : '';
+  let icone = String(raw.icone ?? '').slice(0, 16) || '⚔️';
+  // Migração: ♀️/♂️ eram usados como ícone principal; agora o sexo é um ícone extra
+  let sexoFinal = sexo;
+  if (icone === SEX_ICONS.f || icone === SEX_ICONS.m) {
+    if (!sexoFinal) sexoFinal = icone === SEX_ICONS.f ? 'f' : 'm';
+    icone = ICONES[index % ICONES.length];
+  }
   const cor = CORES.includes(raw.cor) ? raw.cor : CORES[index % CORES.length];
   return {
     id,
@@ -49,7 +58,7 @@ function sanitizePlayer(raw, index) {
     level: clampInt(raw.level, 0, 99, 1),
     forca: clampInt(raw.forca, 0, 99, 1),
     icone,
-    sexo,
+    sexo: sexoFinal,
     cor,
   };
 }

@@ -18,10 +18,10 @@ Em mesas grandes (4 a 8 jogadores), anotar Level e Força no papel ou em apps ge
   - Força: terracota suave (`#c98474`).
   - Total: verde-oliva suave (`#93b36e`).
   - Botões: `−` com contorno vermelho, `+` com contorno verde.
-  - **Cor do jogador (8 opções):** Violeta, Ciano, Rosa, Lima, Magenta, Turquesa, Índigo e Pérola — escolhidas para não competir com as cores semânticas do texto. A cor é aplicada como **fundo tingido** do card/linha e **contorno das KPIs** (grade, foco e ranking); os números continuam com as cores de Level/Força/Total. Jogadores novos recebem automaticamente a primeira cor e o primeiro ícone livres.
+  - **Cor do jogador (8 opções):** Violeta, Ciano, Rosa, Lima, Magenta, Turquesa, Índigo e Pérola — escolhidas para não competir com as cores semânticas do texto. A cor é aplicada em **tons suaves** (misturada ao fundo escuro): fundo tingido do card/linha, barra lateral e contorno das KPIs (grade, foco e ranking); os números continuam com as cores de Level/Força/Total. Jogadores novos recebem automaticamente a primeira cor e o primeiro ícone livres.
 - **Sem KPIs, sem gráficos, sem excesso de cores** — foco em leitura à distância e toque rápido.
 - **Tamanho real de tela:** `100dvh`, `viewport-fit=cover` e safe-area insets para iOS/Android.
-- **Ícones e sexo:** 10 classes customizáveis (Guerreiro, Mago, Odalisca etc.) usando emojis como fallback; podem ser trocados por SVG/upload no futuro. O campo **Sexo** (Feminino/Masculino) funciona como atalho: aplica o ícone padrão ♀️/♂️, e a pessoa ainda pode escolher outro ícone da lista (tocar no sexo já marcado desmarca).
+- **Ícones e sexo:** 10 classes customizáveis (Guerreiro, Mago, Odalisca etc.) usando emojis como fallback; podem ser trocados por SVG/upload no futuro. O campo **Sexo** (Feminino/Masculino) é um **ícone extra**: ♀️/♂️ aparece ao lado do jogador na tela principal (e na Tela 2, lista de outros e ranking) sem substituir o ícone principal escolhido da lista; tocar no sexo já marcado desmarca.
 
 ## Decisões técnicas
 
@@ -85,17 +85,17 @@ Observações:
 
 - `server-config.json` nunca é guardado no cache do Service Worker: a troca de endereço vale na próxima abertura do app com internet.
 - Sem túnel, dá para sincronizar abrindo `http://IP_LOCAL:3000` em cada celular; o link do Pages continua servindo de PWA local/offline.
-- Ao trocar a `public/` (HTML/CSS/JS), incremente a constante `CACHE` em `public/sw.js` (ex.: `n3-munchas-v3`) para que quem já tem o app instalado receba a atualização.
+- Ao trocar a `public/` (HTML/CSS/JS), incremente a constante `CACHE` em `public/sw.js` (ex.: `n3-munchas-v4`) para que quem já tem o app instalado receba a atualização.
 
 ## Funcionalidades
 
 - Grade com 4 ou 8 espaços (o modo 8 é ativado automaticamente ao passar de 4 jogadores).
 - Ajuste de Level e Força com `−`/`+` (mínimo 0, máximo 99).
 - Ranking e lista de "outros jogadores" ordenados por **Level DESC, Força DESC**.
-- **Ranking como configuração de jogadores:** toque em uma linha do ranking para editar **Nome**, **Sexo** (atalho para o ícone padrão ♀️/♂️), **Cor base** (8 cores), **Ícone** (12 opções: 2 de sexo + 10 classes) ou **Deletar** com confirmação. “+ Jogador” também adiciona direto pelo ranking.
+- **Ranking como configuração de jogadores:** toque em uma linha do ranking para editar **Nome**, **Sexo** (ícone extra ♀️/♂️ exibido ao lado do jogador na tela principal), **Cor base** (8 cores), **Ícone** (10 classes) ou **Deletar** com confirmação. “+ Jogador” também adiciona direto pelo ranking.
 - A mesma configuração completa também abre pelo lápis (✎) da Tela 2.
-- Identificação à distância: cor do jogador no fundo do card/linha e no contorno das KPIs, sem alterar as cores semânticas dos números.
-- Estados antigos (localStorage/servidor sem `cor`/`sexo`) são migrados ao carregar: cores distintas por posição e sexo vazio.
+- Identificação à distância: cor do jogador em tons suaves no fundo do card/linha, na barra lateral e no contorno das KPIs, sem alterar as cores semânticas dos números.
+- Estados antigos são migrados ao carregar: jogadores sem `cor`/`sexo` ganham cores distintas por posição; ícones ♀️/♂️ antigos viram sexo + ícone de classe.
 - Estado salvo no `localStorage` como fallback offline; ao conectar, o estado do servidor é a fonte da verdade.
 - Reconexão automática a cada 2 segundos e indicador de status (online/conectando/offline).
 - Mantém a tela do celular acesa enquanto o app está visível (Screen Wake Lock; requer HTTPS ou localhost).
