@@ -58,7 +58,7 @@ Ordem de prioridade para escolher o servidor WebSocket:
 4. **Nenhum dos anteriores** — o app funciona como **PWA local** (estado no `localStorage`), sem sincronização.
 
 - **Limitação de HTTPS:** navegadores bloqueiam `ws://` a partir de páginas `https://` (mixed content). Por isso o campo do Pages precisa ser `wss://` (túnel); um `192.168.x.x:3000` só funciona se a página for aberta em `http://`.
-- **Service Worker/offline:** só é registrado em `localhost` ou HTTPS. Em `http://IP_LOCAL:3000` o app funciona online com sincronização, porém sem cache offline nem instalação como PWA.
+- **Service Worker/offline:** só é registrado em `localhost` ou HTTPS. Em `http://IP_LOCAL:3000` o app funciona online com sincronização, porém sem cache offline nem instalação como PWA. O mesmo vale para manter a tela acesa (Screen Wake Lock): funciona no GitHub Pages/localhost, não em `http://IP_LOCAL:3000`.
 
 ## Usar o link do GitHub Pages com o servidor do notebook
 
@@ -94,6 +94,7 @@ Observações:
 - Edição de nome e ícone (10 opções) e remoção com confirmação na Tela 2.
 - Estado salvo no `localStorage` como fallback offline; ao conectar, o estado do servidor é a fonte da verdade.
 - Reconexão automática a cada 2 segundos e indicador de status (online/conectando/offline).
+- Mantém a tela do celular acesa enquanto o app está visível (Screen Wake Lock; requer HTTPS ou localhost).
 - No GitHub Pages, descobre o servidor publicado em `public/server-config.json` e, sem servidor, funciona como PWA local.
 
 ## Estrutura do projeto

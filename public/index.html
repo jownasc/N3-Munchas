@@ -890,6 +890,54 @@ function showToast(msg) {
   toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
 }
 
+// ---------- Manter a tela acesa (Screen Wake Lock) ----------
+let wakeLock = null;
+let wakeLockPending = false;
+
+function wakeLockSupported() {
+  return 'wakeLock' in navigator && typeof navigator.wakeLock.request === 'function';
+}
+
+async function acquireWakeLock() {
+  if (!wakeLockSupported() || wakeLock || wakeLockPending) return;
+  if (document.visibilityState !== 'visible') return;
+  wakeLockPending = true;
+  try {
+    const lock = await navigator.wakeLock.request('screen');
+    wakeLock = lock;
+    lock.addEventListener('release', () => {
+      if (wakeLock === lock) wakeLock = null;
+      // Se o sistema soltou o lock com a página ainda visível, tenta de novo
+      if (document.visibilityState === 'visible') setTimeout(acquireWakeLock, 1000);
+    });
+  } catch (e) {
+    // Sem permissão ou contexto inseguro (ex.: http://IP:3000): tenta no primeiro toque
+    wakeLock = null;
+  } finally {
+    wakeLockPending = false;
+  }
+}
+
+function initWakeLock() {
+  if (!wakeLockSupported()) return; // só existe em HTTPS ou localhost
+  acquireWakeLock();
+  // O navegador solta o lock ao esconder a página; readquire ao voltar para o app
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') acquireWakeLock();
+  });
+  // Alguns navegadores só concedem o lock depois de uma interação do usuário
+  const retry = () => {
+    acquireWakeLock().then(() => {
+      if (wakeLock) {
+        document.removeEventListener('pointerdown', retry, true);
+        document.removeEventListener('keydown', retry, true);
+      }
+    });
+  };
+  document.addEventListener('pointerdown', retry, true);
+  document.addEventListener('keydown', retry, true);
+}
+
 // ---------- Eventos ----------
 function activateOnKey(container, handler) {
   container.addEventListener('keydown', (e) => {
@@ -969,6 +1017,7 @@ function init() {
   });
 
   renderAll();
+  initWakeLock();
 
   // No GitHub Pages, descobre o servidor publicado em server-config.json antes de conectar.
   // Se estiver offline ou sem servidor configurado, segue como PWA local.

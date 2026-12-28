@@ -1,4 +1,4 @@
-const CACHE = 'n3-munchas-v1';
+const CACHE = 'n3-munchas-v2';
 // Caminhos relativos funcionam tanto em http://localhost:3000/ quanto em GitHub Pages (/N3-Munchas/)
 const ASSETS = [
   './',
