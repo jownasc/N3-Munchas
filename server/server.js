@@ -11,23 +11,38 @@ const wss = new WebSocket.Server({ server });
 const PORT = Number(process.env.PORT) || 3000;
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 const MAX_PLAYERS = 8;
+const MAX_LEVEL = 10;
+const MAX_HISTORY = 50;
 const ORDER = 'level_forca';
 // Mesma paleta do frontend (public/index.html). Usada para validar e dar fallback à cor.
 const CORES = ['violeta', 'ciano', 'rosa', 'lima', 'magenta', 'turquesa', 'indigo', 'perola'];
+const ICONES = ['⚔️', '🧙', '🗡️', '🔮', '🛡️', '🏹', '✨', '🐉', '👑', '🪄'];
+const SEX_ICONS = { f: '♀️', m: '♂️' };
 
+// Elenco fixo de 8 jogadores: os 4 primeiros começam habilitados e os demais desabilitados.
 function createDefaultPlayers() {
-  return [
-    { id: 'p1', nome: 'Jogador 1', level: 3, forca: 5, icone: '⚔️', sexo: '', cor: 'violeta' },
-    { id: 'p2', nome: 'Jogador 2', level: 2, forca: 4, icone: '🧙', sexo: '', cor: 'ciano' },
-    { id: 'p3', nome: 'Jogador 3', level: 1, forca: 3, icone: '🗡️', sexo: '', cor: 'rosa' },
-    { id: 'p4', nome: 'Jogador 4', level: 3, forca: 2, icone: '🔮', sexo: '', cor: 'lima' },
+  const base = [
+    [3, 5], [2, 4], [1, 3], [3, 2], [0, 0], [0, 0], [0, 0], [0, 0],
   ];
+  return base.map(([level, forca], i) => ({
+    id: `p${i + 1}`,
+    nome: `Jogador ${i + 1}`,
+    level,
+    forca,
+    icone: ICONES[i],
+    sexo: '',
+    cor: CORES[i],
+    ativo: i < 4,
+    coroa: false,
+  }));
 }
 
 // Estado compartilhado em memória (fonte da verdade enquanto o servidor está de pé)
 let state = {
   players: createDefaultPlayers(),
   order: ORDER,
+  rodada: 1,
+  historico: [],
 };
 
 function clampInt(value, min, max, fallback) {
@@ -35,9 +50,6 @@ function clampInt(value, min, max, fallback) {
   if (!Number.isFinite(n)) return fallback;
   return Math.min(max, Math.max(min, Math.round(n)));
 }
-
-const ICONES = ['⚔️', '🧙', '🗡️', '🔮', '🛡️', '🏹', '✨', '🐉', '👑', '🪄'];
-const SEX_ICONS = { f: '♀️', m: '♂️' };
 
 function sanitizePlayer(raw, index) {
   if (!raw || typeof raw !== 'object') return null;
@@ -52,14 +64,18 @@ function sanitizePlayer(raw, index) {
     icone = ICONES[index % ICONES.length];
   }
   const cor = CORES.includes(raw.cor) ? raw.cor : CORES[index % CORES.length];
+  const level = clampInt(raw.level, 0, MAX_LEVEL, 1);
   return {
     id,
     nome,
-    level: clampInt(raw.level, 0, 99, 1),
+    level,
     forca: clampInt(raw.forca, 0, 99, 1),
     icone,
     sexo: sexoFinal,
     cor,
+    ativo: raw.ativo !== false,
+    // Level 10 é a vitória da rodada: garante a coroa mesmo vindo de um cliente antigo
+    coroa: raw.coroa === true || level >= MAX_LEVEL,
   };
 }
 
@@ -77,6 +93,63 @@ function sanitizePlayers(rawPlayers) {
     players.push(player);
   }
   return players;
+}
+
+function sanitizeSnapshotPlayer(raw, index) {
+  if (!raw || typeof raw !== 'object') return null;
+  const sexo = raw.sexo === 'f' || raw.sexo === 'm' ? raw.sexo : '';
+  let icone = String(raw.icone ?? '⚔️').slice(0, 16) || '⚔️';
+  let sexoFinal = sexo;
+  if (icone === SEX_ICONS.f || icone === SEX_ICONS.m) {
+    if (!sexoFinal) sexoFinal = icone === SEX_ICONS.f ? 'f' : 'm';
+    icone = ICONES[index % ICONES.length];
+  }
+  const level = clampInt(raw.level, 0, MAX_LEVEL, 0);
+  const forca = clampInt(raw.forca, 0, 99, 0);
+  return {
+    id: raw.id != null && String(raw.id).trim() ? String(raw.id).trim().slice(0, 64) : `p${index + 1}`,
+    nome: String(raw.nome ?? '').trim().slice(0, 24) || `Jogador ${index + 1}`,
+    icone,
+    sexo: sexoFinal,
+    cor: CORES.includes(raw.cor) ? raw.cor : CORES[index % CORES.length],
+    level,
+    forca,
+    total: level + forca,
+    coroa: raw.coroa === true,
+  };
+}
+
+function sanitizeSnapshot(raw, index) {
+  if (!raw || typeof raw !== 'object') return null;
+  const jogadores = [];
+  const jogadoresRaw = Array.isArray(raw.jogadores) ? raw.jogadores : [];
+  for (let i = 0; i < jogadoresRaw.length && jogadores.length < MAX_PLAYERS; i++) {
+    const jogador = sanitizeSnapshotPlayer(jogadoresRaw[i], jogadores.length);
+    if (jogador) jogadores.push(jogador);
+  }
+  const vencedores = [];
+  const vencedoresRaw = Array.isArray(raw.vencedores) ? raw.vencedores : [];
+  for (let i = 0; i < vencedoresRaw.length && vencedores.length < MAX_PLAYERS; i++) {
+    const v = sanitizeSnapshotPlayer(vencedoresRaw[i], vencedores.length);
+    if (v) vencedores.push({ id: v.id, nome: v.nome, icone: v.icone, sexo: v.sexo, cor: v.cor });
+  }
+  return {
+    numero: clampInt(raw.numero, 1, 9999, index + 1),
+    salvoEm: typeof raw.salvoEm === 'string' ? raw.salvoEm.slice(0, 40) : '',
+    vencedores,
+    jogadores,
+  };
+}
+
+function sanitizeHistory(raw) {
+  if (!Array.isArray(raw)) return null;
+  const out = [];
+  const recent = raw.slice(-MAX_HISTORY);
+  for (let i = 0; i < recent.length; i++) {
+    const snap = sanitizeSnapshot(recent[i], i);
+    if (snap) out.push(snap);
+  }
+  return out;
 }
 
 function broadcastState() {
@@ -111,7 +184,16 @@ wss.on('connection', (ws) => {
     const players = sanitizePlayers(data.payload.players);
     if (!players) return;
 
-    state = { players, order: ORDER };
+    const rodada = data.payload.rodada === undefined
+      ? state.rodada
+      : clampInt(data.payload.rodada, 1, 9999, state.rodada);
+    let historico = state.historico;
+    if (data.payload.historico !== undefined) {
+      const sanitized = sanitizeHistory(data.payload.historico);
+      if (sanitized) historico = sanitized;
+    }
+
+    state = { players, order: ORDER, rodada, historico };
     broadcastState();
   });
 

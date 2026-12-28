@@ -43,13 +43,25 @@
     outline: 2px solid var(--lvl-low); outline-offset: 2px;
   }
   .nm-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  /* Ícone extra de sexo (♀️/♂️), exibido junto ao nome/ícone do jogador */
+  /* Dois ícones juntos: o ícone escolhido no quadrado e o selo de sexo (♀️/♂️) no canto */
+  .ic-wrap { position: relative; display: inline-grid; place-items: center; flex-shrink: 0; }
   .sex-tag {
-    flex-shrink: 0; display: inline-grid; place-items: center;
-    font-size: 11px; line-height: 1; padding: 2px 4px; border-radius: 5px;
-    background: var(--pc-soft, var(--surface-2)); border: 1px solid var(--pc-bd, var(--border));
+    position: absolute; right: -5px; bottom: -5px; z-index: 2;
+    display: inline-grid; place-items: center; pointer-events: none;
+    font-size: 10px; line-height: 1; padding: 1px 2px; border-radius: 5px;
+    background: var(--surface); border: 1px solid var(--pc-bd, var(--border));
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .55);
   }
   .sex-tag[hidden] { display: none; }
+  .crown {
+    flex-shrink: 0; display: inline-block; font-size: 12px; line-height: 1;
+    filter: drop-shadow(0 0 4px rgba(212, 166, 74, .75));
+    animation: crownGlow 1.8s ease-in-out infinite;
+  }
+  .crown[hidden] { display: none; }
+  @keyframes crownGlow {
+    50% { transform: translateY(-1px) scale(1.08); filter: drop-shadow(0 0 7px rgba(212, 166, 74, .95)); }
+  }
   .screen { display: none; flex: 1; min-height: 0; flex-direction: column; }
   .screen.active { display: flex; }
 
@@ -92,13 +104,13 @@
   }
   .slot:active { transform: scale(.975); filter: brightness(1.22); border-color: var(--pc-bar, #4a4f57); }
   .slot.empty { background: var(--surface); border-color: var(--border); border-style: dashed; opacity: .5; }
-  .slot .top { display: flex; align-items: center; gap: 4px; flex-shrink: 0; min-width: 0; }
+  .slot .top { display: flex; align-items: center; gap: 5px; flex-shrink: 0; min-width: 0; }
   .slot .ic {
     width: 24px; height: 24px; background: var(--pc-soft, var(--surface-2));
     border: 1px solid var(--pc-bd, var(--border)); border-radius: 5px;
     display: grid; place-items: center; font-size: 13px; flex-shrink: 0;
   }
-  .slot .nm { flex: 1; min-width: 0; font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .slot .nm { flex: 1; min-width: 0; display: flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 700; }
 
   .slot .kpi { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 2px; min-height: 0; padding-top: 4px; align-items: stretch; }
   .slot .kpi-item {
@@ -115,8 +127,10 @@
 
   .grid.mode-8 .slot { padding: 4px 5px; }
   .grid.mode-8 .slot .ic { width: 18px; height: 18px; font-size: 10px; }
-  .grid.mode-8 .slot .nm { font-size: 10px; }
-  .grid.mode-8 .sex-tag { font-size: 9px; padding: 1px 3px; }
+  .grid.mode-8 .slot .nm { font-size: 10px; gap: 2px; }
+  .grid.mode-8 .slot .top { gap: 4px; }
+  .grid.mode-8 .slot .sex-tag { font-size: 8px; padding: 0 2px; right: -3px; bottom: -3px; border-radius: 4px; }
+  .grid.mode-8 .slot .crown { font-size: 9px; }
   .grid.mode-8 .slot .kpi { gap: 2px; padding-top: 3px; }
   .grid.mode-8 .slot .kpi-item .lbl { font-size: 7px; }
   .grid.mode-8 .slot .kpi-item.lv .val, .grid.mode-8 .slot .kpi-item.f .val { font-size: clamp(17px, 6vw, 25px); }
@@ -130,8 +144,9 @@
   .active-header .back { background: none; border: none; color: var(--text); font-size: 18px; padding: 2px 6px; border-radius: 6px; transition: transform .08s, background .12s; }
   .active-header .back:active { transform: scale(.9); background: var(--surface-2); }
   .active-header .ic { width: 30px; height: 30px; background: var(--pc-soft, var(--surface-2)); border: 1px solid var(--pc-bd, var(--border)); border-radius: 6px; display: grid; place-items: center; font-size: 15px; flex-shrink: 0; }
-  .active-header .nm { flex: 1; min-width: 0; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .active-header .sex-tag { font-size: 13px; padding: 3px 5px; }
+  .active-header .nm { flex: 1; min-width: 0; display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 700; }
+  .active-header .sex-tag { font-size: 12px; padding: 1px 3px; right: -5px; bottom: -5px; }
+  .active-header .crown { font-size: 16px; }
   .hdr-btn {
     width: 32px; height: 32px; border-radius: 6px; flex-shrink: 0;
     background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
@@ -175,6 +190,7 @@
   .row:active { filter: brightness(1.25); }
   .row .ic { width: 22px; height: 22px; background: var(--pc-soft, var(--surface-2)); border: 1px solid var(--pc-bd, var(--border)); border-radius: 4px; display: grid; place-items: center; font-size: 12px; }
   .row .nm { display: flex; align-items: center; gap: 4px; min-width: 0; font-weight: 700; font-size: 13px; }
+  .row .crown { font-size: 11px; }
   .row .st { font-size: clamp(16px, 5vw, 20px); font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; }
   .row .tt { font-size: clamp(20px, 6vw, 26px); font-weight: 800; text-align: right; color: var(--total); font-variant-numeric: tabular-nums; }
   .empty-note { padding: 14px 8px; font-size: 12px; color: var(--muted); text-align: center; }
@@ -192,19 +208,21 @@
   .t3-top .add:active { transform: scale(.94); filter: brightness(1.35); }
   .ranking { flex: 1; overflow-y: auto; padding: 2px; -webkit-overflow-scrolling: touch; }
   .rank-row {
-    display: grid; grid-template-columns: 22px 28px minmax(0, 1fr) 38px 38px 44px 18px;
+    display: grid; grid-template-columns: 22px 28px minmax(0, 1fr) 34px 34px 40px 40px;
     align-items: center; gap: 4px;
     background: var(--pc-row, var(--surface)); border-radius: 6px; padding: 6px 6px 6px 9px;
     margin-bottom: 2px; border: 1px solid var(--pc-bd, var(--border));
     box-shadow: inset 3px 0 0 var(--pc-bar, transparent);
     cursor: pointer; -webkit-user-select: none; user-select: none;
-    transition: transform .08s, filter .08s;
+    transition: transform .08s, filter .08s, opacity .12s;
     -webkit-tap-highlight-color: transparent;
   }
   .rank-row:active { transform: scale(.99); filter: brightness(1.22); }
+  .rank-row.disabled { opacity: .55; }
   .rank-pos { font-size: 10px; color: var(--muted); font-weight: 700; text-align: center; }
   .rank-row .ic { width: 26px; height: 26px; background: var(--pc-soft, var(--surface-2)); border: 1px solid var(--pc-bd, var(--border)); border-radius: 5px; display: grid; place-items: center; font-size: 13px; }
   .rank-row .nm { display: flex; align-items: center; gap: 4px; min-width: 0; font-weight: 700; font-size: 13px; }
+  .rank-row .crown { font-size: 11px; }
   .rank-row .st, .rank-row .tt {
     display: flex; align-items: center; justify-content: center; min-height: 30px;
     border: 1px solid var(--pc-bd, var(--border)); background: var(--pc-soft, var(--surface-2));
@@ -212,7 +230,50 @@
   }
   .rank-row .st { font-size: clamp(15px, 4.6vw, 19px); }
   .rank-row .tt { color: var(--total); font-size: clamp(18px, 5.6vw, 24px); }
-  .rank-row .edit-ic { font-size: 11px; color: var(--muted); text-align: center; }
+  .toggle-btn {
+    width: 38px; height: 28px; border-radius: 6px; font-size: 9px; font-weight: 800; letter-spacing: .4px;
+    background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+    display: grid; place-items: center; transition: transform .08s, filter .08s;
+  }
+  .toggle-btn.on { background: #24352b; color: var(--total); border-color: #335040; }
+  .toggle-btn:active { transform: scale(.93); filter: brightness(1.2); }
+  .rank-sep {
+    font-size: 9px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted);
+    font-weight: 700; padding: 10px 6px 5px;
+  }
+
+  /* Histórico de rodadas salvas (snapshots) */
+  .history { margin: 10px 2px 18px; }
+  .history-title {
+    font-size: 10px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted);
+    font-weight: 700; padding: 4px 6px 6px;
+  }
+  .hist-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    margin-bottom: 6px; overflow: hidden;
+  }
+  .hist-card summary {
+    list-style: none; cursor: pointer; padding: 8px 10px;
+    display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 8px; align-items: center;
+    -webkit-user-select: none; user-select: none;
+  }
+  .hist-card summary::-webkit-details-marker { display: none; }
+  .hist-card summary:active { filter: brightness(1.25); }
+  .hist-round { font-size: 12px; font-weight: 800; }
+  .hist-winner {
+    font-size: 12px; font-weight: 700; color: var(--lvl-mid); text-align: right;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .hist-date { grid-column: 1 / span 2; font-size: 10px; color: var(--muted); }
+  .hist-body { border-top: 1px solid var(--border); padding: 6px 8px; display: flex; flex-direction: column; gap: 4px; }
+  .hist-line { display: grid; grid-template-columns: 24px minmax(0, 1fr) 28px 28px 32px; gap: 4px; align-items: center; font-size: 12px; }
+  .hist-line .ic { width: 20px; height: 20px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px; display: grid; place-items: center; font-size: 10px; }
+  .hist-line .sex-tag { font-size: 8px; padding: 0 2px; right: -4px; bottom: -4px; border-radius: 4px; }
+  .hist-line .hn { display: flex; align-items: center; gap: 3px; min-width: 0; font-weight: 700; }
+  .hist-line .crown { font-size: 10px; }
+  .hist-line .hs { text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .hist-line .ht { text-align: right; font-weight: 800; color: var(--total); font-variant-numeric: tabular-nums; }
+  .hist-empty { font-size: 11.5px; line-height: 1.45; color: var(--muted); padding: 6px 4px; }
 
   /* ---------- Modais e avisos ---------- */
   .overlay {
@@ -283,6 +344,83 @@
   .icon-opt.selected { border-color: var(--total); background: #24352b; }
   .confirm-text { font-size: 13px; line-height: 1.5; color: var(--muted); }
 
+  /* ---------- Vitória no Level 10: faixa persistente + animação de coroa ---------- */
+  .win-banner {
+    display: flex; align-items: center; gap: 6px; padding: 5px 8px;
+    background: #302812; border-bottom: 1px solid #5c4a1d; color: #f0c96a; flex-shrink: 0;
+  }
+  .win-banner[hidden] { display: none; }
+  .win-banner .wb-text {
+    flex: 1; min-width: 0; font-size: 11.5px; font-weight: 700;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .win-banner .wb-btn {
+    flex-shrink: 0; background: #4a3b14; color: #ffe08a; border: 1px solid #7a6124;
+    border-radius: 6px; font-size: 10.5px; font-weight: 800; padding: 5px 8px; white-space: nowrap;
+    transition: transform .08s, filter .08s;
+  }
+  .win-banner .wb-btn:active { transform: scale(.94); filter: brightness(1.2); }
+
+  .win-layer {
+    position: fixed; inset: 0; z-index: 60;
+    display: flex; align-items: center; justify-content: center;
+    padding: 18px; background: rgba(6, 6, 9, .86); backdrop-filter: blur(4px);
+    overflow: hidden;
+  }
+  .win-layer[hidden] { display: none; }
+  .win-glow {
+    position: absolute; width: 340px; height: 340px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 166, 74, .34) 0%, rgba(212, 166, 74, .10) 45%, transparent 70%);
+    animation: winGlow 2.2s ease-in-out infinite; pointer-events: none;
+  }
+  @keyframes winGlow { 50% { transform: scale(1.18); opacity: .75; } }
+  .win-card {
+    position: relative; width: 100%; max-width: 340px;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    background: linear-gradient(180deg, #221d11 0%, var(--surface) 55%);
+    border: 1px solid #5c4a1d; border-radius: 18px;
+    padding: 22px 16px 16px;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, .65), 0 0 0 1px rgba(240, 201, 106, .08);
+    animation: winPop .5s cubic-bezier(.2, 1.35, .4, 1) both;
+  }
+  @keyframes winPop {
+    from { transform: scale(.7) translateY(24px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+  .win-crown {
+    font-size: clamp(78px, 26vw, 112px); line-height: 1.05;
+    animation: crownFloat 1.6s ease-in-out infinite;
+    filter: drop-shadow(0 0 22px rgba(212, 166, 74, .85));
+  }
+  @keyframes crownFloat {
+    0%, 100% { transform: translateY(0) rotate(-6deg) scale(1); }
+    50% { transform: translateY(-10px) rotate(6deg) scale(1.08); }
+  }
+  .win-card h1 {
+    font-size: clamp(24px, 7.6vw, 32px); line-height: 1.15; font-weight: 800;
+    margin-top: 4px; color: #ffe08a; overflow-wrap: anywhere; text-wrap: balance;
+  }
+  .win-sub { margin-top: 6px; font-size: 13px; color: #d9cba4; line-height: 1.4; }
+  .win-actions { display: flex; flex-direction: column; gap: 8px; width: 100%; margin-top: 18px; }
+  .win-actions button {
+    min-height: 46px; border-radius: 9px; font-size: 14px; font-weight: 800;
+    transition: transform .08s, filter .08s;
+  }
+  .win-actions button:active { transform: scale(.97); filter: brightness(1.2); }
+  .win-btn-primary { background: #4a3b14; color: #ffe08a; border: 1px solid #7a6124; }
+  .win-btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  .win-confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: 18px; }
+  .win-confetti span {
+    position: absolute; top: -12px; width: 7px; height: 11px; border-radius: 2px;
+    background: var(--c, #f0c96a); left: var(--l, 50%);
+    animation: confettiFall var(--s, 2.4s) linear var(--d, 0s) infinite;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(-10px) rotate(0deg); opacity: 0; }
+    8% { opacity: 1; }
+    100% { transform: translateY(370px) rotate(540deg); opacity: 0; }
+  }
+
   .toast {
     position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom));
     transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
@@ -296,6 +434,11 @@
 </head>
 <body>
 
+<div id="winBanner" class="win-banner" hidden>
+  <span class="wb-text" id="winBannerText">👑 Vencedor da rodada!</span>
+  <button id="btnWinBannerReset" class="wb-btn" type="button">Salvar e resetar</button>
+</div>
+
 <section id="t1" class="screen active">
   <div class="t1-top">
     <div class="t1-title">
@@ -305,7 +448,6 @@
     <div class="actions">
       <button id="btnSettings" class="icon-btn" aria-label="Configurar servidor" title="Configurar servidor">⚙</button>
       <button id="btnMode" title="Alternar entre 4 e 8 espaços">Modo 8</button>
-      <button id="btnAdd" class="add">+ Jogador</button>
       <button id="btnRanking">Ranking</button>
     </div>
   </div>
@@ -315,11 +457,12 @@
 <section id="t2" class="screen">
   <div class="active-header">
     <button class="back" id="btnBack2" aria-label="Voltar para jogadores">←</button>
-    <div class="ic" id="a-ic">⚔️</div>
-    <div class="nm" id="a-nm">Jogador</div>
-    <span class="sex-tag" id="a-sex" hidden></span>
+    <div class="ic-wrap">
+      <div class="ic"><span id="a-ic">⚔️</span></div>
+      <span class="sex-tag" id="a-sex" hidden></span>
+    </div>
+    <div class="nm"><span class="nm-text" id="a-nm">Jogador</span><span class="crown" id="a-crown" hidden role="img" aria-label="Vencedor da rodada" title="Vencedor da rodada">👑</span></div>
     <button class="hdr-btn" id="btnEdit" aria-label="Configurar jogador" title="Configurar jogador">✎</button>
-    <button class="hdr-btn danger" id="btnRemove" aria-label="Remover jogador" title="Remover jogador">🗑</button>
   </div>
   <div class="kpi-main">
     <div class="kpi-col">
@@ -347,8 +490,7 @@
 <section id="t3" class="screen">
   <div class="t3-top">
     <button class="back" id="btnBack3" aria-label="Voltar para jogadores">←</button>
-    <span class="title">Ranking — toque para configurar</span>
-    <button id="btnAddRanking" class="add" title="Adicionar jogador">+ Jogador</button>
+    <span class="title">Ranking — toque para configurar · ON/OFF habilita</span>
   </div>
   <div class="ranking" id="ranking"></div>
 </section>
@@ -389,13 +531,13 @@
         <button type="button" class="seg-btn" data-sexo="f" aria-pressed="false"><span class="sym">♀️</span> Feminino</button>
         <button type="button" class="seg-btn" data-sexo="m" aria-pressed="false"><span class="sym">♂️</span> Masculino</button>
       </div>
-      <p class="hint small" style="margin:6px 0 12px">O ícone ♀️/♂️ é extra: aparece ao lado do jogador na tela principal, sem substituir o ícone escolhido abaixo.</p>
+      <p class="hint small" style="margin:6px 0 12px">O ícone ♀️/♂️ vira um selo no canto do ícone escolhido: os dois aparecem juntos, sem substituir o ícone abaixo.</p>
       <div class="field-label" id="corLabel">Cor</div>
       <div id="colorPicker" class="color-picker" role="group" aria-labelledby="corLabel"></div>
       <div class="field-label" id="iconeLabel" style="margin-top:12px">Ícone</div>
       <div id="iconPicker" class="icon-picker" role="group" aria-labelledby="iconeLabel"></div>
       <div class="sheet-actions">
-        <button id="btnEditDelete" class="btn-danger">Deletar</button>
+        <button id="btnEditToggle" class="btn-ghost">Desabilitar</button>
         <button id="btnEditCancel" class="btn-ghost">Cancelar</button>
         <button id="btnEditSave" class="btn-primary">Salvar</button>
       </div>
@@ -403,19 +545,45 @@
   </div>
 </div>
 
-<!-- Confirmar remoção -->
+<!-- Confirmação (salvar e resetar rodada) -->
 <div class="overlay" id="modalConfirm" hidden>
   <div class="sheet" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmText">
     <div class="sheet-head">
-      <h2 id="confirmTitle">Remover jogador?</h2>
+      <h2 id="confirmTitle">Confirmar?</h2>
       <button class="sheet-close" data-close aria-label="Fechar">✕</button>
     </div>
     <div class="sheet-body">
       <p id="confirmText" class="confirm-text"></p>
       <div class="sheet-actions">
         <button id="btnConfirmCancel" class="btn-ghost">Cancelar</button>
-        <button id="btnConfirmOk" class="btn-danger">Remover</button>
+        <button id="btnConfirmOk" class="btn-primary">Confirmar</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- Animação de vitória no Level 10 -->
+<div id="winLayer" class="win-layer" hidden>
+  <div class="win-glow" aria-hidden="true"></div>
+  <div class="win-card" role="alertdialog" aria-modal="true" aria-labelledby="winTitle" aria-describedby="winSub">
+    <div class="win-confetti" aria-hidden="true">
+      <span style="--l:6%;--c:#f0c96a;--d:0s;--s:2.3s"></span>
+      <span style="--l:16%;--c:#f472b6;--d:.4s;--s:2.7s"></span>
+      <span style="--l:27%;--c:#22d3ee;--d:.9s;--s:2.1s"></span>
+      <span style="--l:38%;--c:#a3e635;--d:.2s;--s:2.6s"></span>
+      <span style="--l:49%;--c:#a78bfa;--d:1.1s;--s:2.4s"></span>
+      <span style="--l:59%;--c:#f0c96a;--d:.6s;--s:2.9s"></span>
+      <span style="--l:70%;--c:#e879f9;--d:.1s;--s:2.2s"></span>
+      <span style="--l:80%;--c:#2dd4bf;--d:.8s;--s:2.5s"></span>
+      <span style="--l:90%;--c:#f0c96a;--d:.3s;--s:2.8s"></span>
+      <span style="--l:95%;--c:#f472b6;--d:1.3s;--s:2.3s"></span>
+    </div>
+    <div class="win-crown" aria-hidden="true">👑</div>
+    <h1 id="winTitle">Parabéns!</h1>
+    <p id="winSub" class="win-sub">Level 10 — vencedor da rodada!</p>
+    <div class="win-actions">
+      <button id="btnWinReset" class="win-btn-primary" type="button">Salvar e resetar</button>
+      <button id="btnWinContinue" class="win-btn-ghost" type="button">Continuar</button>
     </div>
   </div>
 </div>
@@ -424,7 +592,7 @@
 
 <script>
 const ICONS = ['⚔️','🧙','🗡️','🔮','🛡️','🏹','✨','🐉','👑','🪄'];
-// Ícone extra de sexo (aparece ao lado do jogador, não substitui o ícone principal)
+// Selo de sexo (aparece no canto do ícone escolhido, sem substituí-lo)
 const SEX_ICONS = { f: '♀️', m: '♂️' };
 // Cores base dos jogadores: fogem das cores semânticas do texto (azul/âmbar/vermelho
 // de Level, terracota de Força e verde-oliva de Total). São usadas só em fundo/contorno,
@@ -441,6 +609,8 @@ const CORES = [
 ];
 const COR_IDS = CORES.map((c) => c.id);
 const MAX_PLAYERS = 8;
+const MAX_LEVEL = 10;
+const MAX_HISTORY = 50;
 const ORDER = 'level_forca';
 const STORAGE_KEY = 'n3-munchas-state-v1';
 const SERVER_KEY = 'n3-munchas-server';
@@ -448,13 +618,22 @@ const REMOTE_CONFIG_URL = 'server-config.json';
 
 const $ = (id) => document.getElementById(id);
 
+// Elenco fixo de 8 jogadores: os 4 primeiros começam habilitados e os demais desabilitados.
 function defaultPlayers() {
-  return [
-    { id: 'p1', nome: 'Jogador 1', level: 3, forca: 5, icone: ICONS[0], sexo: '', cor: 'violeta' },
-    { id: 'p2', nome: 'Jogador 2', level: 2, forca: 4, icone: ICONS[1], sexo: '', cor: 'ciano' },
-    { id: 'p3', nome: 'Jogador 3', level: 1, forca: 3, icone: ICONS[2], sexo: '', cor: 'rosa' },
-    { id: 'p4', nome: 'Jogador 4', level: 3, forca: 2, icone: ICONS[3], sexo: '', cor: 'lima' },
+  const base = [
+    [3, 5], [2, 4], [1, 3], [3, 2], [0, 0], [0, 0], [0, 0], [0, 0],
   ];
+  return base.map(([level, forca], i) => ({
+    id: `p${i + 1}`,
+    nome: `Jogador ${i + 1}`,
+    level,
+    forca,
+    icone: ICONS[i],
+    sexo: '',
+    cor: COR_IDS[i],
+    ativo: i < 4,
+    coroa: false,
+  }));
 }
 
 function esc(value) {
@@ -519,27 +698,109 @@ function applyColorVars(el, p) {
 function normalizePlayers(raw) {
   if (!Array.isArray(raw)) return null;
   const out = [];
+  const usedIds = new Set();
   for (const item of raw) {
     if (!item || typeof item !== 'object' || out.length >= MAX_PLAYERS) continue;
     const id = String(item.id ?? '').trim().slice(0, 64);
-    if (!id) continue;
+    if (!id || usedIds.has(id)) continue;
     let sexo = item.sexo === 'f' || item.sexo === 'm' ? item.sexo : '';
     let icone = String(item.icone ?? ICONS[0]).slice(0, 16) || ICONS[0];
-    // Versões anteriores usavam ♀️/♂️ como ícone principal; agora o sexo é um ícone extra
+    // Versões anteriores usavam ♀️/♂️ como ícone principal; agora o sexo é um selo extra
     if (icone === SEX_ICONS.f || icone === SEX_ICONS.m) {
       if (!sexo) sexo = icone === SEX_ICONS.f ? 'f' : 'm';
       icone = ICONS[out.length % ICONS.length];
     }
+    const level = clampInt(item.level, 0, MAX_LEVEL, 0);
     out.push({
       id,
       nome: String(item.nome ?? 'Jogador').trim().slice(0, 24) || `Jogador ${out.length + 1}`,
-      level: clampInt(item.level, 0, 99, 0),
+      level,
       forca: clampInt(item.forca, 0, 99, 0),
       icone,
       sexo,
       // Estados antigos (sem cor) recebem cores distintas pela ordem dos jogadores
       cor: COR_IDS.includes(item.cor) ? item.cor : CORES[out.length % CORES.length].id,
+      ativo: item.ativo !== false,
+      coroa: item.coroa === true || level >= MAX_LEVEL,
     });
+    usedIds.add(id);
+  }
+  // Elenco fixo: completa até 8 jogadores; os que faltam ficam desabilitados
+  const defaults = defaultPlayers();
+  for (let i = out.length; i < MAX_PLAYERS; i++) {
+    const fallback = defaults[i];
+    let id = fallback.id;
+    while (usedIds.has(id)) id = `${fallback.id}_${Math.random().toString(36).slice(2, 6)}`;
+    usedIds.add(id);
+    out.push({ ...fallback, id, level: 0, forca: 0, ativo: false, coroa: false });
+  }
+  return out;
+}
+
+function normalizeRodada(value) {
+  return clampInt(value, 1, 9999, 1);
+}
+
+function normalizeSnapshot(raw, index) {
+  if (!raw || typeof raw !== 'object') return null;
+  const jogadores = [];
+  if (Array.isArray(raw.jogadores)) {
+    for (const j of raw.jogadores) {
+      if (!j || typeof j !== 'object' || jogadores.length >= MAX_PLAYERS) continue;
+      const level = clampInt(j.level, 0, MAX_LEVEL, 0);
+      const forca = clampInt(j.forca, 0, 99, 0);
+      let sexo = j.sexo === 'f' || j.sexo === 'm' ? j.sexo : '';
+      let icone = String(j.icone ?? ICONS[0]).slice(0, 16) || ICONS[0];
+      if (icone === SEX_ICONS.f || icone === SEX_ICONS.m) {
+        if (!sexo) sexo = icone === SEX_ICONS.f ? 'f' : 'm';
+        icone = ICONS[jogadores.length % ICONS.length];
+      }
+      jogadores.push({
+        id: String(j.id ?? '').slice(0, 64),
+        nome: String(j.nome ?? 'Jogador').trim().slice(0, 24) || `Jogador ${jogadores.length + 1}`,
+        icone,
+        sexo,
+        cor: COR_IDS.includes(j.cor) ? j.cor : COR_IDS[jogadores.length % COR_IDS.length],
+        level,
+        forca,
+        total: level + forca,
+        coroa: j.coroa === true,
+      });
+    }
+  }
+  const vencedores = [];
+  if (Array.isArray(raw.vencedores)) {
+    for (const v of raw.vencedores) {
+      if (!v || typeof v !== 'object' || vencedores.length >= MAX_PLAYERS) continue;
+      let sexo = v.sexo === 'f' || v.sexo === 'm' ? v.sexo : '';
+      let icone = String(v.icone ?? ICONS[0]).slice(0, 16) || ICONS[0];
+      if (icone === SEX_ICONS.f || icone === SEX_ICONS.m) {
+        if (!sexo) sexo = icone === SEX_ICONS.f ? 'f' : 'm';
+        icone = ICONS[vencedores.length % ICONS.length];
+      }
+      vencedores.push({
+        id: String(v.id ?? '').slice(0, 64),
+        nome: String(v.nome ?? 'Jogador').trim().slice(0, 24) || `Jogador ${vencedores.length + 1}`,
+        icone,
+        sexo,
+        cor: COR_IDS.includes(v.cor) ? v.cor : COR_IDS[vencedores.length % COR_IDS.length],
+      });
+    }
+  }
+  return {
+    numero: clampInt(raw.numero, 1, 9999, index + 1),
+    salvoEm: typeof raw.salvoEm === 'string' ? raw.salvoEm.slice(0, 40) : '',
+    vencedores,
+    jogadores,
+  };
+}
+
+function normalizeHistorico(raw) {
+  if (!Array.isArray(raw)) return [];
+  const out = [];
+  for (const item of raw.slice(-MAX_HISTORY)) {
+    const snap = normalizeSnapshot(item, out.length);
+    if (snap) out.push(snap);
   }
   return out;
 }
@@ -550,15 +811,29 @@ function sexoTag(p) {
   return `<span class="sex-tag" role="img" aria-label="${label}" title="${label}">${SEX_ICONS[p.sexo]}</span>`;
 }
 
+function iconBox(p) {
+  return `<div class="ic-wrap"><div class="ic">${esc(p.icone)}</div>${sexoTag(p)}</div>`;
+}
+
+function crownTag(p) {
+  return p.coroa
+    ? '<span class="crown" role="img" aria-label="Vencedor da rodada" title="Vencedor da rodada">👑</span>'
+    : '';
+}
+
 // ---------- Estado local ----------
 let players = [];
 let currentId = null;
 let mode8 = false;
 let status = 'offline'; // offline | connecting | online | blocked
+let rodada = 1;
+let historico = [];
+let celebratedKey = '';
+let confirmCallback = null;
 
 function saveLocal() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ players, mode8 }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ players, mode8, rodada, historico }));
   } catch (e) { /* armazenamento indisponível */ }
 }
 
@@ -568,7 +843,12 @@ function loadLocal() {
     if (!raw || typeof raw !== 'object') return null;
     const list = normalizePlayers(raw.players);
     if (!list) return null;
-    return { players: list, mode8: !!raw.mode8 };
+    return {
+      players: list,
+      mode8: !!raw.mode8,
+      rodada: normalizeRodada(raw.rodada),
+      historico: normalizeHistorico(raw.historico),
+    };
   } catch (e) {
     return null;
   }
@@ -739,12 +1019,7 @@ function connectWS() {
     let msg;
     try { msg = JSON.parse(e.data); } catch (err) { return; }
     if (msg && msg.type === 'state' && msg.payload && Array.isArray(msg.payload.players)) {
-      const list = normalizePlayers(msg.payload.players);
-      if (!list) return;
-      players = list;
-      if (!players.some((p) => p.id === currentId)) currentId = players[0]?.id ?? null;
-      saveLocal();
-      renderAll();
+      applyRemoteState(msg.payload);
     }
   };
 
@@ -761,42 +1036,74 @@ function connectWS() {
 function syncState() {
   saveLocal();
   if (ws && ws.readyState === WebSocket.OPEN) {
-    ws.send(JSON.stringify({ type: 'update', payload: { players, order: ORDER } }));
+    ws.send(JSON.stringify({ type: 'update', payload: { players, order: ORDER, rodada, historico } }));
   }
 }
 
-// ---------- Renderização ----------
-function isEight() { return mode8 || players.length > 4; }
+function applyRemoteState(payload) {
+  const list = normalizePlayers(payload.players);
+  if (!list) return;
+  players = list;
+  if (payload.rodada !== undefined) rodada = normalizeRodada(payload.rodada);
+  if (payload.historico !== undefined) historico = normalizeHistorico(payload.historico);
+  ensureCurrent();
+  saveLocal();
+  renderAll();
+}
 
-function sortedPlayers() {
+// ---------- Renderização ----------
+function activePlayers() {
+  return players.filter((p) => p.ativo !== false);
+}
+
+function getWinners() {
+  return players.filter((p) => p.coroa);
+}
+
+function ensureCurrent() {
+  const act = activePlayers();
+  if (!act.some((p) => p.id === currentId)) currentId = act[0]?.id ?? null;
+}
+
+function isEight() { return mode8 || activePlayers().length > 4; }
+
+function sortByRank(list) {
   // Ordenação: Level DESC, depois Força DESC (sort estável preserva empates)
-  return [...players].sort((a, b) => b.level - a.level || b.forca - a.forca);
+  return [...list].sort((a, b) => b.level - a.level || b.forca - a.forca);
+}
+
+function sortedPlayers(list = players) {
+  return sortByRank(list);
 }
 
 function updateModeButton() {
   const eight = isEight();
+  const activeCount = activePlayers().length;
   const btn = $('btnMode');
   btn.textContent = eight ? 'Modo 4' : 'Modo 8';
-  btn.classList.toggle('locked', players.length > 4);
-  btn.title = players.length > 4 ? 'Com mais de 4 jogadores o modo é 8' : (eight ? 'Mostrar 4 espaços' : 'Mostrar 8 espaços');
+  btn.classList.toggle('locked', activeCount > 4);
+  btn.title = activeCount > 4 ? 'Com mais de 4 jogadores habilitados o modo é 8' : (eight ? 'Mostrar 4 espaços' : 'Mostrar 8 espaços');
   $('grid').className = 'grid ' + (eight ? 'mode-8' : 'mode-4');
 }
 
 function renderAll() {
+  ensureCurrent();
   updateModeButton();
   renderGrid();
   if ($('t2').classList.contains('active')) renderActive();
   if ($('t3').classList.contains('active')) renderRanking();
+  syncWinUi();
 }
 
 function renderGrid() {
   const slots = isEight() ? 8 : 4;
+  const act = activePlayers();
   let html = '';
   for (let i = 0; i < slots; i++) {
-    const p = players[i];
+    const p = act[i];
     if (p) {
       html += `<div class="slot" data-id="${esc(p.id)}" style="${styleAttr(p)}" role="button" tabindex="0" aria-label="${esc(p.nome)}: Level ${p.level}, Força ${p.forca}, Total ${total(p)}">
-        <div class="top"><div class="ic">${esc(p.icone)}</div><div class="nm">${esc(p.nome)}</div>${sexoTag(p)}</div>
+        <div class="top">${iconBox(p)}<div class="nm"><span class="nm-text">${esc(p.nome)}</span>${crownTag(p)}</div></div>
         <div class="kpi">
           <div class="kpi-item lv"><div class="lbl">Level</div><div class="val" style="color:${levelColor(p.level)}">${p.level}</div></div>
           <div class="kpi-item f"><div class="lbl">Força</div><div class="val">${p.forca}</div></div>
@@ -804,9 +1111,9 @@ function renderGrid() {
         </div>
       </div>`;
     } else {
-      html += `<div class="slot empty" data-empty="1" role="button" tabindex="0" aria-label="Adicionar jogador">
-        <div class="top"><div class="ic">+</div><div class="nm">Vazio</div></div>
-        <div class="kpi"><div class="kpi-item tt" style="grid-column:1 / span 2"><div class="lbl">Toque para adicionar</div><div class="val">+</div></div></div>
+      html += `<div class="slot empty" data-empty="1" role="button" tabindex="0" aria-label="Habilitar jogadores no Ranking">
+        <div class="top"><div class="ic">＋</div><div class="nm">Habilitar no Ranking</div></div>
+        <div class="kpi"><div class="kpi-item tt" style="grid-column:1 / span 2"><div class="lbl">Jogador desabilitado</div><div class="val" style="font-size:13px;color:var(--muted)">Toque para abrir</div></div></div>
       </div>`;
     }
   }
@@ -814,12 +1121,14 @@ function renderGrid() {
 }
 
 function renderActive() {
-  const p = players.find((x) => x.id === currentId) || players[0];
+  const act = activePlayers();
+  const p = act.find((x) => x.id === currentId) || act[0];
   if (!p) { go('t1'); return; }
   currentId = p.id;
   applyColorVars($('t2'), p);
   $('a-ic').textContent = p.icone;
   $('a-nm').textContent = p.nome;
+  $('a-crown').hidden = !p.coroa;
   const aSex = $('a-sex');
   if (p.sexo === 'f' || p.sexo === 'm') {
     const label = p.sexo === 'f' ? 'Feminino' : 'Masculino';
@@ -836,33 +1145,82 @@ function renderActive() {
   $('a-f').textContent = p.forca;
   $('a-tt').textContent = total(p);
 
-  const others = sortedPlayers().filter((x) => x.id !== p.id);
+  const others = sortedPlayers(act.filter((x) => x.id !== p.id));
   $('others-list').innerHTML = others.length
     ? others.map((o) => `
       <div class="row" data-id="${esc(o.id)}" style="${styleAttr(o)}" role="button" tabindex="0" aria-label="${esc(o.nome)}: Level ${o.level}, Força ${o.forca}, Total ${total(o)}">
-        <div class="ic">${esc(o.icone)}</div>
-        <div class="nm"><span class="nm-text">${esc(o.nome)}</span>${sexoTag(o)}</div>
+        ${iconBox(o)}
+        <div class="nm"><span class="nm-text">${esc(o.nome)}</span>${crownTag(o)}</div>
         <div class="st" style="color:${levelColor(o.level)}">${o.level}</div>
         <div class="st" style="color:var(--forca)">${o.forca}</div>
         <div class="tt">${total(o)}</div>
       </div>`).join('')
-    : `<div class="empty-note">Sem outros jogadores</div>`;
+    : `<div class="empty-note">Sem outros jogadores habilitados</div>`;
+}
+
+function snapshotDate(iso) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' });
+}
+
+function snapshotWinnersNames(snap) {
+  const names = (snap.vencedores || []).map((v) => v.nome).filter(Boolean);
+  return names.length ? names.join(' e ') : 'Sem vencedor';
+}
+
+function renderHistory() {
+  const items = [...historico].reverse();
+  const cards = items.map((s) => `
+    <details class="hist-card" data-round="${s.numero}">
+      <summary>
+        <span class="hist-round">Rodada ${s.numero}</span>
+        <span class="hist-winner">👑 ${esc(snapshotWinnersNames(s))}</span>
+        <span class="hist-date">${esc(snapshotDate(s.salvoEm))}</span>
+      </summary>
+      <div class="hist-body">
+        ${s.jogadores.length ? s.jogadores.map((j) => `
+          <div class="hist-line">
+            ${iconBox(j)}
+            <div class="hn"><span class="nm-text">${esc(j.nome)}</span>${j.coroa ? '<span class="crown" role="img" aria-label="Vencedor da rodada" title="Vencedor da rodada">👑</span>' : ''}</div>
+            <div class="hs" style="color:${levelColor(j.level)}">${j.level}</div>
+            <div class="hs" style="color:var(--forca)">${j.forca}</div>
+            <div class="ht">${j.total}</div>
+          </div>`).join('') : '<div class="hist-empty">Sem jogadores registrados.</div>'}
+      </div>
+    </details>`).join('');
+  return `<div class="history">
+    <div class="history-title">Rodadas salvas (${historico.length})</div>
+    ${cards || '<div class="hist-empty">Nenhuma rodada salva ainda. Quando alguém chegar ao Level 10, salve e resete para guardar o snapshot aqui.</div>'}
+  </div>`;
 }
 
 function renderRanking() {
-  const sorted = sortedPlayers();
-  $('ranking').innerHTML = sorted.length
-    ? sorted.map((p, i) => `
+  const act = sortedPlayers(activePlayers());
+  const off = players.filter((p) => p.ativo === false);
+  const activeRows = act.map((p, i) => `
       <div class="rank-row" data-id="${esc(p.id)}" style="${styleAttr(p)}" role="button" tabindex="0" aria-label="${esc(p.nome)}: ${i + 1}º lugar, Level ${p.level}, Força ${p.forca}, Total ${total(p)}. Toque para configurar">
         <div class="rank-pos">${i + 1}º</div>
-        <div class="ic">${esc(p.icone)}</div>
-        <div class="nm"><span class="nm-text">${esc(p.nome)}</span>${sexoTag(p)}</div>
+        ${iconBox(p)}
+        <div class="nm"><span class="nm-text">${esc(p.nome)}</span>${crownTag(p)}</div>
         <div class="st" style="color:${levelColor(p.level)}">${p.level}</div>
         <div class="st" style="color:var(--forca)">${p.forca}</div>
         <div class="tt">${total(p)}</div>
-        <div class="edit-ic" aria-hidden="true">✎</div>
-      </div>`).join('')
-    : `<div class="empty-note">Nenhum jogador cadastrado — toque em “+ Jogador” para adicionar.</div>`;
+        <button type="button" class="toggle-btn on" data-toggle="${esc(p.id)}" aria-pressed="true" aria-label="Desabilitar ${esc(p.nome)}" title="Habilitado — toque para desabilitar">ON</button>
+      </div>`).join('');
+  const offRows = off.map((p) => `
+      <div class="rank-row disabled" data-id="${esc(p.id)}" style="${styleAttr(p)}" role="button" tabindex="0" aria-label="${esc(p.nome)}: desabilitado, Level ${p.level}, Força ${p.forca}, Total ${total(p)}. Toque para configurar">
+        <div class="rank-pos">—</div>
+        ${iconBox(p)}
+        <div class="nm"><span class="nm-text">${esc(p.nome)}</span>${crownTag(p)}</div>
+        <div class="st" style="color:${levelColor(p.level)}">${p.level}</div>
+        <div class="st" style="color:var(--forca)">${p.forca}</div>
+        <div class="tt">${total(p)}</div>
+        <button type="button" class="toggle-btn" data-toggle="${esc(p.id)}" aria-pressed="false" aria-label="Habilitar ${esc(p.nome)}" title="Desabilitado — toque para habilitar">OFF</button>
+      </div>`).join('');
+  const sep = off.length ? `<div class="rank-sep">Desabilitados (${off.length}) — toque em OFF para habilitar</div>` : '';
+  const empty = !act.length ? `<div class="empty-note">Nenhum jogador habilitado — toque em OFF para habilitar alguém.</div>` : '';
+  $('ranking').innerHTML = activeRows + empty + sep + offRows + renderHistory();
 }
 
 function go(id) {
@@ -879,8 +1237,8 @@ function select(id) {
 }
 
 function toggleMode() {
-  if (isEight() && players.length > 4) {
-    showToast('Com mais de 4 jogadores o modo é 8');
+  if (activePlayers().length > 4) {
+    showToast('Com mais de 4 jogadores habilitados o modo é 8');
     return;
   }
   mode8 = !mode8;
@@ -889,44 +1247,118 @@ function toggleMode() {
   renderGrid();
 }
 
-function nextPlayerName() {
-  let n = players.length + 1;
-  while (players.some((p) => p.nome === `Jogador ${n}`)) n++;
-  return `Jogador ${n}`;
-}
-
-function nextCorId() {
-  const used = new Set(players.map((p) => p.cor));
-  return (CORES.find((c) => !used.has(c.id)) || CORES[players.length % CORES.length]).id;
-}
-
-function addPlayer() {
-  if (players.length >= MAX_PLAYERS) {
-    showToast(`Limite de ${MAX_PLAYERS} jogadores atingido`);
-    return;
+// Jogadores são fixos: o botão ON/OFF do Ranking (e do modal) só habilita/desabilita a exibição
+function toggleAtivo(id) {
+  const p = players.find((x) => x.id === id);
+  if (!p) return false;
+  if (p.ativo !== false && activePlayers().length <= 1) {
+    showToast('Mantenha pelo menos 1 jogador habilitado');
+    return false;
   }
-  const used = new Set(players.map((p) => p.icone));
-  const icone = ICONS.find((i) => !used.has(i)) || ICONS[players.length % ICONS.length];
-  const id = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  players.push({ id, nome: nextPlayerName(), level: 1, forca: 1, icone, sexo: '', cor: nextCorId() });
-  updateModeButton();
-  renderGrid();
-  if ($('t2').classList.contains('active')) renderActive();
-  if ($('t3').classList.contains('active')) renderRanking();
+  p.ativo = p.ativo === false; // liga se estava desligado; desliga se estava ligado
+  if (!p.ativo) {
+    if (currentId === p.id) currentId = activePlayers()[0]?.id ?? null;
+  } else if (!currentId) {
+    currentId = p.id;
+  }
+  renderAll();
   syncState();
+  showToast(`${p.nome} ${p.ativo ? 'habilitado' : 'desabilitado'}`);
+  return true;
 }
 
 function adjust(stat, delta) {
-  const p = players.find((x) => x.id === currentId);
+  const act = activePlayers();
+  const p = act.find((x) => x.id === currentId) || act[0];
   if (!p) return;
-  p[stat] = Math.max(0, Math.min(99, p[stat] + delta));
+  currentId = p.id;
+  if (getWinners().length) {
+    showToast('Rodada encerrada — salve e resete para continuar');
+    return;
+  }
+  const max = stat === 'level' ? MAX_LEVEL : 99;
+  const next = Math.max(0, Math.min(max, p[stat] + delta));
+  if (next === p[stat]) return;
+  p[stat] = next;
+  if (stat === 'level' && p.level >= MAX_LEVEL) p.coroa = true;
   renderActive();
   syncState();
+  syncWinUi();
+}
+
+// ---------- Vitória no Level 10: animação, coroa, snapshot e reset ----------
+function openWinOverlay(winners) {
+  // O aviso de vitória não deve ficar escondido atrás do toast de uma ação anterior
+  clearTimeout(toastTimer);
+  $('toast').classList.remove('show');
+  const names = winners.map((p) => p.nome).join(' e ');
+  $('winTitle').textContent = `Parabéns, ${names}!`;
+  $('winSub').textContent = winners.length > 1
+    ? 'Level 10 — vencedores da rodada!'
+    : 'Level 10 — vencedor(a) da rodada!';
+  $('winLayer').hidden = false;
+}
+
+function syncWinUi() {
+  const winners = getWinners();
+  const key = winners.map((p) => p.id).sort().join(',');
+  if (key) {
+    const names = winners.map((p) => p.nome).join(' e ');
+    $('winBannerText').textContent = winners.length > 1
+      ? `👑 ${names} venceram a rodada!`
+      : `👑 ${names} venceu a rodada!`;
+    $('winBanner').hidden = false;
+  } else {
+    $('winBanner').hidden = true;
+  }
+  if (!key) {
+    celebratedKey = '';
+    return;
+  }
+  if (key !== celebratedKey) {
+    celebratedKey = key;
+    openWinOverlay(winners);
+  }
+}
+
+function makeSnapshot() {
+  const winners = getWinners();
+  const ids = new Set([...winners.map((p) => p.id), ...activePlayers().map((p) => p.id)]);
+  const list = sortByRank(players.filter((p) => ids.has(p.id)));
+  return {
+    numero: rodada,
+    salvoEm: new Date().toISOString(),
+    vencedores: winners.map((p) => ({ id: p.id, nome: p.nome, icone: p.icone, sexo: p.sexo, cor: p.cor })),
+    jogadores: list.map((p) => ({
+      id: p.id,
+      nome: p.nome,
+      icone: p.icone,
+      sexo: p.sexo,
+      cor: p.cor,
+      level: p.level,
+      forca: p.forca,
+      total: total(p),
+      coroa: !!p.coroa,
+    })),
+  };
+}
+
+function resetRound() {
+  if (!getWinners().length) return;
+  const snap = makeSnapshot();
+  historico = [...historico, snap].slice(-MAX_HISTORY);
+  rodada += 1;
+  players = players.map((p) => ({ ...p, level: 0, forca: 0, coroa: false }));
+  celebratedKey = '';
+  $('winLayer').hidden = true;
+  closeModals();
+  syncState();
+  renderAll();
+  showToast(`Rodada ${snap.numero} salva! Todos zerados em 0/0`);
 }
 
 // ---------- Modais ----------
 let editingId = null;
-let pendingRemoveId = null;
 let pickedIcon = ICONS[0];
 let pickedCor = CORES[0].id;
 let pickedSexo = '';
@@ -942,7 +1374,7 @@ function openModal(id) {
 function closeModals() {
   document.querySelectorAll('.overlay').forEach((o) => { o.hidden = true; });
   editingId = null;
-  pendingRemoveId = null;
+  confirmCallback = null;
 }
 
 function openEdit(id = currentId) {
@@ -954,6 +1386,9 @@ function openEdit(id = currentId) {
   pickedCor = colorOf(p.cor).id;
   $('editName').setCustomValidity('');
   $('editName').value = p.nome;
+  const toggleBtn = $('btnEditToggle');
+  toggleBtn.textContent = p.ativo === false ? 'Habilitar' : 'Desabilitar';
+  toggleBtn.setAttribute('aria-label', `${p.ativo === false ? 'Habilitar' : 'Desabilitar'} ${p.nome}`);
   renderSexoPicker();
   renderCorPicker();
   renderIconPicker();
@@ -1020,24 +1455,43 @@ function saveEdit() {
   syncState();
 }
 
-function askRemove(id) {
-  const p = players.find((x) => x.id === (id || currentId));
-  if (!p) return;
-  pendingRemoveId = p.id;
-  $('confirmText').textContent = `“${p.nome}” será removido para todos os jogadores conectados.`;
+function toggleFromEdit() {
+  const p = players.find((x) => x.id === editingId);
+  if (!p) { closeModals(); return; }
+  if (toggleAtivo(p.id)) closeModals();
+}
+
+function askConfirm({ title, text, okLabel, primary, onOk }) {
+  confirmCallback = onOk || null;
+  $('confirmTitle').textContent = title || 'Confirmar?';
+  $('confirmText').textContent = text || '';
+  const ok = $('btnConfirmOk');
+  ok.textContent = okLabel || 'Confirmar';
+  ok.className = primary ? 'btn-primary' : 'btn-danger';
   openModal('modalConfirm');
 }
 
-function confirmRemove() {
-  const id = pendingRemoveId;
-  const idx = players.findIndex((p) => p.id === id);
+function confirmOk() {
+  const cb = confirmCallback;
   closeModals();
-  if (idx === -1) return;
-  players.splice(idx, 1);
-  if (currentId === id) currentId = players[Math.min(idx, players.length - 1)]?.id ?? null;
-  renderAll();
-  syncState();
-  showToast('Jogador removido');
+  if (cb) cb();
+}
+
+function askResetRound() {
+  const winners = getWinners();
+  if (!winners.length) {
+    showToast('Ninguém chegou ao Level 10 ainda');
+    return;
+  }
+  $('winLayer').hidden = true;
+  const names = winners.map((p) => `“${p.nome}”`).join(' e ');
+  askConfirm({
+    title: 'Salvar e resetar rodada?',
+    text: `Um snapshot final da rodada ${rodada} será salvo no histórico com ${names} como ${winners.length > 1 ? 'vencedores' : 'vencedor'}. Depois, todos os jogadores voltam para Level 0 e Força 0.`,
+    okLabel: 'Salvar e resetar',
+    primary: true,
+    onOk: resetRound,
+  });
 }
 
 function openSettings() {
@@ -1146,30 +1600,32 @@ function init() {
   if (local) {
     players = local.players;
     mode8 = local.mode8;
+    rodada = local.rodada;
+    historico = local.historico;
   } else {
     players = defaultPlayers();
   }
-  currentId = players[0]?.id ?? null;
+  ensureCurrent();
 
   $('btnSettings').addEventListener('click', openSettings);
   $('btnMode').addEventListener('click', toggleMode);
-  $('btnAdd').addEventListener('click', addPlayer);
   $('btnRanking').addEventListener('click', () => go('t3'));
   $('btnBack2').addEventListener('click', () => go('t1'));
   $('btnBack3').addEventListener('click', () => go('t1'));
   $('btnEdit').addEventListener('click', () => openEdit(currentId));
-  $('btnRemove').addEventListener('click', () => askRemove(currentId));
-  $('btnAddRanking').addEventListener('click', addPlayer);
-  $('btnEditDelete').addEventListener('click', () => askRemove(editingId));
   $('btnLvMinus').addEventListener('click', () => adjust('level', -1));
   $('btnLvPlus').addEventListener('click', () => adjust('level', 1));
   $('btnForcaMinus').addEventListener('click', () => adjust('forca', -1));
   $('btnForcaPlus').addEventListener('click', () => adjust('forca', 1));
 
+  $('btnEditToggle').addEventListener('click', toggleFromEdit);
   $('btnEditCancel').addEventListener('click', closeModals);
   $('btnEditSave').addEventListener('click', saveEdit);
   $('btnConfirmCancel').addEventListener('click', closeModals);
-  $('btnConfirmOk').addEventListener('click', confirmRemove);
+  $('btnConfirmOk').addEventListener('click', confirmOk);
+  $('btnWinReset').addEventListener('click', askResetRound);
+  $('btnWinContinue').addEventListener('click', () => { $('winLayer').hidden = true; });
+  $('btnWinBannerReset').addEventListener('click', askResetRound);
   $('btnSaveServer').addEventListener('click', saveSettings);
   $('btnResetServer').addEventListener('click', resetSettings);
 
@@ -1179,7 +1635,7 @@ function init() {
   $('serverInput').addEventListener('input', () => $('serverInput').setCustomValidity(''));
 
   const handleGrid = (e) => {
-    if (e.target.closest('[data-empty]')) { addPlayer(); return; }
+    if (e.target.closest('[data-empty]')) { go('t3'); return; }
     const slot = e.target.closest('.slot[data-id]');
     if (slot) select(slot.dataset.id);
   };
@@ -1193,13 +1649,22 @@ function init() {
   $('others-list').addEventListener('click', handleOthers);
   activateOnKey($('others-list'), handleOthers);
 
-  // Tocar em uma linha do ranking abre a configuração do jogador
+  // Tocar na linha abre a configuração; o botão ON/OFF só habilita/desabilita o jogador
   const handleRanking = (e) => {
+    const toggle = e.target.closest('.toggle-btn[data-toggle]');
+    if (toggle) { toggleAtivo(toggle.dataset.toggle); return; }
     const row = e.target.closest('.rank-row[data-id]');
     if (row) openEdit(row.dataset.id);
   };
   $('ranking').addEventListener('click', handleRanking);
-  activateOnKey($('ranking'), handleRanking);
+  $('ranking').addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    if (e.target.closest('button, summary, a')) return; // controles nativos cuidam do clique
+    const row = e.target.closest('.rank-row[data-id]');
+    if (!row) return;
+    e.preventDefault();
+    openEdit(row.dataset.id);
+  });
 
   $('sexoPicker').addEventListener('click', (e) => {
     const btn = e.target.closest('.seg-btn');
