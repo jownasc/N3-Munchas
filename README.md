@@ -8,7 +8,7 @@ Em mesas grandes (4 a 8 jogadores), anotar Level e Força no papel ou em apps ge
 
 - **Tela 1 — Grade:** visão geral de 4 ou 8 jogadores, cada card com Level, Força e Total em destaque.
 - **Tela 2 — Foco:** botões gigantes de `−`/`+` para Level e Força do jogador ativo, Total em bloco único embaixo, e lista dos outros jogadores ordenada por `Level > Força` (para ver quem pode ajudar sem sair da tela).
-- **Tela 3 — Ranking:** lista ordenada por Level e depois Força.
+- **Tela 3 — Ranking + configuração:** lista ordenada por Level e depois Força; toque em um jogador para configurar nome, sexo (♀️/♂️), cor base, ícone ou deletar. O botão “+ Jogador” também fica nessa tela.
 
 ## Design e decisões de UX
 
@@ -18,9 +18,10 @@ Em mesas grandes (4 a 8 jogadores), anotar Level e Força no papel ou em apps ge
   - Força: terracota suave (`#c98474`).
   - Total: verde-oliva suave (`#93b36e`).
   - Botões: `−` com contorno vermelho, `+` com contorno verde.
+  - **Cor do jogador (8 opções):** Violeta, Ciano, Rosa, Lima, Magenta, Turquesa, Índigo e Pérola — escolhidas para não competir com as cores semânticas do texto. A cor é aplicada como **fundo tingido** do card/linha e **contorno das KPIs** (grade, foco e ranking); os números continuam com as cores de Level/Força/Total. Jogadores novos recebem automaticamente a primeira cor e o primeiro ícone livres.
 - **Sem KPIs, sem gráficos, sem excesso de cores** — foco em leitura à distância e toque rápido.
 - **Tamanho real de tela:** `100dvh`, `viewport-fit=cover` e safe-area insets para iOS/Android.
-- **Ícones:** 10 classes customizáveis (Guerreiro, Mago, Odalisca etc.) usando emojis como fallback; podem ser trocados por SVG/upload no futuro.
+- **Ícones e sexo:** 10 classes customizáveis (Guerreiro, Mago, Odalisca etc.) usando emojis como fallback; podem ser trocados por SVG/upload no futuro. O campo **Sexo** (Feminino/Masculino) funciona como atalho: aplica o ícone padrão ♀️/♂️, e a pessoa ainda pode escolher outro ícone da lista (tocar no sexo já marcado desmarca).
 
 ## Decisões técnicas
 
@@ -84,14 +85,17 @@ Observações:
 
 - `server-config.json` nunca é guardado no cache do Service Worker: a troca de endereço vale na próxima abertura do app com internet.
 - Sem túnel, dá para sincronizar abrindo `http://IP_LOCAL:3000` em cada celular; o link do Pages continua servindo de PWA local/offline.
-- Ao trocar a `public/` (HTML/CSS/JS), incremente a constante `CACHE` em `public/sw.js` (ex.: `n3-munchas-v2`) para que quem já tem o app instalado receba a atualização.
+- Ao trocar a `public/` (HTML/CSS/JS), incremente a constante `CACHE` em `public/sw.js` (ex.: `n3-munchas-v3`) para que quem já tem o app instalado receba a atualização.
 
 ## Funcionalidades
 
 - Grade com 4 ou 8 espaços (o modo 8 é ativado automaticamente ao passar de 4 jogadores).
 - Ajuste de Level e Força com `−`/`+` (mínimo 0, máximo 99).
 - Ranking e lista de "outros jogadores" ordenados por **Level DESC, Força DESC**.
-- Edição de nome e ícone (10 opções) e remoção com confirmação na Tela 2.
+- **Ranking como configuração de jogadores:** toque em uma linha do ranking para editar **Nome**, **Sexo** (atalho para o ícone padrão ♀️/♂️), **Cor base** (8 cores), **Ícone** (12 opções: 2 de sexo + 10 classes) ou **Deletar** com confirmação. “+ Jogador” também adiciona direto pelo ranking.
+- A mesma configuração completa também abre pelo lápis (✎) da Tela 2.
+- Identificação à distância: cor do jogador no fundo do card/linha e no contorno das KPIs, sem alterar as cores semânticas dos números.
+- Estados antigos (localStorage/servidor sem `cor`/`sexo`) são migrados ao carregar: cores distintas por posição e sexo vazio.
 - Estado salvo no `localStorage` como fallback offline; ao conectar, o estado do servidor é a fonte da verdade.
 - Reconexão automática a cada 2 segundos e indicador de status (online/conectando/offline).
 - Mantém a tela do celular acesa enquanto o app está visível (Screen Wake Lock; requer HTTPS ou localhost).
@@ -132,5 +136,6 @@ O GitHub Pages só aceita `/` ou `/docs` como pasta ao publicar direto de uma br
 ## Protocolo WebSocket
 
 - O servidor envia `{ "type": "state", "payload": { "players": [...], "order": "level_forca" } }` ao conectar e após cada atualização.
-- O cliente envia `{ "type": "update", "payload": { "players": [...] } }`; o servidor valida (até 8 jogadores, Level/Força entre 0 e 99) e faz broadcast para todos.
+- **O cliente envia** `{ "type": "update", "payload": { "players": [...] } }`; o servidor valida (até 8 jogadores, Level/Força entre 0 e 99, `sexo` válido, `cor` da paleta ou fallback pela posição) e faz broadcast para todos.
+- **Jogador:** `{ id, nome, level, forca, icone, sexo, cor }`, onde `sexo` é `"f"`, `"m"` ou `""` e `cor` é uma de `violeta`, `ciano`, `rosa`, `lima`, `magenta`, `turquesa`, `indigo`, `perola`.
 - `GET /health` retorna `{ "ok": true, "clients": N }`.

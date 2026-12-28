@@ -12,13 +12,15 @@ const PORT = Number(process.env.PORT) || 3000;
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 const MAX_PLAYERS = 8;
 const ORDER = 'level_forca';
+// Mesma paleta do frontend (public/index.html). Usada para validar e dar fallback à cor.
+const CORES = ['violeta', 'ciano', 'rosa', 'lima', 'magenta', 'turquesa', 'indigo', 'perola'];
 
 function createDefaultPlayers() {
   return [
-    { id: 'p1', nome: 'Jogador 1', level: 3, forca: 5, icone: '⚔️' },
-    { id: 'p2', nome: 'Jogador 2', level: 2, forca: 4, icone: '🧙' },
-    { id: 'p3', nome: 'Jogador 3', level: 1, forca: 3, icone: '🗡️' },
-    { id: 'p4', nome: 'Jogador 4', level: 3, forca: 2, icone: '🔮' },
+    { id: 'p1', nome: 'Jogador 1', level: 3, forca: 5, icone: '⚔️', sexo: '', cor: 'violeta' },
+    { id: 'p2', nome: 'Jogador 2', level: 2, forca: 4, icone: '🧙', sexo: '', cor: 'ciano' },
+    { id: 'p3', nome: 'Jogador 3', level: 1, forca: 3, icone: '🗡️', sexo: '', cor: 'rosa' },
+    { id: 'p4', nome: 'Jogador 4', level: 3, forca: 2, icone: '🔮', sexo: '', cor: 'lima' },
   ];
 }
 
@@ -39,12 +41,16 @@ function sanitizePlayer(raw, index) {
   const id = raw.id != null && String(raw.id).trim() ? String(raw.id).trim().slice(0, 64) : `p${index + 1}`;
   const nome = String(raw.nome ?? '').trim().slice(0, 24) || `Jogador ${index + 1}`;
   const icone = String(raw.icone ?? '').slice(0, 16) || '⚔️';
+  const sexo = raw.sexo === 'f' || raw.sexo === 'm' ? raw.sexo : '';
+  const cor = CORES.includes(raw.cor) ? raw.cor : CORES[index % CORES.length];
   return {
     id,
     nome,
     level: clampInt(raw.level, 0, 99, 1),
     forca: clampInt(raw.forca, 0, 99, 1),
     icone,
+    sexo,
+    cor,
   };
 }
 

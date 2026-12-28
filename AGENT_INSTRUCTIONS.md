@@ -14,7 +14,7 @@ Checklist de verificação:
 - [ ] Testar em viewport de celular (ex.: 390x844) no DevTools.
 - [ ] Verificar se `connectWS()` no GitHub Pages precisa de IP fixo do notebook; se sim, adicionar campo de configuração de IP na UI (ex.: botão de engrenagem na Tela 1).
 - [ ] Corrigir qualquer erro de sintaxe, CSS quebrado ou lógica de ordenação (`Level DESC, Força DESC`).
-- [ ] Sugerir melhorias de UI/UX onde necessário (ex.: feedback visual ao tocar, confirmação ao remover jogador, edição de nome/ícone).
+- [ ] Sugerir melhorias de UI/UX onde necessário (ex.: feedback visual ao tocar, confirmação ao remover jogador, configuração de jogador com nome/sexo/cor/ícone no ranking).
 
 ## 2. Investigar o sistema
 

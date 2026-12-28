@@ -39,7 +39,7 @@
     font: inherit; color: inherit; cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
-  button:focus-visible, .slot:focus-visible, .row:focus-visible, input:focus-visible {
+  button:focus-visible, .slot:focus-visible, .row:focus-visible, .rank-row:focus-visible, input:focus-visible {
     outline: 2px solid var(--lvl-low); outline-offset: 2px;
   }
   .screen { display: none; flex: 1; min-height: 0; flex-direction: column; }
@@ -76,25 +76,29 @@
   .grid.mode-8 { grid-template-rows: repeat(4, 1fr); }
 
   .slot {
-    background: var(--surface); border-radius: 6px; border: 1px solid var(--border);
+    background: var(--pc-bg, var(--surface)); border-radius: 6px; border: 1px solid var(--pc-bd, var(--border));
     padding: 6px 8px 4px; display: flex; flex-direction: column;
     min-height: 0; cursor: pointer; overflow: hidden;
     -webkit-user-select: none; user-select: none;
     transition: transform .08s, filter .08s, border-color .15s;
   }
-  .slot:active { transform: scale(.975); filter: brightness(1.22); border-color: #4a4f57; }
-  .slot.empty { border-style: dashed; opacity: .5; }
+  .slot:active { transform: scale(.975); filter: brightness(1.22); border-color: var(--pc, #4a4f57); }
+  .slot.empty { background: var(--surface); border-color: var(--border); border-style: dashed; opacity: .5; }
   .slot .top { display: flex; align-items: center; gap: 4px; flex-shrink: 0; min-width: 0; }
   .slot .ic {
-    width: 24px; height: 24px; background: var(--surface-2);
-    border: 1px solid var(--border); border-radius: 5px;
+    width: 24px; height: 24px; background: var(--pc-soft, var(--surface-2));
+    border: 1px solid var(--pc-bd, var(--border)); border-radius: 5px;
     display: grid; place-items: center; font-size: 13px; flex-shrink: 0;
   }
   .slot .nm { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   .slot .kpi { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 2px; min-height: 0; padding-top: 4px; align-items: stretch; }
-  .slot .kpi-item { display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--surface-2); border-radius: 5px; padding: 2px 4px; min-height: 0; }
-  .slot .kpi-item.tt { grid-column: 1 / span 2; border: 1px solid var(--border); }
+  .slot .kpi-item {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: var(--pc-soft, var(--surface-2)); border: 1px solid var(--pc-bd, var(--border));
+    border-radius: 5px; padding: 2px 4px; min-height: 0;
+  }
+  .slot .kpi-item.tt { grid-column: 1 / span 2; border-color: var(--pc, var(--border)); }
   .slot .kpi-item .lbl { font-size: 8px; text-transform: uppercase; color: var(--muted); letter-spacing: .6px; font-weight: 700; }
   .slot .kpi-item .val { font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; color: var(--text); }
   .slot .kpi-item.lv .val { font-size: clamp(24px, 9vw, 38px); }
@@ -112,11 +116,11 @@
   /* ---------- Tela 2: Foco ---------- */
   .active-header {
     display: flex; align-items: center; gap: 6px; padding: 6px 8px;
-    background: var(--surface); border-bottom: 1px solid var(--border); flex-shrink: 0;
+    background: var(--pc-bg, var(--surface)); border-bottom: 1px solid var(--pc-bd, var(--border)); flex-shrink: 0;
   }
   .active-header .back { background: none; border: none; color: var(--text); font-size: 18px; padding: 2px 6px; border-radius: 6px; transition: transform .08s, background .12s; }
   .active-header .back:active { transform: scale(.9); background: var(--surface-2); }
-  .active-header .ic { width: 30px; height: 30px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; display: grid; place-items: center; font-size: 15px; flex-shrink: 0; }
+  .active-header .ic { width: 30px; height: 30px; background: var(--pc-soft, var(--surface-2)); border: 1px solid var(--pc-bd, var(--border)); border-radius: 6px; display: grid; place-items: center; font-size: 15px; flex-shrink: 0; }
   .active-header .nm { flex: 1; min-width: 0; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .hdr-btn {
     width: 32px; height: 32px; border-radius: 6px; flex-shrink: 0;
@@ -127,10 +131,10 @@
   .hdr-btn:active { transform: scale(.9); filter: brightness(1.35); }
   .hdr-btn.danger { color: #f08a7e; border-color: #5e3232; background: #2e1e1e; }
 
-  .kpi-main { background: var(--surface); margin: 2px 2px 0; border: 1px solid var(--border); border-radius: 6px; padding: 4px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; flex-shrink: 0; }
+  .kpi-main { background: var(--pc-row, var(--surface)); margin: 2px 2px 0; border: 1px solid var(--pc-bd, var(--border)); border-radius: 6px; padding: 4px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; flex-shrink: 0; }
   .kpi-col { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .kpi-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--surface-2); border-radius: 6px; padding: 4px 2px; }
-  .kpi-cell.tt { grid-column: 1 / span 2; border: 1px solid var(--border); padding: 6px 2px; }
+  .kpi-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--pc-soft, var(--surface-2)); border: 1px solid var(--pc-bd, var(--border)); border-radius: 6px; padding: 4px 2px; }
+  .kpi-cell.tt { grid-column: 1 / span 2; border-color: var(--pc, var(--border)); padding: 6px 2px; }
   .kpi-cell .lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 700; }
   .kpi-cell .val { font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
   .kpi-cell.lv .val { font-size: clamp(44px, 13vw, 60px); }
@@ -154,28 +158,51 @@
   .row {
     display: grid; grid-template-columns: 26px 1fr 42px 42px 48px; align-items: center; gap: 4px;
     padding: 6px 8px; border-bottom: 1px solid var(--border); cursor: pointer;
-    -webkit-user-select: none; user-select: none; transition: background .1s;
+    background: var(--pc-row, transparent); box-shadow: inset 3px 0 0 var(--pc, transparent);
+    -webkit-user-select: none; user-select: none; transition: filter .1s;
   }
   .row:last-child { border-bottom: none; }
-  .row:active { background: var(--surface-2); }
-  .row .ic { width: 22px; height: 22px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px; display: grid; place-items: center; font-size: 12px; }
+  .row:active { filter: brightness(1.25); }
+  .row .ic { width: 22px; height: 22px; background: var(--pc-soft, var(--surface-2)); border: 1px solid var(--pc-bd, var(--border)); border-radius: 4px; display: grid; place-items: center; font-size: 12px; }
   .row .nm { font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .row .st { font-size: clamp(16px, 5vw, 20px); font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; }
   .row .tt { font-size: clamp(20px, 6vw, 26px); font-weight: 800; text-align: right; color: var(--total); font-variant-numeric: tabular-nums; }
   .empty-note { padding: 14px 8px; font-size: 12px; color: var(--muted); text-align: center; }
 
-  /* ---------- Tela 3: Ranking ---------- */
+  /* ---------- Tela 3: Ranking + configuração de jogadores ---------- */
   .t3-top { display: flex; align-items: center; gap: 6px; padding: 6px 8px; background: var(--surface); border-bottom: 1px solid var(--border); flex-shrink: 0; }
   .t3-top .back { background: none; border: none; color: var(--text); font-size: 18px; padding: 2px 6px; border-radius: 6px; transition: transform .08s, background .12s; }
   .t3-top .back:active { transform: scale(.9); background: var(--surface-2); }
-  .t3-top .title { font-size: 10px; text-transform: uppercase; color: var(--muted); letter-spacing: .8px; font-weight: 700; }
+  .t3-top .title { flex: 1; min-width: 0; font-size: 10px; text-transform: uppercase; color: var(--muted); letter-spacing: .8px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .t3-top .add {
+    background: #24352b; color: var(--total); border: 1px solid #335040;
+    border-radius: 6px; font-size: 11px; padding: 5px 8px; font-weight: 600; white-space: nowrap;
+    transition: transform .08s, filter .08s;
+  }
+  .t3-top .add:active { transform: scale(.94); filter: brightness(1.35); }
   .ranking { flex: 1; overflow-y: auto; padding: 2px; -webkit-overflow-scrolling: touch; }
-  .rank-row { display: grid; grid-template-columns: 24px 30px 1fr 42px 42px 48px; align-items: center; gap: 4px; background: var(--surface); border-radius: 6px; padding: 6px 8px; margin-bottom: 2px; border: 1px solid var(--border); }
+  .rank-row {
+    display: grid; grid-template-columns: 22px 28px minmax(0, 1fr) 38px 38px 44px 18px;
+    align-items: center; gap: 4px;
+    background: var(--pc-row, var(--surface)); border-radius: 6px; padding: 6px 6px 6px 9px;
+    margin-bottom: 2px; border: 1px solid var(--pc-bd, var(--border));
+    box-shadow: inset 3px 0 0 var(--pc, transparent);
+    cursor: pointer; -webkit-user-select: none; user-select: none;
+    transition: transform .08s, filter .08s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .rank-row:active { transform: scale(.99); filter: brightness(1.22); }
   .rank-pos { font-size: 10px; color: var(--muted); font-weight: 700; text-align: center; }
-  .rank-row .ic { width: 26px; height: 26px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 5px; display: grid; place-items: center; font-size: 13px; }
+  .rank-row .ic { width: 26px; height: 26px; background: var(--pc-soft, var(--surface-2)); border: 1px solid var(--pc-bd, var(--border)); border-radius: 5px; display: grid; place-items: center; font-size: 13px; }
   .rank-row .nm { font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .rank-row .st { font-size: clamp(16px, 5vw, 20px); font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; }
-  .rank-row .tt { color: var(--total); font-weight: 800; font-size: clamp(20px, 6vw, 26px); text-align: right; font-variant-numeric: tabular-nums; }
+  .rank-row .st, .rank-row .tt {
+    display: flex; align-items: center; justify-content: center; min-height: 30px;
+    border: 1px solid var(--pc-bd, var(--border)); background: var(--pc-soft, var(--surface-2));
+    border-radius: 5px; font-weight: 800; font-variant-numeric: tabular-nums; text-align: center;
+  }
+  .rank-row .st { font-size: clamp(15px, 4.6vw, 19px); }
+  .rank-row .tt { color: var(--total); font-size: clamp(18px, 5.6vw, 24px); }
+  .rank-row .edit-ic { font-size: 11px; color: var(--muted); text-align: center; }
 
   /* ---------- Modais e avisos ---------- */
   .overlay {
@@ -220,7 +247,23 @@
   .btn-ghost { background: var(--surface-2); color: var(--text); }
   .btn-primary { background: #24352b; color: var(--total); border-color: #335040; }
   .btn-danger { background: #3a2222; color: #f08a7e; border-color: #5e3232; }
-  .icon-picker { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .seg, .color-picker { display: grid; gap: 6px; }
+  .seg { grid-template-columns: 1fr 1fr; }
+  .color-picker { grid-template-columns: repeat(4, 1fr); }
+  .seg-btn, .color-opt {
+    height: 44px; border-radius: 8px; background: var(--surface-2);
+    border: 1.5px solid var(--border); color: var(--text);
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    font-weight: 700; transition: transform .08s, border-color .12s, background .12s;
+  }
+  .seg-btn { font-size: 13px; }
+  .seg-btn .sym { font-size: 17px; line-height: 1; }
+  .color-opt { font-size: 10px; padding: 0 3px; }
+  .color-opt .dot { width: 15px; height: 15px; border-radius: 50%; background: var(--sw); flex-shrink: 0; box-shadow: 0 0 0 1.5px rgba(0, 0, 0, .4); }
+  .seg-btn:active, .color-opt:active { transform: scale(.96); }
+  .seg-btn.selected { border-color: var(--total); background: #24352b; }
+  .color-opt.selected { border-color: #e6e8eb; background: #2a3038; }
+  .icon-picker { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
   .icon-opt {
     height: 44px; border-radius: 8px; background: var(--surface-2);
     border: 1.5px solid var(--border); font-size: 20px;
@@ -264,7 +307,7 @@
     <button class="back" id="btnBack2" aria-label="Voltar para jogadores">←</button>
     <div class="ic" id="a-ic">⚔️</div>
     <div class="nm" id="a-nm">Jogador</div>
-    <button class="hdr-btn" id="btnEdit" aria-label="Editar nome e ícone" title="Editar nome e ícone">✎</button>
+    <button class="hdr-btn" id="btnEdit" aria-label="Configurar jogador" title="Configurar jogador">✎</button>
     <button class="hdr-btn danger" id="btnRemove" aria-label="Remover jogador" title="Remover jogador">🗑</button>
   </div>
   <div class="kpi-main">
@@ -293,7 +336,8 @@
 <section id="t3" class="screen">
   <div class="t3-top">
     <button class="back" id="btnBack3" aria-label="Voltar para jogadores">←</button>
-    <span class="title">Ranking — Level &gt; Força</span>
+    <span class="title">Ranking — toque para configurar</span>
+    <button id="btnAddRanking" class="add" title="Adicionar jogador">+ Jogador</button>
   </div>
   <div class="ranking" id="ranking"></div>
 </section>
@@ -319,19 +363,27 @@
   </div>
 </div>
 
-<!-- Editar nome e ícone -->
+<!-- Configurar jogador (aberto pela Tela 2 ou tocando numa linha do Ranking) -->
 <div class="overlay" id="modalEdit" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="editTitle">
     <div class="sheet-head">
-      <h2 id="editTitle">Editar jogador</h2>
+      <h2 id="editTitle">Configurar jogador</h2>
       <button class="sheet-close" data-close aria-label="Fechar">✕</button>
     </div>
     <div class="sheet-body">
       <label class="field-label" for="editName">Nome</label>
       <input id="editName" type="text" maxlength="24" autocomplete="off" placeholder="Nome do jogador">
-      <div class="field-label" style="margin-top:12px">Ícone</div>
-      <div id="iconPicker" class="icon-picker" role="group" aria-label="Escolher ícone"></div>
+      <div class="field-label" id="sexoLabel" style="margin-top:12px">Sexo</div>
+      <div id="sexoPicker" class="seg" role="group" aria-labelledby="sexoLabel">
+        <button type="button" class="seg-btn" data-sexo="f" aria-pressed="false"><span class="sym">♀️</span> Feminino</button>
+        <button type="button" class="seg-btn" data-sexo="m" aria-pressed="false"><span class="sym">♂️</span> Masculino</button>
+      </div>
+      <div class="field-label" id="corLabel" style="margin-top:12px">Cor</div>
+      <div id="colorPicker" class="color-picker" role="group" aria-labelledby="corLabel"></div>
+      <div class="field-label" id="iconeLabel" style="margin-top:12px">Ícone</div>
+      <div id="iconPicker" class="icon-picker" role="group" aria-labelledby="iconeLabel"></div>
       <div class="sheet-actions">
+        <button id="btnEditDelete" class="btn-danger">Deletar</button>
         <button id="btnEditCancel" class="btn-ghost">Cancelar</button>
         <button id="btnEditSave" class="btn-primary">Salvar</button>
       </div>
@@ -360,6 +412,22 @@
 
 <script>
 const ICONS = ['⚔️','🧙','🗡️','🔮','🛡️','🏹','✨','🐉','👑','🪄'];
+const SEX_ICONS = { f: '♀️', m: '♂️' };
+// Ícones do seletor: sexo (atalho padrão) + classes
+const PICKER_ICONS = [SEX_ICONS.f, SEX_ICONS.m, ...ICONS];
+// Cores base dos jogadores: fugem das cores semânticas do texto (azul/âmbar/vermelho
+// de Level, terracota de Força e verde-oliva de Total). São usadas só em fundo/contorno.
+const CORES = [
+  { id: 'violeta', nome: 'Violeta', hex: '#a78bfa' },
+  { id: 'ciano', nome: 'Ciano', hex: '#22d3ee' },
+  { id: 'rosa', nome: 'Rosa', hex: '#f472b6' },
+  { id: 'lima', nome: 'Lima', hex: '#a3e635' },
+  { id: 'magenta', nome: 'Magenta', hex: '#e879f9' },
+  { id: 'turquesa', nome: 'Turquesa', hex: '#2dd4bf' },
+  { id: 'indigo', nome: 'Índigo', hex: '#818cf8' },
+  { id: 'perola', nome: 'Pérola', hex: '#e2e8f0' },
+];
+const COR_IDS = CORES.map((c) => c.id);
 const MAX_PLAYERS = 8;
 const ORDER = 'level_forca';
 const STORAGE_KEY = 'n3-munchas-state-v1';
@@ -370,10 +438,10 @@ const $ = (id) => document.getElementById(id);
 
 function defaultPlayers() {
   return [
-    { id: 'p1', nome: 'Jogador 1', level: 3, forca: 5, icone: ICONS[0] },
-    { id: 'p2', nome: 'Jogador 2', level: 2, forca: 4, icone: ICONS[1] },
-    { id: 'p3', nome: 'Jogador 3', level: 1, forca: 3, icone: ICONS[2] },
-    { id: 'p4', nome: 'Jogador 4', level: 3, forca: 2, icone: ICONS[3] },
+    { id: 'p1', nome: 'Jogador 1', level: 3, forca: 5, icone: ICONS[0], sexo: '', cor: 'violeta' },
+    { id: 'p2', nome: 'Jogador 2', level: 2, forca: 4, icone: ICONS[1], sexo: '', cor: 'ciano' },
+    { id: 'p3', nome: 'Jogador 3', level: 1, forca: 3, icone: ICONS[2], sexo: '', cor: 'rosa' },
+    { id: 'p4', nome: 'Jogador 4', level: 3, forca: 2, icone: ICONS[3], sexo: '', cor: 'lima' },
   ];
 }
 
@@ -396,6 +464,44 @@ function levelColor(n) {
   return '#e6e8eb';
 }
 
+function colorOf(corId) {
+  return CORES.find((c) => c.id === corId) || CORES[0];
+}
+
+function hexToRgb(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+// Mistura a cor do jogador sobre a cor escura base (amount 0..1 da cor do jogador)
+function mixHex(top, base, amount) {
+  const a = hexToRgb(top);
+  const b = hexToRgb(base);
+  const part = (i) => Math.round(b[i] + (a[i] - b[i]) * amount).toString(16).padStart(2, '0');
+  return '#' + part(0) + part(1) + part(2);
+}
+
+// Variáveis CSS da identidade do jogador: fundo tingido + contornos (texto não muda)
+function colorVars(p) {
+  const hex = colorOf(p.cor).hex;
+  return {
+    '--pc': hex,
+    '--pc-bg': mixHex(hex, '#181a1d', 0.30),
+    '--pc-soft': mixHex(hex, '#202328', 0.16),
+    '--pc-row': mixHex(hex, '#181a1d', 0.16),
+    '--pc-bd': mixHex(hex, '#2a2d32', 0.62),
+  };
+}
+
+function styleAttr(p) {
+  return Object.entries(colorVars(p)).map(([k, v]) => `${k}:${v}`).join(';');
+}
+
+function applyColorVars(el, p) {
+  const vars = colorVars(p);
+  for (const k in vars) el.style.setProperty(k, vars[k]);
+}
+
 function normalizePlayers(raw) {
   if (!Array.isArray(raw)) return null;
   const out = [];
@@ -409,6 +515,9 @@ function normalizePlayers(raw) {
       level: clampInt(item.level, 0, 99, 0),
       forca: clampInt(item.forca, 0, 99, 0),
       icone: String(item.icone ?? ICONS[0]).slice(0, 16) || ICONS[0],
+      sexo: item.sexo === 'f' || item.sexo === 'm' ? item.sexo : '',
+      // Estados antigos (sem cor) recebem cores distintas pela ordem dos jogadores
+      cor: COR_IDS.includes(item.cor) ? item.cor : CORES[out.length % CORES.length].id,
     });
   }
   return out;
@@ -659,7 +768,7 @@ function renderGrid() {
   for (let i = 0; i < slots; i++) {
     const p = players[i];
     if (p) {
-      html += `<div class="slot" data-id="${esc(p.id)}" role="button" tabindex="0" aria-label="${esc(p.nome)}: Level ${p.level}, Força ${p.forca}, Total ${total(p)}">
+      html += `<div class="slot" data-id="${esc(p.id)}" style="${styleAttr(p)}" role="button" tabindex="0" aria-label="${esc(p.nome)}: Level ${p.level}, Força ${p.forca}, Total ${total(p)}">
         <div class="top"><div class="ic">${esc(p.icone)}</div><div class="nm">${esc(p.nome)}</div></div>
         <div class="kpi">
           <div class="kpi-item lv"><div class="lbl">Level</div><div class="val" style="color:${levelColor(p.level)}">${p.level}</div></div>
@@ -681,6 +790,7 @@ function renderActive() {
   const p = players.find((x) => x.id === currentId) || players[0];
   if (!p) { go('t1'); return; }
   currentId = p.id;
+  applyColorVars($('t2'), p);
   $('a-ic').textContent = p.icone;
   $('a-nm').textContent = p.nome;
   $('a-lv').textContent = p.level;
@@ -691,7 +801,7 @@ function renderActive() {
   const others = sortedPlayers().filter((x) => x.id !== p.id);
   $('others-list').innerHTML = others.length
     ? others.map((o) => `
-      <div class="row" data-id="${esc(o.id)}" role="button" tabindex="0" aria-label="${esc(o.nome)}: Level ${o.level}, Força ${o.forca}, Total ${total(o)}">
+      <div class="row" data-id="${esc(o.id)}" style="${styleAttr(o)}" role="button" tabindex="0" aria-label="${esc(o.nome)}: Level ${o.level}, Força ${o.forca}, Total ${total(o)}">
         <div class="ic">${esc(o.icone)}</div>
         <div class="nm">${esc(o.nome)}</div>
         <div class="st" style="color:${levelColor(o.level)}">${o.level}</div>
@@ -705,15 +815,16 @@ function renderRanking() {
   const sorted = sortedPlayers();
   $('ranking').innerHTML = sorted.length
     ? sorted.map((p, i) => `
-      <div class="rank-row">
+      <div class="rank-row" data-id="${esc(p.id)}" style="${styleAttr(p)}" role="button" tabindex="0" aria-label="${esc(p.nome)}: ${i + 1}º lugar, Level ${p.level}, Força ${p.forca}, Total ${total(p)}. Toque para configurar">
         <div class="rank-pos">${i + 1}º</div>
         <div class="ic">${esc(p.icone)}</div>
         <div class="nm">${esc(p.nome)}</div>
         <div class="st" style="color:${levelColor(p.level)}">${p.level}</div>
         <div class="st" style="color:var(--forca)">${p.forca}</div>
         <div class="tt">${total(p)}</div>
+        <div class="edit-ic" aria-hidden="true">✎</div>
       </div>`).join('')
-    : `<div class="empty-note">Nenhum jogador cadastrado</div>`;
+    : `<div class="empty-note">Nenhum jogador cadastrado — toque em “+ Jogador” para adicionar.</div>`;
 }
 
 function go(id) {
@@ -746,6 +857,11 @@ function nextPlayerName() {
   return `Jogador ${n}`;
 }
 
+function nextCorId() {
+  const used = new Set(players.map((p) => p.cor));
+  return (CORES.find((c) => !used.has(c.id)) || CORES[players.length % CORES.length]).id;
+}
+
 function addPlayer() {
   if (players.length >= MAX_PLAYERS) {
     showToast(`Limite de ${MAX_PLAYERS} jogadores atingido`);
@@ -754,7 +870,7 @@ function addPlayer() {
   const used = new Set(players.map((p) => p.icone));
   const icone = ICONS.find((i) => !used.has(i)) || ICONS[players.length % ICONS.length];
   const id = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  players.push({ id, nome: nextPlayerName(), level: 1, forca: 1, icone });
+  players.push({ id, nome: nextPlayerName(), level: 1, forca: 1, icone, sexo: '', cor: nextCorId() });
   updateModeButton();
   renderGrid();
   if ($('t2').classList.contains('active')) renderActive();
@@ -774,6 +890,8 @@ function adjust(stat, delta) {
 let editingId = null;
 let pendingRemoveId = null;
 let pickedIcon = ICONS[0];
+let pickedCor = CORES[0].id;
+let pickedSexo = '';
 let toastTimer = null;
 
 function openModal(id) {
@@ -789,23 +907,68 @@ function closeModals() {
   pendingRemoveId = null;
 }
 
-function openEdit() {
-  const p = players.find((x) => x.id === currentId);
+function openEdit(id = currentId) {
+  const p = players.find((x) => x.id === id);
   if (!p) return;
   editingId = p.id;
   pickedIcon = p.icone;
+  pickedSexo = p.sexo === 'f' || p.sexo === 'm' ? p.sexo : '';
+  pickedCor = colorOf(p.cor).id;
   $('editName').setCustomValidity('');
   $('editName').value = p.nome;
+  renderSexoPicker();
+  renderCorPicker();
   renderIconPicker();
   openModal('modalEdit');
   setTimeout(() => { $('editName').focus(); $('editName').select(); }, 40);
 }
 
+function renderSexoPicker() {
+  $('sexoPicker').querySelectorAll('.seg-btn').forEach((b) => {
+    const on = b.dataset.sexo === pickedSexo;
+    b.classList.toggle('selected', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+
+function renderCorPicker() {
+  $('colorPicker').innerHTML = CORES.map((c) => {
+    const on = c.id === pickedCor;
+    return `<button type="button" class="color-opt${on ? ' selected' : ''}" data-cor="${c.id}" style="--sw:${c.hex}" aria-label="Cor ${esc(c.nome)}" aria-pressed="${on}"><span class="dot"></span>${esc(c.nome)}</button>`;
+  }).join('');
+}
+
 function renderIconPicker() {
-  $('iconPicker').innerHTML = ICONS.map((ic) => {
+  $('iconPicker').innerHTML = PICKER_ICONS.map((ic) => {
     const on = ic === pickedIcon;
     return `<button type="button" class="icon-opt${on ? ' selected' : ''}" data-icon="${esc(ic)}" aria-label="Ícone ${esc(ic)}" aria-pressed="${on}">${esc(ic)}</button>`;
   }).join('');
+}
+
+function pickSexo(sexo) {
+  // Tocar no sexo já selecionado desmarca; o ícone atual é mantido
+  if (pickedSexo === sexo) {
+    pickedSexo = '';
+  } else {
+    pickedSexo = sexo;
+    pickedIcon = SEX_ICONS[sexo]; // atalho: sexo define o ícone padrão ♀️/♂️
+  }
+  renderSexoPicker();
+  renderIconPicker();
+}
+
+function pickIcon(icone) {
+  pickedIcon = icone;
+  if (icone === SEX_ICONS.f) pickedSexo = 'f';
+  else if (icone === SEX_ICONS.m) pickedSexo = 'm';
+  renderSexoPicker();
+  renderIconPicker();
+}
+
+function pickCor(cor) {
+  if (!COR_IDS.includes(cor)) return;
+  pickedCor = cor;
+  renderCorPicker();
 }
 
 function saveEdit() {
@@ -821,13 +984,15 @@ function saveEdit() {
   $('editName').setCustomValidity('');
   p.nome = nome;
   p.icone = pickedIcon;
+  p.sexo = pickedSexo;
+  p.cor = pickedCor;
   closeModals();
   renderAll();
   syncState();
 }
 
-function askRemove() {
-  const p = players.find((x) => x.id === currentId);
+function askRemove(id) {
+  const p = players.find((x) => x.id === (id || currentId));
   if (!p) return;
   pendingRemoveId = p.id;
   $('confirmText').textContent = `“${p.nome}” será removido para todos os jogadores conectados.`;
@@ -963,8 +1128,10 @@ function init() {
   $('btnRanking').addEventListener('click', () => go('t3'));
   $('btnBack2').addEventListener('click', () => go('t1'));
   $('btnBack3').addEventListener('click', () => go('t1'));
-  $('btnEdit').addEventListener('click', openEdit);
-  $('btnRemove').addEventListener('click', askRemove);
+  $('btnEdit').addEventListener('click', () => openEdit(currentId));
+  $('btnRemove').addEventListener('click', () => askRemove(currentId));
+  $('btnAddRanking').addEventListener('click', addPlayer);
+  $('btnEditDelete').addEventListener('click', () => askRemove(editingId));
   $('btnLvMinus').addEventListener('click', () => adjust('level', -1));
   $('btnLvPlus').addEventListener('click', () => adjust('level', 1));
   $('btnForcaMinus').addEventListener('click', () => adjust('forca', -1));
@@ -997,15 +1164,25 @@ function init() {
   $('others-list').addEventListener('click', handleOthers);
   activateOnKey($('others-list'), handleOthers);
 
+  // Tocar em uma linha do ranking abre a configuração do jogador
+  const handleRanking = (e) => {
+    const row = e.target.closest('.rank-row[data-id]');
+    if (row) openEdit(row.dataset.id);
+  };
+  $('ranking').addEventListener('click', handleRanking);
+  activateOnKey($('ranking'), handleRanking);
+
+  $('sexoPicker').addEventListener('click', (e) => {
+    const btn = e.target.closest('.seg-btn');
+    if (btn) pickSexo(btn.dataset.sexo);
+  });
+  $('colorPicker').addEventListener('click', (e) => {
+    const btn = e.target.closest('.color-opt');
+    if (btn) pickCor(btn.dataset.cor);
+  });
   $('iconPicker').addEventListener('click', (e) => {
     const btn = e.target.closest('.icon-opt');
-    if (!btn) return;
-    pickedIcon = btn.dataset.icon;
-    $('iconPicker').querySelectorAll('.icon-opt').forEach((b) => {
-      const on = b === btn;
-      b.classList.toggle('selected', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
+    if (btn) pickIcon(btn.dataset.icon);
   });
 
   document.querySelectorAll('.overlay').forEach((ov) => {
