@@ -50,12 +50,41 @@ O servidor sobe em `http://localhost:3000` (ou na porta definida em `PORT`), ser
 
 ## Configurar o servidor no app
 
-Toque na engrenagem (⚙) da Tela 1 para definir o endereço do servidor:
+Ordem de prioridade para escolher o servidor WebSocket:
 
-- **Servido pelo próprio notebook (`http://IP_LOCAL:3000`):** a conexão é automática, sem configuração.
-- **GitHub Pages (HTTPS) ou outro host estático:** informe o endereço, por exemplo `192.168.0.10:3000` ou `wss://seu-tunel`.
-- **Limitação de HTTPS:** navegadores bloqueiam `ws://` a partir de páginas `https://` (mixed content). Para sincronizar com o notebook a partir do Pages é preciso um túnel `wss://`; na prática, o caminho mais simples é cada celular abrir `http://IP_LOCAL:3000` diretamente.
+1. **Endereço salvo pela engrenagem (⚙) neste aparelho** — sobrepõe tudo (útil para testes ou para forçar `wss://` manualmente). "Restaurar padrão" apaga esse ajuste.
+2. **Mesma origem** — quando o app foi aberto pelo próprio servidor do notebook (`http://IP_LOCAL:3000`), conecta sozinho em `ws://IP_LOCAL:3000`, sem configuração.
+3. **`wsUrl` de `public/server-config.json`** — usado pelo GitHub Pages (HTTPS) e por outros hosts estáticos, para todos os jogadores de uma vez.
+4. **Nenhum dos anteriores** — o app funciona como **PWA local** (estado no `localStorage`), sem sincronização.
+
+- **Limitação de HTTPS:** navegadores bloqueiam `ws://` a partir de páginas `https://` (mixed content). Por isso o campo do Pages precisa ser `wss://` (túnel); um `192.168.x.x:3000` só funciona se a página for aberta em `http://`.
 - **Service Worker/offline:** só é registrado em `localhost` ou HTTPS. Em `http://IP_LOCAL:3000` o app funciona online com sincronização, porém sem cache offline nem instalação como PWA.
+
+## Usar o link do GitHub Pages com o servidor do notebook
+
+O objetivo é ter **um único link** para os jogadores (`https://USUARIO.github.io/N3-Munchas/`):
+
+- Notebook/túnel desligado → o Pages abre como **PWA local** (offline, estado no aparelho).
+- Notebook + túnel ligados → o Pages lê `public/server-config.json`, conecta no `wss://` publicado e sincroniza. Se o servidor cair no meio do jogo, cada celular continua funcionando localmente e tenta reconectar a cada 2 s; ao conectar, o estado do servidor é a fonte da verdade.
+
+Como configurar o túnel (uma vez):
+
+1. Escolha um túnel que exponha a porta 3000 do notebook com TLS e WebSocket. Exemplos:
+   - **Tailscale Funnel** (URL fixa, grátis): `tailscale funnel 3000` → use `wss://NOME_DA_MAQUINA.tailXXXX.ts.net`.
+   - **Cloudflare Tunnel** (URL fixa com túnel nomeado + domínio próprio; ou quick tunnel com URL aleatória): `cloudflared tunnel --url http://localhost:3000` → copie a URL `https://xxxx.trycloudflare.com` e use `wss://xxxx.trycloudflare.com`. Em quick tunnel a URL muda a cada execução.
+   - **ngrok** (domínio estático grátis na conta): `ngrok http 3000` → use `wss://seu-dominio.ngrok-free.app`.
+2. Edite `public/server-config.json` e coloque a URL em `wsUrl`:
+   ```json
+   { "wsUrl": "wss://NOME_DO_TUNEL" }
+   ```
+3. Commit e push na `main`. O GitHub Pages republica em cerca de 1 minuto e todos os celulares passam a usar esse servidor ao abrir o link.
+4. Para desligar o servidor remoto (e voltar a ser só PWA local no Pages), deixe `"wsUrl": ""` e faça push novamente.
+
+Observações:
+
+- `server-config.json` nunca é guardado no cache do Service Worker: a troca de endereço vale na próxima abertura do app com internet.
+- Sem túnel, dá para sincronizar abrindo `http://IP_LOCAL:3000` em cada celular; o link do Pages continua servindo de PWA local/offline.
+- Ao trocar a `public/` (HTML/CSS/JS), incremente a constante `CACHE` em `public/sw.js` (ex.: `n3-munchas-v2`) para que quem já tem o app instalado receba a atualização.
 
 ## Funcionalidades
 
@@ -65,6 +94,7 @@ Toque na engrenagem (⚙) da Tela 1 para definir o endereço do servidor:
 - Edição de nome e ícone (10 opções) e remoção com confirmação na Tela 2.
 - Estado salvo no `localStorage` como fallback offline; ao conectar, o estado do servidor é a fonte da verdade.
 - Reconexão automática a cada 2 segundos e indicador de status (online/conectando/offline).
+- No GitHub Pages, descobre o servidor publicado em `public/server-config.json` e, sem servidor, funciona como PWA local.
 
 ## Estrutura do projeto
 
@@ -77,6 +107,7 @@ N3-Munchas/
 │   ├── index.html
 │   ├── manifest.json
 │   ├── sw.js
+│   ├── server-config.json
 │   ├── .nojekyll
 │   └── icons/
 │       ├── icon-192.png

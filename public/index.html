@@ -306,7 +306,7 @@
       <button class="sheet-close" data-close aria-label="Fechar">✕</button>
     </div>
     <div class="sheet-body">
-      <p class="hint">No celular, conecte ao notebook na mesma rede Wi-Fi. Preencha o endereço do servidor ou deixe em branco para usar o próprio endereço que abriu esta página.</p>
+      <p class="hint">No celular, conecte ao notebook na mesma rede Wi-Fi. Preencha para forçar um servidor neste aparelho; em branco, o app usa o servidor desta página (se aberto pelo notebook) ou o endereço publicado em <code>server-config.json</code> (GitHub Pages).</p>
       <label class="field-label" for="serverInput">Endereço do servidor</label>
       <input id="serverInput" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="192.168.0.10:3000">
       <p class="hint small">Exemplos: <code>192.168.0.10:3000</code>, <code>ws://192.168.0.10:3000</code> ou <code>wss://seu-tunel</code>.</p>
@@ -364,6 +364,7 @@ const MAX_PLAYERS = 8;
 const ORDER = 'level_forca';
 const STORAGE_KEY = 'n3-munchas-state-v1';
 const SERVER_KEY = 'n3-munchas-server';
+const REMOTE_CONFIG_URL = 'server-config.json';
 
 const $ = (id) => document.getElementById(id);
 
@@ -441,6 +442,21 @@ function loadLocal() {
 let ws = null;
 let wsUrl = null;
 let reconnectTimer = null;
+let remoteConfigUrl = '';
+
+// Endereço publicado no repositório (public/server-config.json).
+// Retorna string (pode ser vazia), ou null quando está offline/sem o arquivo.
+async function loadRemoteConfig() {
+  try {
+    const res = await fetch(REMOTE_CONFIG_URL, { cache: 'no-store' });
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (!data || typeof data.wsUrl !== 'string') return '';
+    return data.wsUrl.trim();
+  } catch (e) {
+    return null;
+  }
+}
 
 function buildWsUrl(address) {
   let value = String(address || '').trim();
@@ -466,13 +482,23 @@ function defaultServerUrl() {
 }
 
 function resolveServerUrl() {
+  // 1) Endereço forçado manualmente pela engrenagem neste aparelho
   let saved = null;
   try { saved = localStorage.getItem(SERVER_KEY); } catch (e) { saved = null; }
   if (saved) {
     const url = buildWsUrl(saved);
     if (url) return url;
   }
-  return defaultServerUrl();
+  // 2) Página aberta pelo próprio servidor do notebook (http://IP:3000): mesma origem
+  const local = defaultServerUrl();
+  if (local) return local;
+  // 3) Página estática (GitHub Pages): servidor publicado em server-config.json
+  if (remoteConfigUrl) {
+    const remote = buildWsUrl(remoteConfigUrl);
+    if (remote) return remote;
+  }
+  // 4) Nada configurado: funciona como PWA local
+  return null;
 }
 
 function statusLabel() {
@@ -507,11 +533,13 @@ function updateServerNote() {
   const auto = defaultServerUrl();
   let text = '';
   if (saved) {
-    text = `Endereço configurado: ${buildWsUrl(saved) || saved} — status: ${statusLabel()}.`;
+    text = `Endereço configurado neste aparelho: ${buildWsUrl(saved) || saved} — status: ${statusLabel()}.`;
   } else if (auto) {
     text = `Usando o servidor desta página: ${auto} — status: ${statusLabel()}.`;
+  } else if (remoteConfigUrl) {
+    text = `Servidor publicado em ${REMOTE_CONFIG_URL}: ${buildWsUrl(remoteConfigUrl) || remoteConfigUrl} — status: ${statusLabel()}.`;
   } else {
-    text = `Sem servidor configurado — status: ${statusLabel()}.`;
+    text = `Sem servidor configurado — status: ${statusLabel()} (PWA local).`;
   }
   if (location.protocol === 'https:') {
     text += ' Esta página está em HTTPS e o navegador bloqueia conexões ws:// sem TLS. Para sincronizar, use um túnel wss:// ou abra o app em http://IP_DO_NOTE:3000.';
@@ -941,10 +969,31 @@ function init() {
   });
 
   renderAll();
-  connectWS();
+
+  // No GitHub Pages, descobre o servidor publicado em server-config.json antes de conectar.
+  // Se estiver offline ou sem servidor configurado, segue como PWA local.
+  loadRemoteConfig().then((value) => {
+    if (value !== null) remoteConfigUrl = value;
+    connectWS();
+  });
+  document.addEventListener('visibilitychange', refreshRemoteConfig);
+  window.addEventListener('online', refreshRemoteConfig);
 
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+}
+
+async function refreshRemoteConfig() {
+  if (document.visibilityState === 'hidden') return;
+  let saved = null;
+  try { saved = localStorage.getItem(SERVER_KEY); } catch (e) { saved = null; }
+  if (saved) return; // configuração manual deste aparelho tem prioridade
+  const value = await loadRemoteConfig();
+  if (value === null) return; // sem rede: mantém o que já tinha
+  if (value !== remoteConfigUrl) {
+    remoteConfigUrl = value;
+    connectWS();
   }
 }
 

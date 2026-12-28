@@ -31,6 +31,10 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  // server-config.json é sempre buscado na rede (nunca do cache do SW),
+  // para que a troca de servidor publicada no repositório valha na próxima abertura.
+  if (url.pathname.endsWith('/server-config.json')) return;
+
   e.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;
