@@ -100,6 +100,9 @@ Observações:
 
 ```text
 N3-Munchas/
+├── .github/
+│   └── workflows/
+│       └── deploy-pages.yml
 ├── server/
 │   ├── package.json
 │   └── server.js
@@ -119,9 +122,11 @@ N3-Munchas/
 
 ## Publicar no GitHub Pages
 
-1. Crie o repositório público `N3-Munchas` e faça push da branch `main`.
-2. Em **Settings → Pages**, selecione **Deploy from a branch**: branch `main`, pasta `/public`.
-3. O PWA ficará em `https://USUARIO.github.io/N3-Munchas/`.
+O GitHub Pages só aceita `/` ou `/docs` como pasta ao publicar direto de uma branch. Por isso o deploy usa o workflow `.github/workflows/deploy-pages.yml`, que publica o conteúdo de `public/` como artefato do Pages a cada push na `main`.
+
+1. Em **Settings → Pages → Build and deployment**, selecione **Source: GitHub Actions** (ou rode `gh api --method POST repos/USUARIO/N3-Munchas/pages -f build_type=workflow`).
+2. Faça push na `main` (alterações em `public/` já disparam o workflow **Deploy GitHub Pages**).
+3. O PWA fica em `https://USUARIO.github.io/N3-Munchas/` (neste repo: `https://jownasc.github.io/N3-Munchas/`).
 
 ## Protocolo WebSocket
 
