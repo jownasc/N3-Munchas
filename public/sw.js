@@ -1,4 +1,4 @@
-const CACHE = 'n3-munchas-v5';
+const CACHE = 'n3-munchas-v6';
 // Caminhos relativos funcionam tanto em http://localhost:3000/ quanto em GitHub Pages (/N3-Munchas/)
 const ASSETS = [
   './',
@@ -6,6 +6,8 @@ const ASSETS = [
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  './fonts/bree-serif-400.woff2',
+  './fonts/nunito-var.woff2',
 ];
 
 self.addEventListener('install', (e) => {

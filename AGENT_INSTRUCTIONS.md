@@ -9,15 +9,16 @@ Checklist de verificação:
 - [ ] `server/package.json` tem `express` e `ws`; rodar `npm install` e `npm start` sem erros.
 - [ ] `server/server.js` sobe na porta 3000, aceita conexões WebSocket e faz broadcast de `state`.
 - [ ] `public/index.html` carrega sem erros no console, registra `sw.js`, conecta ao WS e renderiza as 3 telas.
-- [ ] `public/manifest.json` aponta para ícones existentes em `public/icons/`.
-- [ ] `public/sw.js` faz cache dos assets e permite uso offline.
-- [ ] Testar em viewport de celular (ex.: 390x844) no DevTools.
+- [ ] `public/manifest.json` aponta para ícones existentes em `public/icons/` e usa tema `#16120e`.
+- [ ] `public/sw.js` faz cache dos 7 assets do cache `n3-munchas-v6` (incluindo as 2 fontes locais em `public/fonts/`) e permite uso offline.
+- [ ] Testar em viewport de celular (390×844) no DevTools, incluindo o modo 8 compacto, o modal de configuração e o certificado de vitória.
 - [ ] Verificar se `connectWS()` no GitHub Pages precisa de IP fixo do notebook; se sim, adicionar campo de configuração de IP na UI (ex.: botão de engrenagem na Tela 1).
 - [ ] Corrigir qualquer erro de sintaxe, CSS quebrado ou lógica de ordenação (`Level DESC, Força DESC`).
 - [ ] Sugerir melhorias de UI/UX onde necessário (ex.: feedback visual ao tocar, confirmação ao salvar e resetar rodada, configuração de jogador com nome/sexo/cor/ícone no ranking).
 - [ ] Validar os fluxos do elenco fixo: 8 jogadores, botão ON/OFF no Ranking (e Desabilitar/Habilitar no modal), impedir desabilitar o último habilitado, modo 8 automático com 5+ habilitados e nenhum botão de adicionar/deletar.
-- [ ] Validar os dois ícones juntos (ícone escolhido no quadrado + selo ♀️/♂️ no canto) na Tela 1, Tela 2, lista de outros, ranking e histórico.
-- [ ] Validar a rodada: Level máximo 10, animação de vitória com coroa e “Parabéns, Nome!”, coroa 👑 no nome, faixa “Salvar e resetar”, confirmação, snapshot no histórico do Ranking, reset 0/0 e bloqueio dos botões `−`/`+` após a vitória.
+- [ ] Validar os dois ícones juntos (ícone escolhido na ficha redonda + selo ♀️/♂️ no canto) na Tela 1, Tela 2, lista de outros, ranking e histórico.
+- [ ] Validar a rodada: Level máximo 10, certificado de vitória em papel com moeda-selo (coroa SVG inline) e “Parabéns, Nome!”, coroa SVG inline no nome, faixa “Salvar e resetar”, confirmação, snapshot no histórico do Ranking em ficha de papel, reset 0/0 e bloqueio dos botões `−`/`+` após a vitória.
+- [ ] Preservar a linguagem visual de mesa de madeira: fundo quente `#16120e`/`#211a14`/`#2a2118`, cartas de papelão em relevo, fichas redondas, fichas de papel para histórico/modais, fontes locais Bree Serif + Nunito, cores dos jogadores (`CORES`) e cores semânticas (Level azul/âmbar/vermelho, Força terracota, Total verde-oliva, `−` vermelho/`+` verde).
 
 ## 2. Investigar o sistema
 

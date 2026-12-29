@@ -6,24 +6,25 @@ Contador de **Level, Força e Total** para partidas de Munchkin, feito como PWA 
 
 Em mesas grandes (4 a 8 jogadores), anotar Level e Força no papel ou em apps genéricos gera confusão. O N3 Munchas resolve isso com:
 
-- **Tela 1 — Grade:** visão geral dos jogadores habilitados (4 espaços ou 8 quando há mais de 4 habilitados), cada card com Level, Força e Total em destaque.
-- **Tela 2 — Foco:** botões gigantes de `−`/`+` para Level e Força do jogador ativo, Total em bloco único embaixo, e lista dos outros jogadores habilitados ordenada por `Level > Força` (para ver quem pode ajudar sem sair da tela).
-- **Tela 3 — Ranking + configuração:** lista dos jogadores habilitados ordenada por Level e depois Força, seção de desabilitados e histórico de rodadas salvas. Toque em um jogador para configurar nome, sexo (♀️/♂️), cor base, ícone ou habilitar/desabilitar; o botão **ON/OFF** de cada linha também alterna a exibição. O elenco é fixo de 8 jogadores: não há “+ Jogador” nem exclusão.
+- **Tela 1 — Mesa:** visão geral dos jogadores habilitados (4 cartas ou 8 quando há mais de 4 habilitados), cada carta de papelão com Level, Força e Total em destaque; espaços vazios levam ao Ranking.
+- **Tela 2 — Foco:** tabuleiro do jogador ativo com botões táteis de `−`/`+` para Level e Força, Total em faixa inferior, e placar dos outros jogadores habilitados ordenado por `Level > Força` (para ver quem pode ajudar sem sair da tela).
+- **Tela 3 — Ranking + configuração:** lista dos jogadores habilitados ordenada por Level e depois Força, seção de desabilitados e histórico de rodadas salvas em fichas de papel. Toque em um jogador para configurar nome, sexo (♀️/♂️), cor base, ícone ou habilitar/desabilitar; o botão **ON/OFF** de cada linha também alterna a exibição. O elenco é fixo de 8 jogadores: não há “+ Jogador” nem exclusão.
 
 ## Design e decisões de UX
 
-- **Fundo escuro (`#0f1012`)** para economia de bateria e conforto em ambiente de mesa.
+- **Mesa de madeira escura (`#16120e` / `#211a14` / `#2a2118`)** com cartas de papelão em relevo, fichas redondas de ícone, selos de sexo, ficha de papel envelhecido para histórico/modais e tipografia de jogo de tabuleiro: **Bree Serif** para nomes/números/títulos e **Nunito** para interface, servidas localmente em `public/fonts/` (`woff2`).
 - **Cores:**
-  - Level: gradiente de elevação **azul (`1–3`) → âmbar (`4–7`) → vermelho (`8+`)**; zero fica branco. Sem verde no gradiente.
-  - Força: terracota suave (`#c98474`).
-  - Total: verde-oliva suave (`#93b36e`).
-  - Botões: `−` com contorno vermelho, `+` com contorno verde.
-  - **Cor do jogador (8 opções):** Violeta, Ciano, Rosa, Lima, Magenta, Turquesa, Índigo e Pérola — escolhidas para não competir com as cores semânticas do texto. A cor é aplicada em **tons suaves** (misturada ao fundo escuro): fundo tingido do card/linha, barra lateral e contorno das KPIs (grade, foco e ranking); os números continuam com as cores de Level/Força/Total. Cada um dos 8 jogadores fixos já vem com uma cor e um ícone padrão; a cor pode ser trocada na configuração.
-- **Sem KPIs, sem gráficos, sem excesso de cores** — foco em leitura à distância e toque rápido.
-- **Tamanho real de tela:** `100dvh`, `viewport-fit=cover` e safe-area insets para iOS/Android.
-- **Ícones e sexo (os dois juntos):** 10 classes customizáveis (Guerreiro, Mago, Odalisca etc.) usando emojis como fallback; podem ser trocados por SVG/upload no futuro. O **ícone escolhido** fica no quadrado e o **sexo** (♀️/♂️) é um selo no canto desse mesmo quadrado — na Tela 1, na Tela 2, na lista de outros, no ranking e no histórico. Um nunca substitui o outro; tocar no sexo já marcado desmarca.
+  - Level: gradiente de elevação **azul (`#6aa8dd`, `1–3`) → âmbar (`#dfb257`, `4–7`) → vermelho (`#de7462`, `8+`)**; zero fica em tom suave (`#b6a58e`). Sem verde no gradiente.
+  - Força: terracota clara (`#cf8c79`).
+  - Total: verde-oliva claro (`#a3c078`).
+  - Botões: `−` com contorno vermelho, `+` com contorno verde; botões com relevo físico (borda + sombra inferior curta).
+  - **Cor do jogador (8 opções):** Violeta, Ciano, Rosa, Lima, Magenta, Turquesa, Índigo e Pérola — escolhidas para não competir com as cores semânticas do texto. A cor é aplicada em **lavagens suaves misturadas à base quente** (`--pc-bg`, `--pc-soft`, `--pc-row`, `--pc-bd`, `--pc-bar`): fundo da carta/linha, ficha do ícone, barra lateral e contorno; os números continuam com as cores de Level/Força/Total. Cada um dos 8 jogadores fixos já vem com uma cor e um ícone padrão; a cor pode ser trocada na configuração.
+- **Sem gráficos, sem excesso de cores** — foco em leitura à distância e toque rápido. O histórico usa papel envelhecido com cores semânticas escuras próprias para contraste sobre o papel.
+- **Tamanho real de tela:** `100dvh`, `viewport-fit=cover` e safe-area insets para iOS/Android; viewport de referência **390×844**, incluindo o modo 8 compacto.
+- **Barra superior:** wordmark “N3 Munchas”, lâmpada de status da conexão e “Rodada N”; botões de engrenagem (servidor), Modo 4/8 e Ranking.
+- **Ícones e sexo (os dois juntos):** 10 classes customizáveis (Guerreiro, Mago, Odalisca etc.) usando emojis como fallback; podem ser trocados por SVG/upload no futuro. O **ícone escolhido** fica em uma **ficha redonda** (`.ic`) e o **sexo** (♀️/♂️) é um selo redondo no canto dessa ficha — na Tela 1, na Tela 2, na lista de outros, no ranking e no histórico. Um nunca substitui o outro; tocar no sexo já marcado desmarca.
 - **Elenco fixo e habilitação visual:** são sempre 8 jogadores fixos (`p1`–`p8`), sem adicionar nem deletar. Os 4 primeiros começam habilitados e os demais desabilitados. No Ranking, o botão **ON/OFF** (ou o botão Desabilitar/Habilitar dentro do modal de configuração) mostra ou esconde o jogador das telas de jogo; não é permitido desabilitar o último jogador habilitado. Com 5 ou mais habilitados a grade passa automaticamente para o modo 8.
-- **Vitória no Level 10 e rodada:** o Level máximo é **10**. Quando qualquer jogador chega ao Level 10, aparece uma animação em tela cheia com coroa e “Parabéns, Nome!”, o jogador ganha uma coroa 👑 ao lado do nome e uma faixa no topo fica com o botão **Salvar e resetar**. Depois da vitória os botões `−`/`+` ficam bloqueados até resetar. “Salvar e resetar” pede confirmação, guarda um **snapshot final da rodada** no histórico (exibido no Ranking, com data, vencedor e classificação final), avança o número da rodada e zera Level e Força de todos os jogadores para 0/0, removendo as coroas.
+- **Vitória no Level 10 e rodada:** o Level máximo é **10**. Quando qualquer jogador chega ao Level 10, aparece um **certificado em papel** com moeda-selo dourada (coroa em SVG inline) e “Parabéns, Nome!”, o jogador ganha uma coroa em SVG inline ao lado do nome e uma faixa no topo com o botão **Salvar e resetar**. Depois da vitória os botões `−`/`+` ficam bloqueados até resetar. “Salvar e resetar” pede confirmação em ficha de papel, guarda um **snapshot final da rodada** no histórico (exibido no Ranking, com data, vencedor e classificação final), avança o número da rodada e zera Level e Força de todos os jogadores para 0/0, removendo as coroas.
 
 ## Decisões técnicas
 
@@ -49,7 +50,7 @@ O servidor sobe em `http://localhost:3000` (ou na porta definida em `PORT`), ser
 2. Descubra o IP local do notebook (`ipconfig` no Windows ou `ip addr` no Linux).
 3. Abra `http://IP_LOCAL:3000` no navegador do celular.
 4. Se não abrir, libere a porta 3000 no firewall do notebook.
-5. O pontinho ao lado de "Jogadores" fica verde quando o WebSocket está conectado.
+5. A lâmpada de status ao lado de “N3 Munchas / Rodada N” fica verde quando o WebSocket está conectado.
 
 ## Configurar o servidor no app
 
@@ -87,17 +88,17 @@ Observações:
 
 - `server-config.json` nunca é guardado no cache do Service Worker: a troca de endereço vale na próxima abertura do app com internet.
 - Sem túnel, dá para sincronizar abrindo `http://IP_LOCAL:3000` em cada celular; o link do Pages continua servindo de PWA local/offline.
-- Ao trocar a `public/` (HTML/CSS/JS), incremente a constante `CACHE` em `public/sw.js` (ex.: `n3-munchas-v5`) para que quem já tem o app instalado receba a atualização.
+- Ao trocar a `public/` (HTML/CSS/JS/fontes), incremente a constante `CACHE` em `public/sw.js` (ex.: `n3-munchas-v6`) para que quem já tem o app instalado receba a atualização. O cache v6 guarda 7 assets: `./`, `index.html`, `manifest.json`, os 2 ícones e as 2 fontes `fonts/bree-serif-400.woff2` e `fonts/nunito-var.woff2`.
 
 ## Funcionalidades
 
 - Grade com 4 ou 8 espaços conforme a quantidade de jogadores habilitados (o modo 8 é ativado automaticamente ao passar de 4 habilitados); tocar num espaço vazio abre o Ranking para habilitar alguém.
 - Ajuste de Level (0 a 10) e Força (0 a 99) com `−`/`+`; ao atingir Level 10 a rodada é vencida e os ajustes ficam bloqueados até salvar e resetar.
 - Ranking e lista de "outros jogadores" (somente habilitados) ordenados por **Level DESC, Força DESC**.
-- **Ranking como configuração de jogadores:** toque em uma linha do ranking para editar **Nome**, **Sexo** (selo ♀️/♂️ no canto do ícone escolhido), **Cor base** (8 cores), **Ícone** (10 classes) ou **Desabilitar/Habilitar**. O botão **ON/OFF** na própria linha alterna a exibição sem abrir o modal.
-- A mesma configuração completa também abre pelo lápis (✎) da Tela 2.
-- **Rodadas:** vitória no Level 10 com animação de coroa + “Parabéns, Nome!”, coroa 👑 junto ao nome do vencedor, faixa com botão “Salvar e resetar”, confirmação, snapshot salvo no histórico (até 50 rodadas, exibido no Ranking) e reset de todos para Level 0 / Força 0. O número da rodada e o histórico também ficam no `localStorage` e sincronizam pelo servidor.
-- Identificação à distância: cor do jogador em tons suaves no fundo do card/linha, na barra lateral e no contorno das KPIs, sem alterar as cores semânticas dos números.
+- **Ranking como configuração de jogadores:** toque em uma linha do ranking para editar **Nome**, **Sexo** (selo ♀️/♂️ no canto da ficha do ícone escolhido), **Cor base** (8 cores), **Ícone** (10 classes) ou **Desabilitar/Habilitar** em modal de ficha de papel. O botão **ON/OFF** na própria linha alterna a exibição sem abrir o modal; o primeiro colocado ganha medalhão dourado.
+- A mesma configuração completa também abre pelo botão de lápis (SVG inline) da Tela 2.
+- **Rodadas:** vitória no Level 10 com certificado em papel + moeda-selo e “Parabéns, Nome!”, coroa em SVG inline junto ao nome do vencedor, faixa com botão “Salvar e resetar”, confirmação em papel, snapshot salvo no histórico (até 50 rodadas, exibido no Ranking em fichas de papel expansíveis) e reset de todos para Level 0 / Força 0. O número da rodada aparece na barra superior e também fica no `localStorage` e sincroniza pelo servidor.
+- Identificação à distância: cor do jogador em lavagens suaves na base quente no fundo da carta/linha, na ficha do ícone, na barra lateral e no contorno, sem alterar as cores semânticas dos números.
 - Estados antigos são migrados ao carregar: jogadores sem `cor`/`sexo` ganham cores distintas por posição; ícones ♀️/♂️ antigos viram sexo + ícone de classe; elencos com menos de 8 jogadores são completados com os jogadores fixos restantes desabilitados.
 - Estado salvo no `localStorage` como fallback offline; ao conectar, o estado do servidor é a fonte da verdade.
 - Reconexão automática a cada 2 segundos e indicador de status (online/conectando/offline).
@@ -120,6 +121,9 @@ N3-Munchas/
 │   ├── sw.js
 │   ├── server-config.json
 │   ├── .nojekyll
+│   ├── fonts/
+│   │   ├── bree-serif-400.woff2
+│   │   └── nunito-var.woff2
 │   └── icons/
 │       ├── icon-192.png
 │       └── icon-512.png
