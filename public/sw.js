@@ -1,4 +1,4 @@
-const CACHE = 'n3-munchas-v6';
+const CACHE = 'n3-munchas-v7';
 // Caminhos relativos funcionam tanto em http://localhost:3000/ quanto em GitHub Pages (/N3-Munchas/)
 const ASSETS = [
   './',
@@ -9,11 +9,33 @@ const ASSETS = [
   './fonts/bree-serif-400.woff2',
   './fonts/nunito-var.woff2',
 ];
+const SPRITE_MANIFEST = './sprites/sprites.json';
+
+// Pré-cache tolerante dos sprites: usa a lista `files` publicada em sprites.json.
+// Se algum PNG faltar, o restante continua disponível offline e o app cai no glifo.
+async function precacheSprites(cache) {
+  try {
+    const res = await fetch(SPRITE_MANIFEST, { cache: 'reload' });
+    if (!res.ok) return;
+    const data = await res.json();
+    const files = Array.isArray(data.files) ? data.files : [];
+    const urls = [SPRITE_MANIFEST, ...files.map((f) => `./sprites/${String(f).replace(/^\/+/, '')}`)];
+    await Promise.allSettled(urls.map(async (url) => {
+      try {
+        const response = await fetch(url, { cache: 'reload' });
+        if (response && response.ok) await cache.put(url, response);
+      } catch (err) { /* arquivo opcional: o fetch em tempo de execução tenta de novo */ }
+    }));
+  } catch (err) { /* sem manifesto agora: o fetch em tempo de execução continua funcionando */ }
+}
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE)
-      .then((c) => c.addAll(ASSETS))
+      .then(async (c) => {
+        await c.addAll(ASSETS);
+        await precacheSprites(c);
+      })
       .then(() => self.skipWaiting())
   );
 });

@@ -263,6 +263,41 @@
     background-image: linear-gradient(165deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, 0) 55%, rgba(0, 0, 0, .15));
     box-shadow: 0 4px 0 #0d0a07, inset 0 1px 0 rgba(255, 255, 255, .06);
   }
+  .kpi-top {
+    display: flex; align-items: center; gap: 11px; margin: 0 0 9px; padding: 0 0 9px;
+    border-bottom: 1.5px dashed var(--pc-bd, var(--border));
+  }
+  .sprite-box {
+    position: relative; flex-shrink: 0; width: 88px; height: 88px; border-radius: 14px;
+    display: grid; place-items: center; overflow: hidden;
+    border: 1.5px solid var(--pc-bd, var(--border));
+    background-color: var(--pc-soft, #231c15);
+    background-image:
+      radial-gradient(72% 32% at 50% 88%, rgba(0, 0, 0, .36), transparent 72%),
+      linear-gradient(165deg, rgba(255, 255, 255, .07), rgba(0, 0, 0, .14));
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, .06), inset 0 -3px 6px rgba(0, 0, 0, .24);
+  }
+  .sprite-canvas {
+    display: block; width: 64px; height: 64px;
+    image-rendering: crisp-edges; image-rendering: pixelated;
+  }
+  .sprite-canvas[hidden], .sprite-fallback[hidden] { display: none; }
+  .sprite-fallback { font-size: 34px; line-height: 1; }
+  .sprite-meta { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+  .sprite-kicker {
+    font-size: 9px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase;
+    color: var(--muted); line-height: 1;
+  }
+  .sprite-classe {
+    max-width: 100%; font-family: var(--font-display); font-weight: 400; font-size: 22px; line-height: 1.05;
+    color: #f7eedc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .sprite-stage { font-size: 10.5px; font-weight: 800; line-height: 1.25; color: var(--muted); }
+  @media (min-width: 600px) {
+    .sprite-box { width: 112px; height: 112px; border-radius: 16px; }
+    .sprite-canvas { width: 96px; height: 96px; }
+    .sprite-classe { font-size: 26px; }
+  }
   .board-grid { display: grid; grid-template-columns: 1fr 1fr; }
   .kpi-col { display: flex; flex-direction: column; align-items: center; padding: 0 6px; min-width: 0; }
   .kpi-col + .kpi-col { border-left: 1.5px dashed var(--pc-bd, var(--border)); }
@@ -532,14 +567,27 @@
   .seg-btn:active, .color-opt:active { transform: translateY(1px); box-shadow: 0 1px 0 #bfa77e; }
   .seg-btn.selected { background: #dce8c9; border: 2px solid #50763a; color: #2c4021; box-shadow: 0 2px 0 #7f9b60; }
   .color-opt.selected { background: #fbf4e5; border: 2px solid var(--ink); box-shadow: 0 2px 0 #9e8865; }
-  .icon-picker { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
-  .icon-opt {
-    height: 39px; border-radius: 9px; background: #ecdcc0; border: 1.5px solid #c2a97f;
-    font-size: 19px; display: grid; place-items: center; box-shadow: 0 2px 0 #bfa77e;
+  .classe-picker { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .classe-opt {
+    min-height: 55px; border-radius: 9px; padding: 3px 2px 4px;
+    background: #ecdcc0; border: 1.5px solid #c2a97f; color: #463423;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    box-shadow: 0 2px 0 #bfa77e;
     transition: transform .06s, box-shadow .06s, border-color .12s, background .12s;
   }
-  .icon-opt:active { transform: translateY(1px); box-shadow: 0 1px 0 #bfa77e; }
-  .icon-opt.selected { background: #dce8c9; border: 2px solid #50763a; box-shadow: 0 2px 0 #7f9b60; }
+  .classe-opt:active { transform: translateY(1px); box-shadow: 0 1px 0 #bfa77e; }
+  .classe-opt.selected { background: #dce8c9; border: 2px solid #50763a; box-shadow: 0 2px 0 #7f9b60; }
+  .classe-mini {
+    display: block; flex-shrink: 0; width: 32px; height: 32px;
+    image-rendering: crisp-edges; image-rendering: pixelated;
+  }
+  .classe-mini[hidden] { display: none; }
+  .classe-glyph { display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; font-size: 20px; line-height: 1; }
+  .classe-opt.has-sprite .classe-glyph { display: none; }
+  .classe-nm {
+    max-width: 100%; font-size: 8.5px; font-weight: 800; line-height: 1.05; text-align: center;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
   .confirm-text { font-size: 13px; line-height: 1.5; color: var(--ink-muted); font-weight: 600; }
   #modalEdit .field-label { margin-top: 0; }
   #modalEdit input[type="text"] { margin-bottom: 8px; }
@@ -722,6 +770,17 @@
     <button class="hdr-btn sq-btn" id="btnEdit" aria-label="Configurar jogador" title="Configurar jogador"><svg aria-hidden="true"><use href="#i-edit"/></svg></button>
   </div>
   <div class="kpi-main">
+    <div class="kpi-top">
+      <div class="sprite-box">
+        <span class="sprite-fallback" id="a-sprite-fallback" aria-hidden="true">⚔️</span>
+        <canvas id="a-sprite" class="sprite-canvas" width="32" height="32" role="img" aria-label="Personagem" hidden></canvas>
+      </div>
+      <div class="sprite-meta">
+        <span class="sprite-kicker">Personagem</span>
+        <strong class="sprite-classe" id="a-classe">Guerreiro</strong>
+        <span class="sprite-stage" id="a-stage">Estágio 1 · Nível 0–3</span>
+      </div>
+    </div>
     <div class="board-grid">
       <div class="kpi-col">
         <div class="stat-lbl">Level</div>
@@ -792,11 +851,11 @@
         <button type="button" class="seg-btn" data-sexo="f" aria-pressed="false"><span class="sym">♀️</span> Feminino</button>
         <button type="button" class="seg-btn" data-sexo="m" aria-pressed="false"><span class="sym">♂️</span> Masculino</button>
       </div>
-      <p class="hint small" style="margin:6px 0 12px">O ícone ♀️/♂️ vira um selo no canto do ícone escolhido: os dois aparecem juntos, sem substituir o ícone abaixo.</p>
+      <p class="hint small" style="margin:6px 0 12px">O sexo escolhido muda o personagem na Tela 2; sem seleção, usa a versão masculina. A classe define o sprite e o glifo exibido nas fichas.</p>
       <div class="field-label" id="corLabel">Cor</div>
       <div id="colorPicker" class="color-picker" role="group" aria-labelledby="corLabel"></div>
-      <div class="field-label" id="iconeLabel" style="margin-top:12px">Ícone</div>
-      <div id="iconPicker" class="icon-picker" role="group" aria-labelledby="iconeLabel"></div>
+      <div class="field-label" id="classeLabel" style="margin-top:12px">Classe</div>
+      <div id="classePicker" class="classe-picker" role="group" aria-labelledby="classeLabel"></div>
       <div class="sheet-actions">
         <button id="btnEditToggle" class="btn-ghost">Desabilitar</button>
         <button id="btnEditCancel" class="btn-ghost">Cancelar</button>
@@ -855,9 +914,49 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
-const ICONS = ['⚔️','🧙','🗡️','🔮','🛡️','🏹','✨','🐉','👑','🪄'];
-// Selo de sexo (aparece no canto do ícone escolhido, sem substituí-lo)
+// Catálogo das 15 classes (espelha public/sprites/sprites.json e server/server.js).
+// `classe` é a fonte da verdade; `icone` é sempre o glifo derivado dela.
+const CLASS_META = [
+  { id: 'guerreiro', nome: 'Guerreiro', glyph: '⚔️' },
+  { id: 'barbaro', nome: 'Bárbaro', glyph: '🐉' },
+  { id: 'cavaleiro_sombrio', nome: 'Cav. Sombrio', glyph: '🛡️' },
+  { id: 'mago', nome: 'Mago', glyph: '🧙' },
+  { id: 'clerigo', nome: 'Clérigo', glyph: '✨' },
+  { id: 'ladrao', nome: 'Ladrão', glyph: '🗡️' },
+  { id: 'arqueiro', nome: 'Arqueiro', glyph: '🏹' },
+  { id: 'necromante', nome: 'Necromante', glyph: '🔮' },
+  { id: 'engenheiro', nome: 'Engenheiro', glyph: '⚙️' },
+  { id: 'mercador', nome: 'Mercador', glyph: '👑' },
+  { id: 'fazendeiro', nome: 'Fazendeiro', glyph: '🌾' },
+  { id: 'pirata', nome: 'Pirata', glyph: '☠️' },
+  { id: 'cientista', nome: 'Cientista', glyph: '🧪' },
+  { id: 'explorador', nome: 'Expl. Espacial', glyph: '🚀' },
+  { id: 'ciborgue', nome: 'Ciborgue', glyph: '🤖' },
+];
+const CLASS_IDS = CLASS_META.map((c) => c.id);
+const CLASS_BY_ID = Object.fromEntries(CLASS_META.map((c) => [c.id, c]));
+// Elenco fixo de 8 jogadores: classes iniciais dos espaços p1..p8.
+const DEFAULT_CLASS_IDS = ['guerreiro', 'mago', 'ladrao', 'arqueiro', 'clerigo', 'barbaro', 'necromante', 'cavaleiro_sombrio'];
+// Selo de sexo (aparece no canto do glifo da classe, sem substituí-lo)
 const SEX_ICONS = { f: '♀️', m: '♂️' };
+function glyphKey(value) { return String(value ?? '').replace(/\uFE0F/g, '').trim(); }
+// Migração de estados antigos: o antigo ícone/emoji vira a classe correspondente.
+const LEGACY_ICON_CLASS = { '🪄': 'mago' };
+for (const c of CLASS_META) LEGACY_ICON_CLASS[glyphKey(c.glyph)] = c.id;
+function classFromRaw(item, index) {
+  const rawClass = typeof item.classe === 'string' ? item.classe.trim() : '';
+  if (CLASS_BY_ID[rawClass]) return rawClass;
+  const legacy = LEGACY_ICON_CLASS[glyphKey(item.icone)];
+  if (legacy) return legacy;
+  return DEFAULT_CLASS_IDS[index % DEFAULT_CLASS_IDS.length];
+}
+function sexoFromRaw(item) {
+  if (item.sexo === 'f' || item.sexo === 'm') return item.sexo;
+  const key = glyphKey(item.icone);
+  if (key === '♀') return 'f';
+  if (key === '♂') return 'm';
+  return '';
+}
 // Cores base dos jogadores: fogem das cores semânticas do texto (azul/âmbar/vermelho
 // de Level, terracota de Força e verde-oliva de Total). São usadas só em fundo/contorno,
 // em tons suaves (misturadas ao fundo escuro) para não cansar a vista.
@@ -887,17 +986,21 @@ function defaultPlayers() {
   const base = [
     [3, 5], [2, 4], [1, 3], [3, 2], [0, 0], [0, 0], [0, 0], [0, 0],
   ];
-  return base.map(([level, forca], i) => ({
-    id: `p${i + 1}`,
-    nome: `Jogador ${i + 1}`,
-    level,
-    forca,
-    icone: ICONS[i],
-    sexo: '',
-    cor: COR_IDS[i],
-    ativo: i < 4,
-    coroa: false,
-  }));
+  return base.map(([level, forca], i) => {
+    const classe = DEFAULT_CLASS_IDS[i % DEFAULT_CLASS_IDS.length];
+    return {
+      id: `p${i + 1}`,
+      nome: `Jogador ${i + 1}`,
+      level,
+      forca,
+      classe,
+      icone: CLASS_BY_ID[classe].glyph,
+      sexo: '',
+      cor: COR_IDS[i],
+      ativo: i < 4,
+      coroa: false,
+    };
+  });
 }
 
 function esc(value) {
@@ -959,6 +1062,374 @@ function applyColorVars(el, p) {
   for (const k in vars) el.style.setProperty(k, vars[k]);
 }
 
+// ---------- Sprites pixel-art (Tela 2 e miniaturas do seletor de classe) ----------
+// Renderiza os PNGs originais do pacote em canvas 32x32, sem alterar os arquivos:
+// recorta o frame idle_down, troca as cores-chave pelos ramps do nível/cor do jogador
+// e compõe as camadas na ordem do pacote. Tudo é síncrono depois que as imagens carregam.
+const SpriteRenderer = (() => {
+  const BASE = 'sprites/';
+  const MAX_CACHE = 96;
+  const images = new Map(); // path -> HTMLImageElement (ou null quando falhou)
+  const framesCache = new Map(); // chave -> [canvas 32x32 x4] ou null
+  const readyCallbacks = [];
+  let meta = null;
+  let initPromise = null;
+  let ready = false;
+  let scratch = null;
+  let scratchCtx = null;
+  let active = null; // { canvas, ctx, key, frames, frame, raf, lastTs }
+  let screenActive = false;
+  let pageVisible = document.visibilityState !== 'hidden';
+  const motionQuery = typeof window.matchMedia === 'function'
+    ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  let reducedMotion = !!(motionQuery && motionQuery.matches);
+
+  function makeRamp(hex) {
+    const base = hexToRgb(hex);
+    const dark = [28, 22, 38];
+    const mix = (a, b, t) => a.map((v, i) => Math.round(v * (1 - t) + b[i] * t));
+    const cols = [mix(dark, base, 0.52), mix(dark, base, 0.74), base, mix(base, [255, 255, 255], 0.38)];
+    return cols.map((c) => '#' + c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join(''));
+  }
+
+  function parseHexList(list) { return list.map(hexToRgb); }
+  function keyMap(hexList) {
+    const map = new Map();
+    hexList.forEach((hex, i) => {
+      const [r, g, b] = hexToRgb(hex);
+      map.set((r << 16) | (g << 8) | b, i);
+    });
+    return map;
+  }
+
+  function levelStage(level) { return level >= 8 ? 2 : level >= 4 ? 1 : 0; }
+  function rampKeyForLevel(level) {
+    if (level <= 0) return 'natural';
+    if (level <= 3) return 'low';
+    if (level <= 7) return 'mid';
+    return 'high';
+  }
+
+  function loadImage(path) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => { images.set(path, img); resolve(); };
+      img.onerror = () => { images.set(path, null); resolve(); };
+      img.src = path;
+    });
+  }
+
+  function init() {
+    if (initPromise) return initPromise;
+    initPromise = fetch(BASE + 'sprites.json', { cache: 'no-cache' })
+      .then((res) => {
+        if (!res.ok) throw new Error('sprites.json: ' + res.status);
+        return res.json();
+      })
+      .then((data) => {
+        if (!data || !Array.isArray(data.classes) || !Array.isArray(data.files) || !data.tint) {
+          throw new Error('sprites.json inválido');
+        }
+        meta = data;
+        scratch = document.createElement('canvas');
+        scratch.width = 32;
+        scratch.height = 32;
+        scratchCtx = scratch.getContext('2d', { willReadFrequently: true });
+        return Promise.all(data.files.map((file) => loadImage(BASE + file)));
+      })
+      .then(() => {
+        ready = true;
+        readyCallbacks.splice(0).forEach((fn) => { try { fn(); } catch (e) { /* ignora */ } });
+      })
+      .catch(() => { /* sem sprites: o glifo da classe continua como fallback */ });
+    return initPromise;
+  }
+
+  function resolveRecipe(classe, stageIdx) {
+    const cls = meta.classes.find((c) => c.id === classe) || meta.classes[0];
+    const stage = cls.stages[stageIdx] || cls.stages[0] || {};
+    const cfg = Object.assign({
+      body: 'skin_tan', hair: 'short', hairColor: 'hair_brown', hairBack: false, legs: 'pants',
+      torso: null, head: null, cape: null, accessory: null, offhand: null, weapon: null,
+    }, cls.base || {}, stage);
+    return { cls, cfg };
+  }
+
+  function buildLayers(cfg, sexFolder) {
+    const hideHair = meta.fullHead.includes(cfg.head);
+    const tintableOffhand = meta.tint.tintableOffhand || [];
+    const layers = [];
+    const add = (kind, style) => {
+      if (!style) return;
+      const folder = meta.sharedLayers.includes(kind) ? 'common' : sexFolder;
+      let tint = 'level';
+      if (kind === 'body' || kind === 'weapon') tint = 'none';
+      else if (kind === 'hair' || kind === 'hair_back') tint = 'hair';
+      else if (kind === 'accessory' && style === 'beard') tint = 'hair';
+      else if (kind === 'offhand' && !tintableOffhand.includes(style)) tint = 'none';
+      layers.push({ kind, style, tint, path: `${BASE}layers/${folder}/${kind}/${style}.png` });
+    };
+    for (const kind of meta.layerOrder) {
+      if (kind === 'hair_back') {
+        if (cfg.hairBack && cfg.hair === 'long' && !hideHair) add('hair_back', 'long');
+      } else if (kind === 'body') add('body', cfg.body);
+      else if (kind === 'legs') add('legs', cfg.legs);
+      else if (kind === 'torso') add('torso', cfg.torso);
+      else if (kind === 'cape') add('cape', cfg.cape);
+      else if (kind === 'hair') { if (!hideHair) add('hair', cfg.hair); }
+      else if (kind === 'head') add('head', cfg.head);
+      else if (kind === 'accessory') add('accessory', cfg.accessory);
+      else if (kind === 'offhand') add('offhand', cfg.offhand);
+      else if (kind === 'weapon') add('weapon', cfg.weapon);
+    }
+    return { layers, hairColor: cfg.hairColor || 'hair_brown' };
+  }
+
+  function buildFrames(opts) {
+    const level = Number.isFinite(Number(opts.level))
+      ? Math.max(0, Math.min(MAX_LEVEL, Math.round(Number(opts.level)))) : 0;
+    const stageIdx = levelStage(level);
+    const rampKey = rampKeyForLevel(level);
+    const sexFolder = opts.sexo === 'f' ? 'female' : 'male';
+    const cor = colorOf(opts.cor && COR_IDS.includes(opts.cor) ? opts.cor : CORES[0].id);
+    const { cls, cfg } = resolveRecipe(opts.classe, stageIdx);
+    const { layers, hairColor } = buildLayers(cfg, sexFolder);
+    const key = [cls.id, stageIdx, sexFolder, rampKey, cor.id].join('|');
+    if (framesCache.has(key)) return { key, frames: framesCache.get(key) };
+
+    const layerImgs = [];
+    for (const layer of layers) {
+      const img = images.get(layer.path);
+      if (!img) {
+        framesCache.set(key, null);
+        return { key, frames: null };
+      }
+      layerImgs.push(img);
+    }
+
+    const primaryMap = keyMap(meta.tint.primaryKeys);
+    const secondaryMap = keyMap(meta.tint.secondaryKeys);
+    const primaryRamp = parseHexList(meta.tint.levelRamps[rampKey] || meta.tint.levelRamps.low);
+    const secondaryRamp = parseHexList(makeRamp(cor.hex));
+    const hairRamp = parseHexList(meta.tint.hairRamps[hairColor] || meta.tint.hairRamps.hair_brown);
+    const frameCount = meta.idle && meta.idle.frames ? meta.idle.frames : 4;
+    const frameSize = meta.frame && meta.frame[0] ? meta.frame[0] : 32;
+    const frames = [];
+
+    for (let f = 0; f < frameCount; f++) {
+      const out = document.createElement('canvas');
+      out.width = frameSize;
+      out.height = frameSize;
+      const octx = out.getContext('2d');
+      octx.imageSmoothingEnabled = false;
+
+      layers.forEach((layer, idx) => {
+        const img = layerImgs[idx];
+        const sx = f * frameSize;
+        if (layer.tint === 'none') {
+          octx.drawImage(img, sx, 0, frameSize, frameSize, 0, 0, frameSize, frameSize);
+          return;
+        }
+        scratchCtx.clearRect(0, 0, frameSize, frameSize);
+        scratchCtx.imageSmoothingEnabled = false;
+        scratchCtx.drawImage(img, sx, 0, frameSize, frameSize, 0, 0, frameSize, frameSize);
+        const data = scratchCtx.getImageData(0, 0, frameSize, frameSize);
+        const d = data.data;
+        for (let i = 0; i < d.length; i += 4) {
+          if (d[i + 3] === 0) continue;
+          const k = (d[i] << 16) | (d[i + 1] << 8) | d[i + 2];
+          let ramp = null;
+          let rampIdx = -1;
+          const pi = primaryMap.get(k);
+          const si = secondaryMap.get(k);
+          if (layer.tint === 'hair') {
+            if (pi !== undefined) { ramp = hairRamp; rampIdx = pi; }
+            else if (si !== undefined) { ramp = hairRamp; rampIdx = si; }
+          } else if (pi !== undefined) {
+            ramp = primaryRamp; rampIdx = pi;
+          } else if (si !== undefined) {
+            ramp = secondaryRamp; rampIdx = si;
+          }
+          if (ramp) {
+            const c = ramp[rampIdx];
+            d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2];
+          }
+        }
+        scratchCtx.putImageData(data, 0, 0);
+        octx.drawImage(scratch, 0, 0);
+      });
+      frames.push(out);
+    }
+
+    if (framesCache.size >= MAX_CACHE) framesCache.delete(framesCache.keys().next().value);
+    framesCache.set(key, frames);
+    return { key, frames };
+  }
+
+  function getFrames(opts) {
+    if (!ready || !opts) return null;
+    try { return buildFrames(opts).frames; } catch (e) { return null; }
+  }
+
+  function paintFrame(ctx, frames, index) {
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, 32, 32);
+    if (frames && frames[index]) ctx.drawImage(frames[index], 0, 0);
+  }
+
+  function shouldAnimate() {
+    return !!(active && active.frames && active.frames.length > 1 && screenActive && pageVisible && !reducedMotion && !document.hidden);
+  }
+
+  function stopLoop() {
+    if (!active) return;
+    if (active.raf) cancelAnimationFrame(active.raf);
+    active.raf = 0;
+    active.lastTs = 0;
+  }
+
+  function drawActive() {
+    if (!active || !active.frames) return;
+    paintFrame(active.ctx, active.frames, active.frame);
+  }
+
+  function tick(ts) {
+    if (!active || !active.frames) return;
+    active.raf = 0;
+    if (!shouldAnimate()) { active.lastTs = 0; return; }
+    if (!active.lastTs) active.lastTs = ts;
+    const fps = (meta && meta.idle && meta.idle.fps) || 6;
+    const frameMs = 1000 / fps;
+    const step = Math.floor((ts - active.lastTs) / frameMs);
+    if (step > 0) {
+      active.lastTs += step * frameMs;
+      active.frame = (active.frame + step) % active.frames.length;
+      drawActive();
+    }
+    active.raf = requestAnimationFrame(tick);
+  }
+
+  function startLoop() {
+    if (!shouldAnimate()) { stopLoop(); return; }
+    if (active && !active.raf) {
+      active.lastTs = 0;
+      active.raf = requestAnimationFrame(tick);
+    }
+  }
+
+  function setActive(canvas, p) {
+    if (!ready || !canvas || !p) {
+      if (active) { stopLoop(); active.frames = null; }
+      return false;
+    }
+    let built;
+    try { built = buildFrames({ classe: p.classe, level: p.level, sexo: p.sexo, cor: p.cor }); }
+    catch (e) { built = { key: '', frames: null }; }
+    if (!built.frames) {
+      stopLoop();
+      if (active) {
+        active.frames = null;
+        active.key = '';
+        if (active.ctx) active.ctx.clearRect(0, 0, 32, 32);
+      }
+      return false;
+    }
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return false;
+    const same = active && active.canvas === canvas && active.key === built.key && active.frames === built.frames;
+    if (same) {
+      startLoop();
+      return true;
+    }
+    stopLoop();
+    active = { canvas, ctx, key: built.key, frames: built.frames, frame: 0, raf: 0, lastTs: 0 };
+    if (reducedMotion) active.frame = 0;
+    drawActive();
+    startLoop();
+    return true;
+  }
+
+  function renderStatic(canvas, opts) {
+    if (!ready || !canvas) return false;
+    const frames = getFrames(opts);
+    if (!frames) return false;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return false;
+    paintFrame(ctx, frames, 0);
+    return true;
+  }
+
+  function setScreenActive(value) {
+    screenActive = !!value;
+    if (!screenActive) stopLoop();
+    else startLoop();
+  }
+
+  function setPageVisible(value) {
+    pageVisible = !!value;
+    if (!pageVisible) stopLoop();
+    else startLoop();
+  }
+
+  function onReady(fn) {
+    if (typeof fn !== 'function') return;
+    if (ready) { queueMicrotask(fn); return; }
+    readyCallbacks.push(fn);
+  }
+
+  function handleMotionChange() {
+    reducedMotion = !!(motionQuery && motionQuery.matches);
+    if (reducedMotion) {
+      stopLoop();
+      if (active && active.frames) {
+        active.frame = 0;
+        drawActive();
+      }
+    } else if (shouldAnimate()) {
+      startLoop();
+    }
+  }
+
+  if (motionQuery) {
+    if (motionQuery.addEventListener) motionQuery.addEventListener('change', handleMotionChange);
+    else if (motionQuery.addListener) motionQuery.addListener(handleMotionChange);
+  }
+  document.addEventListener('visibilitychange', () => setPageVisible(document.visibilityState !== 'hidden'));
+
+  return { init, onReady, setActive, renderStatic, setScreenActive, setPageVisible, isReady: () => ready };
+})();
+
+function spriteStageInfo(level) {
+  if (level >= 8) return { stage: 3, label: 'Estágio 3 · Nível 8+' };
+  if (level >= 4) return { stage: 2, label: 'Estágio 2 · Nível 4–7' };
+  return { stage: 1, label: 'Estágio 1 · Nível 0–3' };
+}
+
+function updateActiveSprite(p) {
+  const meta = CLASS_BY_ID[p.classe] || CLASS_META[0];
+  const info = spriteStageInfo(p.level);
+  $('a-classe').textContent = meta.nome;
+  const stageEl = $('a-stage');
+  stageEl.textContent = info.label;
+  stageEl.style.color = levelColor(p.level);
+  const canvas = $('a-sprite');
+  const fallback = $('a-sprite-fallback');
+  fallback.textContent = meta.glyph;
+  fallback.hidden = false;
+  canvas.hidden = true;
+  const ok = SpriteRenderer.setActive(canvas, p);
+  if (ok) {
+    const sexLabel = p.sexo === 'f' ? 'feminino' : 'masculino';
+    canvas.setAttribute('aria-label', `${meta.nome}, ${info.label}, personagem ${sexLabel}`);
+    canvas.hidden = false;
+    fallback.hidden = true;
+  } else {
+    canvas.removeAttribute('aria-label');
+  }
+  return ok;
+}
+
 function normalizePlayers(raw) {
   if (!Array.isArray(raw)) return null;
   const out = [];
@@ -967,19 +1438,18 @@ function normalizePlayers(raw) {
     if (!item || typeof item !== 'object' || out.length >= MAX_PLAYERS) continue;
     const id = String(item.id ?? '').trim().slice(0, 64);
     if (!id || usedIds.has(id)) continue;
-    let sexo = item.sexo === 'f' || item.sexo === 'm' ? item.sexo : '';
-    let icone = String(item.icone ?? ICONS[0]).slice(0, 16) || ICONS[0];
-    // Versões anteriores usavam ♀️/♂️ como ícone principal; agora o sexo é um selo extra
-    if (icone === SEX_ICONS.f || icone === SEX_ICONS.m) {
-      if (!sexo) sexo = icone === SEX_ICONS.f ? 'f' : 'm';
-      icone = ICONS[out.length % ICONS.length];
-    }
+    // Versões anteriores usavam ♀️/♂️ como ícone principal; agora o sexo é um selo extra.
+    // `classe` é a fonte da verdade; `icone` é sempre derivado do glifo da classe.
+    const sexo = sexoFromRaw(item);
+    const classe = classFromRaw(item, out.length);
+    const icone = CLASS_BY_ID[classe].glyph;
     const level = clampInt(item.level, 0, MAX_LEVEL, 0);
     out.push({
       id,
       nome: String(item.nome ?? 'Jogador').trim().slice(0, 24) || `Jogador ${out.length + 1}`,
       level,
       forca: clampInt(item.forca, 0, 99, 0),
+      classe,
       icone,
       sexo,
       // Estados antigos (sem cor) recebem cores distintas pela ordem dos jogadores
@@ -1013,16 +1483,13 @@ function normalizeSnapshot(raw, index) {
       if (!j || typeof j !== 'object' || jogadores.length >= MAX_PLAYERS) continue;
       const level = clampInt(j.level, 0, MAX_LEVEL, 0);
       const forca = clampInt(j.forca, 0, 99, 0);
-      let sexo = j.sexo === 'f' || j.sexo === 'm' ? j.sexo : '';
-      let icone = String(j.icone ?? ICONS[0]).slice(0, 16) || ICONS[0];
-      if (icone === SEX_ICONS.f || icone === SEX_ICONS.m) {
-        if (!sexo) sexo = icone === SEX_ICONS.f ? 'f' : 'm';
-        icone = ICONS[jogadores.length % ICONS.length];
-      }
+      const sexo = sexoFromRaw(j);
+      const classe = classFromRaw(j, jogadores.length);
       jogadores.push({
         id: String(j.id ?? '').slice(0, 64),
         nome: String(j.nome ?? 'Jogador').trim().slice(0, 24) || `Jogador ${jogadores.length + 1}`,
-        icone,
+        classe,
+        icone: CLASS_BY_ID[classe].glyph,
         sexo,
         cor: COR_IDS.includes(j.cor) ? j.cor : COR_IDS[jogadores.length % COR_IDS.length],
         level,
@@ -1036,16 +1503,13 @@ function normalizeSnapshot(raw, index) {
   if (Array.isArray(raw.vencedores)) {
     for (const v of raw.vencedores) {
       if (!v || typeof v !== 'object' || vencedores.length >= MAX_PLAYERS) continue;
-      let sexo = v.sexo === 'f' || v.sexo === 'm' ? v.sexo : '';
-      let icone = String(v.icone ?? ICONS[0]).slice(0, 16) || ICONS[0];
-      if (icone === SEX_ICONS.f || icone === SEX_ICONS.m) {
-        if (!sexo) sexo = icone === SEX_ICONS.f ? 'f' : 'm';
-        icone = ICONS[vencedores.length % ICONS.length];
-      }
+      const sexo = sexoFromRaw(v);
+      const classe = classFromRaw(v, vencedores.length);
       vencedores.push({
         id: String(v.id ?? '').slice(0, 64),
         nome: String(v.nome ?? 'Jogador').trim().slice(0, 24) || `Jogador ${vencedores.length + 1}`,
-        icone,
+        classe,
+        icone: CLASS_BY_ID[classe].glyph,
         sexo,
         cor: COR_IDS.includes(v.cor) ? v.cor : COR_IDS[vencedores.length % COR_IDS.length],
       });
@@ -1392,6 +1856,7 @@ function renderActive() {
   if (!p) { go('t1'); return; }
   currentId = p.id;
   applyColorVars($('t2'), p);
+  updateActiveSprite(p);
   $('a-ic').textContent = p.icone;
   $('a-nm').textContent = p.nome;
   $('a-crown').hidden = !p.coroa;
@@ -1498,6 +1963,7 @@ function renderRanking() {
 
 function go(id) {
   document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('active', s.id === id));
+  SpriteRenderer.setScreenActive(id === 't2');
   if (id === 't1') renderGrid();
   if (id === 't2') renderActive();
   if (id === 't3') renderRanking();
@@ -1601,10 +2067,11 @@ function makeSnapshot() {
   return {
     numero: rodada,
     salvoEm: new Date().toISOString(),
-    vencedores: winners.map((p) => ({ id: p.id, nome: p.nome, icone: p.icone, sexo: p.sexo, cor: p.cor })),
+    vencedores: winners.map((p) => ({ id: p.id, nome: p.nome, classe: p.classe, icone: p.icone, sexo: p.sexo, cor: p.cor })),
     jogadores: list.map((p) => ({
       id: p.id,
       nome: p.nome,
+      classe: p.classe,
       icone: p.icone,
       sexo: p.sexo,
       cor: p.cor,
@@ -1632,7 +2099,7 @@ function resetRound() {
 
 // ---------- Modais ----------
 let editingId = null;
-let pickedIcon = ICONS[0];
+let pickedClasse = DEFAULT_CLASS_IDS[0];
 let pickedCor = CORES[0].id;
 let pickedSexo = '';
 let toastTimer = null;
@@ -1654,7 +2121,7 @@ function openEdit(id = currentId) {
   const p = players.find((x) => x.id === id);
   if (!p) return;
   editingId = p.id;
-  pickedIcon = p.icone;
+  pickedClasse = CLASS_BY_ID[p.classe] ? p.classe : DEFAULT_CLASS_IDS[0];
   pickedSexo = p.sexo === 'f' || p.sexo === 'm' ? p.sexo : '';
   pickedCor = colorOf(p.cor).id;
   $('editName').setCustomValidity('');
@@ -1664,7 +2131,7 @@ function openEdit(id = currentId) {
   toggleBtn.setAttribute('aria-label', `${p.ativo === false ? 'Habilitar' : 'Desabilitar'} ${p.nome}`);
   renderSexoPicker();
   renderCorPicker();
-  renderIconPicker();
+  renderClassePicker();
   openModal('modalEdit');
   setTimeout(() => { $('editName').focus(); $('editName').select(); }, 40);
 }
@@ -1684,28 +2151,54 @@ function renderCorPicker() {
   }).join('');
 }
 
-function renderIconPicker() {
-  $('iconPicker').innerHTML = ICONS.map((ic) => {
-    const on = ic === pickedIcon;
-    return `<button type="button" class="icon-opt${on ? ' selected' : ''}" data-icon="${esc(ic)}" aria-label="Ícone ${esc(ic)}" aria-pressed="${on}">${esc(ic)}</button>`;
+function renderClassePicker() {
+  $('classePicker').innerHTML = CLASS_META.map((c) => {
+    const on = c.id === pickedClasse;
+    return `<button type="button" class="classe-opt${on ? ' selected' : ''}" data-classe="${c.id}" aria-label="Classe ${esc(c.nome)}" aria-pressed="${on ? 'true' : 'false'}"><canvas class="classe-mini" width="32" height="32" hidden></canvas><span class="classe-glyph" aria-hidden="true">${c.glyph}</span><span class="classe-nm">${esc(c.nome)}</span></button>`;
   }).join('');
+  paintClassePreviews();
+}
+
+function paintClassePreviews() {
+  const picker = $('classePicker');
+  if (!picker) return;
+  const p = players.find((x) => x.id === editingId);
+  const level = p ? p.level : 0;
+  picker.querySelectorAll('.classe-opt').forEach((btn) => {
+    const canvas = btn.querySelector('.classe-mini');
+    const ok = SpriteRenderer.renderStatic(canvas, {
+      classe: btn.dataset.classe,
+      level,
+      sexo: pickedSexo,
+      cor: pickedCor,
+    });
+    btn.classList.toggle('has-sprite', ok);
+    canvas.hidden = !ok;
+  });
 }
 
 function pickSexo(sexo) {
-  // Tocar no sexo já selecionado desmarca (o ícone principal não muda)
+  // Tocar no sexo já selecionado desmarca (volta à versão masculina padrão)
   pickedSexo = pickedSexo === sexo ? '' : sexo;
   renderSexoPicker();
+  paintClassePreviews();
 }
 
-function pickIcon(icone) {
-  pickedIcon = icone;
-  renderIconPicker();
+function pickClasse(classe) {
+  if (!CLASS_BY_ID[classe]) return;
+  pickedClasse = classe;
+  $('classePicker').querySelectorAll('.classe-opt').forEach((btn) => {
+    const on = btn.dataset.classe === pickedClasse;
+    btn.classList.toggle('selected', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
 }
 
 function pickCor(cor) {
   if (!COR_IDS.includes(cor)) return;
   pickedCor = cor;
   renderCorPicker();
+  paintClassePreviews();
 }
 
 function saveEdit() {
@@ -1719,8 +2212,10 @@ function saveEdit() {
     return;
   }
   $('editName').setCustomValidity('');
+  const classe = CLASS_BY_ID[pickedClasse] ? pickedClasse : DEFAULT_CLASS_IDS[0];
   p.nome = nome;
-  p.icone = pickedIcon;
+  p.classe = classe;
+  p.icone = CLASS_BY_ID[classe].glyph;
   p.sexo = pickedSexo;
   p.cor = pickedCor;
   closeModals();
@@ -1947,9 +2442,9 @@ function init() {
     const btn = e.target.closest('.color-opt');
     if (btn) pickCor(btn.dataset.cor);
   });
-  $('iconPicker').addEventListener('click', (e) => {
-    const btn = e.target.closest('.icon-opt');
-    if (btn) pickIcon(btn.dataset.icon);
+  $('classePicker').addEventListener('click', (e) => {
+    const btn = e.target.closest('.classe-opt');
+    if (btn) pickClasse(btn.dataset.classe);
   });
 
   document.querySelectorAll('.overlay').forEach((ov) => {
@@ -1960,6 +2455,11 @@ function init() {
     if (e.key === 'Escape' && document.querySelector('.overlay:not([hidden])')) closeModals();
   });
 
+  SpriteRenderer.onReady(() => {
+    if ($('t2').classList.contains('active')) renderActive();
+    if (!$('modalEdit').hidden) paintClassePreviews();
+  });
+  SpriteRenderer.init();
   renderAll();
   initWakeLock();
 

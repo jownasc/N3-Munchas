@@ -14,27 +14,71 @@ const MAX_PLAYERS = 8;
 const MAX_LEVEL = 10;
 const MAX_HISTORY = 50;
 const ORDER = 'level_forca';
-// Mesma paleta do frontend (public/index.html). Usada para validar e dar fallback à cor.
+// Mesma paleta e catálogo de classes do frontend (public/index.html e public/sprites/sprites.json).
+// `classe` é a fonte da verdade; `icone` é sempre derivado do glifo da classe.
 const CORES = ['violeta', 'ciano', 'rosa', 'lima', 'magenta', 'turquesa', 'indigo', 'perola'];
-const ICONES = ['⚔️', '🧙', '🗡️', '🔮', '🛡️', '🏹', '✨', '🐉', '👑', '🪄'];
-const SEX_ICONS = { f: '♀️', m: '♂️' };
+const CLASS_META = [
+  { id: 'guerreiro', nome: 'Guerreiro', glyph: '⚔️' },
+  { id: 'barbaro', nome: 'Bárbaro', glyph: '🐉' },
+  { id: 'cavaleiro_sombrio', nome: 'Cav. Sombrio', glyph: '🛡️' },
+  { id: 'mago', nome: 'Mago', glyph: '🧙' },
+  { id: 'clerigo', nome: 'Clérigo', glyph: '✨' },
+  { id: 'ladrao', nome: 'Ladrão', glyph: '🗡️' },
+  { id: 'arqueiro', nome: 'Arqueiro', glyph: '🏹' },
+  { id: 'necromante', nome: 'Necromante', glyph: '🔮' },
+  { id: 'engenheiro', nome: 'Engenheiro', glyph: '⚙️' },
+  { id: 'mercador', nome: 'Mercador', glyph: '👑' },
+  { id: 'fazendeiro', nome: 'Fazendeiro', glyph: '🌾' },
+  { id: 'pirata', nome: 'Pirata', glyph: '☠️' },
+  { id: 'cientista', nome: 'Cientista', glyph: '🧪' },
+  { id: 'explorador', nome: 'Expl. Espacial', glyph: '🚀' },
+  { id: 'ciborgue', nome: 'Ciborgue', glyph: '🤖' },
+];
+const CLASS_IDS = CLASS_META.map((c) => c.id);
+const CLASS_GLYPHS = Object.fromEntries(CLASS_META.map((c) => [c.id, c.glyph]));
+const DEFAULT_CLASSES = ['guerreiro', 'mago', 'ladrao', 'arqueiro', 'clerigo', 'barbaro', 'necromante', 'cavaleiro_sombrio'];
+
+function glyphKey(value) { return String(value ?? '').replace(/\uFE0F/g, '').trim(); }
+// Migração de estados antigos: o antigo ícone/emoji vira a classe correspondente.
+const LEGACY_ICON_CLASS = { '🪄': 'mago' };
+for (const c of CLASS_META) LEGACY_ICON_CLASS[glyphKey(c.glyph)] = c.id;
+
+function classFromRaw(raw, index) {
+  const rawClass = typeof raw.classe === 'string' ? raw.classe.trim() : '';
+  if (CLASS_IDS.includes(rawClass)) return rawClass;
+  const legacy = LEGACY_ICON_CLASS[glyphKey(raw.icone)];
+  if (legacy) return legacy;
+  return DEFAULT_CLASSES[index % DEFAULT_CLASSES.length];
+}
+
+function sexoFromRaw(raw) {
+  if (raw.sexo === 'f' || raw.sexo === 'm') return raw.sexo;
+  const key = glyphKey(raw.icone);
+  if (key === '♀') return 'f';
+  if (key === '♂') return 'm';
+  return '';
+}
 
 // Elenco fixo de 8 jogadores: os 4 primeiros começam habilitados e os demais desabilitados.
 function createDefaultPlayers() {
   const base = [
     [3, 5], [2, 4], [1, 3], [3, 2], [0, 0], [0, 0], [0, 0], [0, 0],
   ];
-  return base.map(([level, forca], i) => ({
-    id: `p${i + 1}`,
-    nome: `Jogador ${i + 1}`,
-    level,
-    forca,
-    icone: ICONES[i],
-    sexo: '',
-    cor: CORES[i],
-    ativo: i < 4,
-    coroa: false,
-  }));
+  return base.map(([level, forca], i) => {
+    const classe = DEFAULT_CLASSES[i % DEFAULT_CLASSES.length];
+    return {
+      id: `p${i + 1}`,
+      nome: `Jogador ${i + 1}`,
+      level,
+      forca,
+      classe,
+      icone: CLASS_GLYPHS[classe],
+      sexo: '',
+      cor: CORES[i],
+      ativo: i < 4,
+      coroa: false,
+    };
+  });
 }
 
 // Estado compartilhado em memória (fonte da verdade enquanto o servidor está de pé)
@@ -55,14 +99,10 @@ function sanitizePlayer(raw, index) {
   if (!raw || typeof raw !== 'object') return null;
   const id = raw.id != null && String(raw.id).trim() ? String(raw.id).trim().slice(0, 64) : `p${index + 1}`;
   const nome = String(raw.nome ?? '').trim().slice(0, 24) || `Jogador ${index + 1}`;
-  const sexo = raw.sexo === 'f' || raw.sexo === 'm' ? raw.sexo : '';
-  let icone = String(raw.icone ?? '').slice(0, 16) || '⚔️';
-  // Migração: ♀️/♂️ eram usados como ícone principal; agora o sexo é um ícone extra
-  let sexoFinal = sexo;
-  if (icone === SEX_ICONS.f || icone === SEX_ICONS.m) {
-    if (!sexoFinal) sexoFinal = icone === SEX_ICONS.f ? 'f' : 'm';
-    icone = ICONES[index % ICONES.length];
-  }
+  // Migração: ♀️/♂️ eram usados como ícone principal; agora o sexo é um selo extra.
+  // `classe` é validada/migrada a partir do antigo ícone; `icone` é sempre o glifo da classe.
+  const sexoFinal = sexoFromRaw(raw);
+  const classe = classFromRaw(raw, index);
   const cor = CORES.includes(raw.cor) ? raw.cor : CORES[index % CORES.length];
   const level = clampInt(raw.level, 0, MAX_LEVEL, 1);
   return {
@@ -70,7 +110,8 @@ function sanitizePlayer(raw, index) {
     nome,
     level,
     forca: clampInt(raw.forca, 0, 99, 1),
-    icone,
+    classe,
+    icone: CLASS_GLYPHS[classe],
     sexo: sexoFinal,
     cor,
     ativo: raw.ativo !== false,
@@ -97,19 +138,15 @@ function sanitizePlayers(rawPlayers) {
 
 function sanitizeSnapshotPlayer(raw, index) {
   if (!raw || typeof raw !== 'object') return null;
-  const sexo = raw.sexo === 'f' || raw.sexo === 'm' ? raw.sexo : '';
-  let icone = String(raw.icone ?? '⚔️').slice(0, 16) || '⚔️';
-  let sexoFinal = sexo;
-  if (icone === SEX_ICONS.f || icone === SEX_ICONS.m) {
-    if (!sexoFinal) sexoFinal = icone === SEX_ICONS.f ? 'f' : 'm';
-    icone = ICONES[index % ICONES.length];
-  }
+  const sexoFinal = sexoFromRaw(raw);
+  const classe = classFromRaw(raw, index);
   const level = clampInt(raw.level, 0, MAX_LEVEL, 0);
   const forca = clampInt(raw.forca, 0, 99, 0);
   return {
     id: raw.id != null && String(raw.id).trim() ? String(raw.id).trim().slice(0, 64) : `p${index + 1}`,
     nome: String(raw.nome ?? '').trim().slice(0, 24) || `Jogador ${index + 1}`,
-    icone,
+    classe,
+    icone: CLASS_GLYPHS[classe],
     sexo: sexoFinal,
     cor: CORES.includes(raw.cor) ? raw.cor : CORES[index % CORES.length],
     level,
@@ -131,7 +168,7 @@ function sanitizeSnapshot(raw, index) {
   const vencedoresRaw = Array.isArray(raw.vencedores) ? raw.vencedores : [];
   for (let i = 0; i < vencedoresRaw.length && vencedores.length < MAX_PLAYERS; i++) {
     const v = sanitizeSnapshotPlayer(vencedoresRaw[i], vencedores.length);
-    if (v) vencedores.push({ id: v.id, nome: v.nome, icone: v.icone, sexo: v.sexo, cor: v.cor });
+    if (v) vencedores.push({ id: v.id, nome: v.nome, classe: v.classe, icone: v.icone, sexo: v.sexo, cor: v.cor });
   }
   return {
     numero: clampInt(raw.numero, 1, 9999, index + 1),

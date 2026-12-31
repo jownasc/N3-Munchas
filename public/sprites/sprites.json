@@ -1,0 +1,732 @@
+{
+  "version": 1,
+  "frame": [
+    32,
+    32
+  ],
+  "sheet": {
+    "cols": 6,
+    "rows": 18
+  },
+  "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 6
+  },
+  "layerOrder": [
+    "hair_back",
+    "body",
+    "legs",
+    "torso",
+    "cape",
+    "hair",
+    "head",
+    "accessory",
+    "offhand",
+    "weapon"
+  ],
+  "sharedLayers": [
+    "accessory",
+    "hair",
+    "hair_back",
+    "head"
+  ],
+  "fullHead": [
+    "knight_helm",
+    "space_helmet",
+    "hood",
+    "necro_cowl"
+  ],
+  "tint": {
+    "primaryKeys": [
+      "#3c3c3c",
+      "#6e6e6e",
+      "#a5a5a5",
+      "#dcdcdc"
+    ],
+    "secondaryKeys": [
+      "#34285c",
+      "#5c4898",
+      "#8c78cc",
+      "#beb0ec"
+    ],
+    "levelRamps": {
+      "natural": [
+        "#6c605c",
+        "#8e8073",
+        "#b6a58e",
+        "#d2c7b9"
+      ],
+      "low": [
+        "#456285",
+        "#5682ad",
+        "#6aa8dd",
+        "#a3c9ea"
+      ],
+      "mid": [
+        "#81673f",
+        "#ac894a",
+        "#dfb257",
+        "#ebcf97"
+      ],
+      "high": [
+        "#814745",
+        "#ac5c52",
+        "#de7462",
+        "#eba99e"
+      ]
+    },
+    "hairRamps": {
+      "hair_brown": [
+        "#3d2416",
+        "#5c3820",
+        "#7d5130",
+        "#9e6d44"
+      ],
+      "hair_black": [
+        "#1f1a24",
+        "#2f2836",
+        "#463d4f",
+        "#5f5568"
+      ],
+      "hair_red": [
+        "#6b1f16",
+        "#9a3220",
+        "#c4502e",
+        "#e0784a"
+      ],
+      "hair_silver": [
+        "#6e6a7a",
+        "#9894a6",
+        "#c4c1cf",
+        "#eceaf2"
+      ],
+      "hair_blue": [
+        "#1e2f6b",
+        "#2f4ea0",
+        "#4f78d0",
+        "#86aaf0"
+      ]
+    },
+    "tintableOffhand": [
+      "kite_shield",
+      "tome"
+    ]
+  },
+  "classes": [
+    {
+      "id": "guerreiro",
+      "name": "Guerreiro",
+      "glyph": "⚔️",
+      "pack": "warrior",
+      "base": {
+        "body": "skin_tan",
+        "hair": "short",
+        "hairColor": "hair_brown",
+        "legs": "pants"
+      },
+      "stages": [
+        {
+          "torso": "tunic",
+          "legs": "pants",
+          "offhand": "round_shield",
+          "weapon": "sword"
+        },
+        {
+          "torso": "chainmail",
+          "legs": "boots",
+          "head": "bandana",
+          "offhand": "kite_shield",
+          "weapon": "sword"
+        },
+        {
+          "torso": "plate",
+          "legs": "greaves",
+          "head": "knight_helm",
+          "offhand": "kite_shield",
+          "weapon": "greatsword"
+        }
+      ]
+    },
+    {
+      "id": "barbaro",
+      "name": "Bárbaro",
+      "glyph": "🐉",
+      "pack": "warrior",
+      "base": {
+        "body": "skin_tan",
+        "hair": "long",
+        "hairColor": "hair_red",
+        "hairBack": true,
+        "legs": "pants"
+      },
+      "stages": [
+        {
+          "torso": "vest",
+          "legs": "shorts",
+          "accessory": "beard",
+          "weapon": "axe"
+        },
+        {
+          "torso": "leather",
+          "legs": "boots",
+          "accessory": "beard",
+          "weapon": "axe"
+        },
+        {
+          "torso": "plate",
+          "legs": "greaves",
+          "head": "viking_helm",
+          "accessory": "beard",
+          "weapon": "axe"
+        }
+      ]
+    },
+    {
+      "id": "cavaleiro_sombrio",
+      "name": "Cav. Sombrio",
+      "glyph": "🛡️",
+      "pack": "knight",
+      "base": {
+        "body": "skin_tan",
+        "hair": "sidepart",
+        "hairColor": "hair_silver",
+        "legs": "pants"
+      },
+      "stages": [
+        {
+          "torso": "chainmail",
+          "legs": "pants",
+          "weapon": "sword"
+        },
+        {
+          "torso": "plate",
+          "legs": "boots",
+          "cape": "tattered_cape",
+          "weapon": "greatsword"
+        },
+        {
+          "torso": "plate",
+          "legs": "greaves",
+          "head": "knight_helm",
+          "cape": "tattered_cape",
+          "weapon": "greatsword"
+        }
+      ]
+    },
+    {
+      "id": "mago",
+      "name": "Mago",
+      "glyph": "🧙",
+      "pack": "mage",
+      "base": {
+        "body": "skin_tan",
+        "hair": "long",
+        "hairColor": "hair_silver",
+        "hairBack": true,
+        "legs": "robe"
+      },
+      "stages": [
+        {
+          "torso": "robe",
+          "weapon": "wand"
+        },
+        {
+          "torso": "robe",
+          "head": "wizard_hat",
+          "offhand": "tome",
+          "weapon": "staff"
+        },
+        {
+          "torso": "robe",
+          "head": "wizard_hat",
+          "cape": "cape",
+          "accessory": "beard",
+          "offhand": "tome",
+          "weapon": "staff"
+        }
+      ]
+    },
+    {
+      "id": "clerigo",
+      "name": "Clérigo",
+      "glyph": "✨",
+      "pack": "- (knight)",
+      "base": {
+        "body": "skin_tan",
+        "hair": "short",
+        "hairColor": "hair_brown",
+        "legs": "pants"
+      },
+      "stages": [
+        {
+          "torso": "tunic",
+          "offhand": "lantern",
+          "weapon": "hammer"
+        },
+        {
+          "torso": "robe",
+          "legs": "robe",
+          "head": "circlet",
+          "offhand": "tome",
+          "weapon": "hammer"
+        },
+        {
+          "torso": "plate",
+          "legs": "greaves",
+          "head": "circlet",
+          "cape": "cape",
+          "offhand": "kite_shield",
+          "weapon": "hammer"
+        }
+      ]
+    },
+    {
+      "id": "ladrao",
+      "name": "Ladrão",
+      "glyph": "🗡️",
+      "pack": "rogue",
+      "base": {
+        "body": "skin_tan",
+        "hair": "short",
+        "hairColor": "hair_black",
+        "legs": "pants"
+      },
+      "stages": [
+        {
+          "torso": "leather",
+          "weapon": "dagger"
+        },
+        {
+          "torso": "leather",
+          "legs": "boots",
+          "accessory": "mask",
+          "weapon": "dagger"
+        },
+        {
+          "torso": "hooded_cloak",
+          "legs": "boots",
+          "accessory": "mask",
+          "cape": "tattered_cape",
+          "weapon": "dagger"
+        }
+      ]
+    },
+    {
+      "id": "arqueiro",
+      "name": "Arqueiro",
+      "glyph": "🏹",
+      "pack": "ranger",
+      "base": {
+        "body": "skin_tan",
+        "hair": "sidepart",
+        "hairColor": "hair_brown",
+        "legs": "pants"
+      },
+      "stages": [
+        {
+          "torso": "leather",
+          "weapon": "bow"
+        },
+        {
+          "torso": "leather",
+          "legs": "boots",
+          "head": "feather_hat",
+          "weapon": "bow"
+        },
+        {
+          "torso": "leather",
+          "legs": "boots",
+          "head": "hood",
+          "cape": "tattered_cape",
+          "weapon": "crossbow"
+        }
+      ]
+    },
+    {
+      "id": "necromante",
+      "name": "Necromante",
+      "glyph": "🔮",
+      "pack": "necromancer",
+      "base": {
+        "body": "skin_tan",
+        "hair": "long",
+        "hairColor": "hair_black",
+        "hairBack": true,
+        "legs": "robe"
+      },
+      "stages": [
+        {
+          "torso": "robe",
+          "weapon": "necro_staff"
+        },
+        {
+          "torso": "robe",
+          "head": "necro_cowl",
+          "offhand": "tome",
+          "weapon": "necro_staff"
+        },
+        {
+          "torso": "hooded_cloak",
+          "head": "necro_cowl",
+          "cape": "tattered_cape",
+          "offhand": "tome",
+          "weapon": "necro_staff"
+        }
+      ]
+    },
+    {
+      "id": "engenheiro",
+      "name": "Engenheiro",
+      "glyph": "⚙️",
+      "pack": "engineer",
+      "base": {
+        "body": "skin_tan",
+        "hair": "spiky",
+        "hairColor": "hair_brown",
+        "legs": "pants"
+      },
+      "stages": [
+        {
+          "torso": "overalls",
+          "head": "cap",
+          "weapon": "wrench"
+        },
+        {
+          "torso": "leather",
+          "legs": "boots",
+          "head": "goggles",
+          "offhand": "lantern",
+          "weapon": "hammer"
+        },
+        {
+          "torso": "chainmail",
+          "legs": "boots",
+          "head": "goggles",
+          "offhand": "lantern",
+          "weapon": "hammer"
+        }
+      ]
+    },
+    {
+      "id": "mercador",
+      "name": "Mercador",
+      "glyph": "👑",
+      "pack": "merchant",
+      "base": {
+        "body": "skin_tan",
+        "hair": "short",
+        "hairColor": "hair_black",
+        "legs": "pants"
+      },
+      "stages": [
+        {
+          "torso": "shirt",
+          "offhand": "lantern"
+        },
+        {
+          "torso": "vest",
+          "legs": "boots",
+          "head": "turban",
+          "accessory": "beard",
+          "offhand": "lantern"
+        },
+        {
+          "torso": "coat",
+          "legs": "boots",
+          "head": "turban",
+          "accessory": "beard",
+          "offhand": "tome"
+        }
+      ]
+    },
+    {
+      "id": "fazendeiro",
+      "name": "Fazendeiro",
+      "glyph": "🌾",
+      "pack": "farmer",
+      "base": {
+        "body": "skin_tan",
+        "hair": "short",
+        "hairColor": "hair_brown",
+        "legs": "pants"
+      },
+      "stages": [
+        {
+          "torso": "shirt",
+          "head": "straw_hat",
+          "weapon": "hoe"
+        },
+        {
+          "torso": "overalls",
+          "legs": "boots",
+          "head": "straw_hat",
+          "accessory": "scarf",
+          "weapon": "hoe"
+        },
+        {
+          "torso": "leather",
+          "legs": "boots",
+          "head": "straw_hat",
+          "accessory": "beard",
+          "offhand": "lantern",
+          "weapon": "scythe"
+        }
+      ]
+    },
+    {
+      "id": "pirata",
+      "name": "Pirata",
+      "glyph": "☠️",
+      "pack": "pirate",
+      "base": {
+        "body": "skin_tan",
+        "hair": "long",
+        "hairColor": "hair_black",
+        "hairBack": true,
+        "legs": "pants"
+      },
+      "stages": [
+        {
+          "torso": "shirt",
+          "head": "bandana",
+          "weapon": "dagger"
+        },
+        {
+          "torso": "vest",
+          "legs": "boots",
+          "head": "bandana",
+          "accessory": "eyepatch",
+          "weapon": "cutlass"
+        },
+        {
+          "torso": "coat",
+          "legs": "boots",
+          "head": "tricorn",
+          "accessory": "beard",
+          "weapon": "cutlass"
+        }
+      ]
+    },
+    {
+      "id": "cientista",
+      "name": "Cientista",
+      "glyph": "🧪",
+      "pack": "scientist",
+      "base": {
+        "body": "skin_tan",
+        "hair": "curly",
+        "hairColor": "hair_silver",
+        "legs": "pants"
+      },
+      "stages": [
+        {
+          "torso": "shirt",
+          "accessory": "glasses",
+          "weapon": "flask"
+        },
+        {
+          "torso": "labcoat",
+          "legs": "pants",
+          "head": "goggles",
+          "weapon": "scanner"
+        },
+        {
+          "torso": "labcoat",
+          "legs": "cyber",
+          "head": "goggles",
+          "weapon": "blaster"
+        }
+      ]
+    },
+    {
+      "id": "explorador",
+      "name": "Expl. Espacial",
+      "glyph": "🚀",
+      "pack": "space_explorer",
+      "base": {
+        "body": "skin_tan",
+        "hair": "short",
+        "hairColor": "hair_brown",
+        "legs": "pants"
+      },
+      "stages": [
+        {
+          "torso": "shirt",
+          "head": "cap",
+          "weapon": "scanner"
+        },
+        {
+          "torso": "spacesuit",
+          "legs": "suit",
+          "head": "cap",
+          "accessory": "scarf",
+          "weapon": "blaster"
+        },
+        {
+          "torso": "spacesuit",
+          "legs": "suit",
+          "head": "space_helmet",
+          "offhand": "energy_shield",
+          "weapon": "blaster"
+        }
+      ]
+    },
+    {
+      "id": "ciborgue",
+      "name": "Ciborgue",
+      "glyph": "🤖",
+      "pack": "cyberpunk",
+      "base": {
+        "body": "skin_tan",
+        "hair": "mohawk",
+        "hairColor": "hair_blue",
+        "legs": "pants"
+      },
+      "stages": [
+        {
+          "torso": "shirt",
+          "accessory": "headphones",
+          "weapon": "dagger"
+        },
+        {
+          "torso": "cyberjacket",
+          "legs": "cyber",
+          "head": "cyber_visor",
+          "accessory": "headphones",
+          "weapon": "katana"
+        },
+        {
+          "torso": "cyberjacket",
+          "legs": "cyber",
+          "head": "cyber_visor",
+          "accessory": "headphones",
+          "offhand": "energy_shield",
+          "weapon": "katana"
+        }
+      ]
+    }
+  ],
+  "files": [
+    "layers/common/accessory/beard.png",
+    "layers/common/accessory/eyepatch.png",
+    "layers/common/accessory/glasses.png",
+    "layers/common/accessory/headphones.png",
+    "layers/common/accessory/mask.png",
+    "layers/common/accessory/scarf.png",
+    "layers/common/hair/curly.png",
+    "layers/common/hair/long.png",
+    "layers/common/hair/mohawk.png",
+    "layers/common/hair/short.png",
+    "layers/common/hair/sidepart.png",
+    "layers/common/hair/spiky.png",
+    "layers/common/hair_back/long.png",
+    "layers/common/head/bandana.png",
+    "layers/common/head/cap.png",
+    "layers/common/head/circlet.png",
+    "layers/common/head/cyber_visor.png",
+    "layers/common/head/feather_hat.png",
+    "layers/common/head/goggles.png",
+    "layers/common/head/hood.png",
+    "layers/common/head/knight_helm.png",
+    "layers/common/head/necro_cowl.png",
+    "layers/common/head/space_helmet.png",
+    "layers/common/head/straw_hat.png",
+    "layers/common/head/tricorn.png",
+    "layers/common/head/turban.png",
+    "layers/common/head/viking_helm.png",
+    "layers/common/head/wizard_hat.png",
+    "layers/female/body/skin_tan.png",
+    "layers/female/cape/cape.png",
+    "layers/female/cape/tattered_cape.png",
+    "layers/female/legs/boots.png",
+    "layers/female/legs/cyber.png",
+    "layers/female/legs/greaves.png",
+    "layers/female/legs/pants.png",
+    "layers/female/legs/robe.png",
+    "layers/female/legs/shorts.png",
+    "layers/female/legs/suit.png",
+    "layers/female/offhand/energy_shield.png",
+    "layers/female/offhand/kite_shield.png",
+    "layers/female/offhand/lantern.png",
+    "layers/female/offhand/round_shield.png",
+    "layers/female/offhand/tome.png",
+    "layers/female/torso/chainmail.png",
+    "layers/female/torso/coat.png",
+    "layers/female/torso/cyberjacket.png",
+    "layers/female/torso/hooded_cloak.png",
+    "layers/female/torso/labcoat.png",
+    "layers/female/torso/leather.png",
+    "layers/female/torso/overalls.png",
+    "layers/female/torso/plate.png",
+    "layers/female/torso/robe.png",
+    "layers/female/torso/shirt.png",
+    "layers/female/torso/spacesuit.png",
+    "layers/female/torso/tunic.png",
+    "layers/female/torso/vest.png",
+    "layers/female/weapon/axe.png",
+    "layers/female/weapon/blaster.png",
+    "layers/female/weapon/bow.png",
+    "layers/female/weapon/crossbow.png",
+    "layers/female/weapon/cutlass.png",
+    "layers/female/weapon/dagger.png",
+    "layers/female/weapon/flask.png",
+    "layers/female/weapon/greatsword.png",
+    "layers/female/weapon/hammer.png",
+    "layers/female/weapon/hoe.png",
+    "layers/female/weapon/katana.png",
+    "layers/female/weapon/necro_staff.png",
+    "layers/female/weapon/scanner.png",
+    "layers/female/weapon/scythe.png",
+    "layers/female/weapon/staff.png",
+    "layers/female/weapon/sword.png",
+    "layers/female/weapon/wand.png",
+    "layers/female/weapon/wrench.png",
+    "layers/male/body/skin_tan.png",
+    "layers/male/cape/cape.png",
+    "layers/male/cape/tattered_cape.png",
+    "layers/male/legs/boots.png",
+    "layers/male/legs/cyber.png",
+    "layers/male/legs/greaves.png",
+    "layers/male/legs/pants.png",
+    "layers/male/legs/robe.png",
+    "layers/male/legs/shorts.png",
+    "layers/male/legs/suit.png",
+    "layers/male/offhand/energy_shield.png",
+    "layers/male/offhand/kite_shield.png",
+    "layers/male/offhand/lantern.png",
+    "layers/male/offhand/round_shield.png",
+    "layers/male/offhand/tome.png",
+    "layers/male/torso/chainmail.png",
+    "layers/male/torso/coat.png",
+    "layers/male/torso/cyberjacket.png",
+    "layers/male/torso/hooded_cloak.png",
+    "layers/male/torso/labcoat.png",
+    "layers/male/torso/leather.png",
+    "layers/male/torso/overalls.png",
+    "layers/male/torso/plate.png",
+    "layers/male/torso/robe.png",
+    "layers/male/torso/shirt.png",
+    "layers/male/torso/spacesuit.png",
+    "layers/male/torso/tunic.png",
+    "layers/male/torso/vest.png",
+    "layers/male/weapon/axe.png",
+    "layers/male/weapon/blaster.png",
+    "layers/male/weapon/bow.png",
+    "layers/male/weapon/crossbow.png",
+    "layers/male/weapon/cutlass.png",
+    "layers/male/weapon/dagger.png",
+    "layers/male/weapon/flask.png",
+    "layers/male/weapon/greatsword.png",
+    "layers/male/weapon/hammer.png",
+    "layers/male/weapon/hoe.png",
+    "layers/male/weapon/katana.png",
+    "layers/male/weapon/necro_staff.png",
+    "layers/male/weapon/scanner.png",
+    "layers/male/weapon/scythe.png",
+    "layers/male/weapon/staff.png",
+    "layers/male/weapon/sword.png",
+    "layers/male/weapon/wand.png",
+    "layers/male/weapon/wrench.png"
+  ]
+}
