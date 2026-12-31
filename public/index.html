@@ -268,7 +268,7 @@
     border-bottom: 1.5px dashed var(--pc-bd, var(--border));
   }
   .sprite-box {
-    position: relative; flex-shrink: 0; width: 88px; height: 88px; border-radius: 14px;
+    position: relative; flex-shrink: 0; width: 96px; height: 96px; border-radius: 15px;
     display: grid; place-items: center; overflow: hidden;
     border: 1.5px solid var(--pc-bd, var(--border));
     background-color: var(--pc-soft, #231c15);
@@ -283,7 +283,7 @@
   }
   .sprite-canvas[hidden], .sprite-fallback[hidden] { display: none; }
   .sprite-fallback { font-size: 34px; line-height: 1; }
-  .sprite-meta { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+  .sprite-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
   .sprite-kicker {
     font-size: 9px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase;
     color: var(--muted); line-height: 1;
@@ -294,8 +294,6 @@
   }
   .sprite-stage { font-size: 10.5px; font-weight: 800; line-height: 1.25; color: var(--muted); }
   @media (min-width: 600px) {
-    .sprite-box { width: 112px; height: 112px; border-radius: 16px; }
-    .sprite-canvas { width: 96px; height: 96px; }
     .sprite-classe { font-size: 26px; }
   }
   .board-grid { display: grid; grid-template-columns: 1fr 1fr; }
