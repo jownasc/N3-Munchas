@@ -144,12 +144,14 @@
 
             <FrameLayout
                 android:id="@+id/qrWrap"
-                android:layout_width="232dp"
-                android:layout_height="232dp"
+                android:layout_width="264dp"
+                android:layout_height="264dp"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="12dp"
                 android:background="@drawable/bg_qr"
-                android:padding="7dp">
+                android:clickable="true"
+                android:focusable="true"
+                android:padding="8dp">
 
                 <ImageView
                     android:id="@+id/imgQr"
@@ -187,10 +189,25 @@
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
+            <Button
+                android:id="@+id/btnShare"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/btn_primary"
+                android:enabled="false"
+                android:fontFamily="sans-serif-medium"
+                android:stateListAnimator="@null"
+                android:text="Compartilhar link"
+                android:textAllCaps="false"
+                android:textColor="@color/ink"
+                android:textSize="14.5sp"
+                android:textStyle="bold" />
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="8dp"
                 android:orientation="horizontal">
 
                 <Button
@@ -228,7 +245,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:lineSpacingExtra="2dp"
-                android:text="Os convidados abrem o link no navegador, sem instalar nada. O QR usa o IP real deste celular na Wi-Fi."
+                android:text="Os convidados abrem o link no navegador, sem instalar nada. Toque no QR para ampliar ou compartilhe o link. O QR usa o IP real deste celular na Wi-Fi."
                 android:textColor="@color/text_muted"
                 android:textSize="12.5sp" />
         </LinearLayout>
@@ -300,7 +317,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:lineSpacingExtra="3dp"
-                android:text="1. Conecte todos os celulares na mesma Wi-Fi. Evite rede de visitantes ou isolamento de clientes.\n\n2. Os convidados escaneiam o QR e abrem o link no navegador — não precisam instalar nada.\n\n3. Você abre o jogo como anfitrião aqui neste app.\n\n4. Pode deixar o app em segundo plano ou apagar a tela: o servidor fica ativo pela notificação.\n\n5. Cada mudança é salva neste celular e restaurada ao reabrir o app.\n\n6. O Android não liga o roteador Wi-Fi sozinho. Se a mesa usar o roteador do celular, ative-o manualmente nas configurações de Wi-Fi."
+                android:text="1. Conecte todos os celulares na mesma Wi-Fi. Evite rede de visitantes ou isolamento de clientes.\n\n2. Os convidados escaneiam o QR e abrem o link no navegador — não precisam instalar nada. Se a câmera não ler o QR, toque nele para ampliar ou use Compartilhar link.\n\n3. Você abre o jogo como anfitrião aqui neste app.\n\n4. Pode deixar o app em segundo plano ou apagar a tela: o servidor fica ativo pela notificação.\n\n5. Cada mudança é salva neste celular e restaurada ao reabrir o app.\n\n6. O Android não liga o roteador Wi-Fi sozinho. Se a mesa usar o roteador do celular, ative-o manualmente nas configurações de Wi-Fi."
                 android:textColor="@color/text_muted"
                 android:textSize="13sp" />
         </LinearLayout>
@@ -323,7 +340,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
             android:gravity="center"
-            android:text="Versão 1.0 · Funciona offline, sem serviços externos."
+            android:text="Versão 1.1 · Funciona offline, sem serviços externos."
             android:textColor="@color/text_dim"
             android:textSize="11.5sp" />
     </LinearLayout>

@@ -21,8 +21,10 @@ public final class QrCodeUtils {
         try {
             Map<EncodeHintType, Object> hints = new EnumMap<>(EncodeHintType.class);
             hints.put(EncodeHintType.CHARACTER_SET, "UTF-8");
-            hints.put(EncodeHintType.ERROR_CORRECTION, ErrorCorrectionLevel.M);
-            hints.put(EncodeHintType.MARGIN, 2);
+            // Q tolera mais sujeira/reflexo na tela e 4 módulos de margem branca
+            // seguem a recomendação do padrão QR para leitura por câmeras.
+            hints.put(EncodeHintType.ERROR_CORRECTION, ErrorCorrectionLevel.Q);
+            hints.put(EncodeHintType.MARGIN, 4);
             BitMatrix matrix = new QRCodeWriter().encode(content, BarcodeFormat.QR_CODE, sizePx, sizePx, hints);
             int w = matrix.getWidth();
             int h = matrix.getHeight();

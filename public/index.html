@@ -694,6 +694,24 @@
   #modalEdit .sheet-body > .field-label[style] { margin-top: 8px !important; }
   #modalEdit .hint.small { margin: 5px 0 8px !important; }
   #modalSettings .sheet-actions { margin-top: 12px; }
+  #modalSettings .join-actions { margin-top: 2px; margin-bottom: 4px; }
+  #modalSettings .join-actions button { min-height: 44px; height: 44px; }
+  #modalSettings .join-actions button:disabled { opacity: .5; }
+  #modalSettings .divider {
+    display: flex; align-items: center; gap: 8px; margin: 12px 0 9px;
+    font-size: 10px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; color: var(--ink-muted);
+  }
+  #modalSettings .divider::before, #modalSettings .divider::after { content: ''; flex: 1; height: 1px; background: rgba(90, 67, 40, .22); }
+  .scan-frame {
+    position: relative; width: 100%; aspect-ratio: 1 / 1; background: #17100a;
+    border: 1.5px solid #b89c74; border-radius: 12px; overflow: hidden; margin: 2px 0 9px;
+  }
+  .scan-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .scan-frame::after {
+    content: ''; position: absolute; inset: 15%; border: 2px solid rgba(247, 239, 221, .9); border-radius: 12px;
+    box-shadow: 0 0 0 999px rgba(10, 7, 4, .28); pointer-events: none;
+  }
+  #modalScan .sheet { max-width: 330px; }
   #modalConfirm .confirm-text { padding: 2px 1px; }
 
   /* ---------- Vitória no Level 10: faixa + certificado de papel ---------- */
@@ -948,6 +966,12 @@
     </div>
     <div class="sheet-body">
       <p class="hint">Todos precisam estar na mesma rede Wi-Fi. Preencha para forçar um servidor neste aparelho; em branco, o app usa o servidor desta página (ao abrir pelo app anfitrião no celular ou pelo notebook) ou o endereço publicado em <code>server-config.json</code> (GitHub Pages).</p>
+      <div class="sheet-actions join-actions">
+        <button id="btnScanQr" class="btn-primary" type="button">Ler QR Code</button>
+        <button id="btnFindServer" class="btn-ghost" type="button">Procurar padrão</button>
+      </div>
+      <p id="joinNote" class="hint small">No celular convidado, leia o QR exibido no app anfitrião para abrir a mesa e sincronizar automaticamente.</p>
+      <div class="divider">ou informe o servidor</div>
       <label class="field-label" for="serverInput">Endereço do servidor</label>
       <input id="serverInput" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="192.168.0.10:3000">
       <p class="hint small">Exemplos: <code>192.168.0.10:3000</code>, <code>ws://192.168.0.10:3000</code> ou <code>wss://seu-tunel</code>.</p>
@@ -955,6 +979,24 @@
       <div class="sheet-actions">
         <button id="btnResetServer" class="btn-ghost">Restaurar padrão</button>
         <button id="btnSaveServer" class="btn-primary">Salvar e conectar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Leitor de QR Code do anfitrião (aberto pelo modal de servidor) -->
+<div class="overlay" id="modalScan" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="scanTitle">
+    <div class="sheet-head">
+      <h2 id="scanTitle">Ler QR Code</h2>
+      <button class="sheet-close" data-close aria-label="Fechar"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <div class="scan-frame"><video id="scanVideo" playsinline muted></video></div>
+      <p id="scanNote" class="hint small">Aponte a câmera para o QR Code exibido no celular anfitrião. O app abre o endereço da mesa automaticamente.</p>
+      <div class="sheet-actions">
+        <button id="btnScanCancel" class="btn-ghost" type="button">Cancelar</button>
+        <button id="btnScanManual" class="btn-primary" type="button">Digitar endereço</button>
       </div>
     </div>
   </div>
@@ -1038,6 +1080,7 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<script src="vendor/jsQR.min.js"></script>
 <script>
 // Catálogo das 15 classes (espelha public/sprites/sprites.json e server/server.js).
 // `classe` é a fonte da verdade; `icone` é sempre o glifo derivado dela.
@@ -1102,6 +1145,7 @@ const MAX_HISTORY = 50;
 const ORDER = 'level_forca';
 const STORAGE_KEY = 'n3-munchas-state-v1';
 const SERVER_KEY = 'n3-munchas-server';
+const JOIN_KEY = 'n3-munchas-join-url';
 const REMOTE_CONFIG_URL = 'server-config.json';
 
 const $ = (id) => document.getElementById(id);
@@ -1790,6 +1834,7 @@ let ws = null;
 let wsUrl = null;
 let reconnectTimer = null;
 let remoteConfigUrl = '';
+let remoteLanUrl = '';
 
 // Endereço publicado no repositório (public/server-config.json).
 // Retorna string (pode ser vazia), ou null quando está offline/sem o arquivo.
@@ -1798,6 +1843,7 @@ async function loadRemoteConfig() {
     const res = await fetch(REMOTE_CONFIG_URL, { cache: 'no-store' });
     if (!res.ok) return null;
     const data = await res.json();
+    remoteLanUrl = data && typeof data.lanUrl === 'string' ? data.lanUrl.trim() : '';
     if (!data || typeof data.wsUrl !== 'string') return '';
     return data.wsUrl.trim();
   } catch (e) {
@@ -1818,6 +1864,15 @@ function buildWsUrl(address) {
   // Sem porta explícita, ws:// assume a porta padrão do servidor local
   if (url.protocol === 'ws:' && !url.port) url.port = '3000';
   return url.toString();
+}
+
+function isLoopbackWs(url) {
+  try {
+    const u = new URL(url);
+    return u.protocol === 'ws:' && (u.hostname === 'localhost' || u.hostname === '127.0.0.1' || u.hostname === '[::1]');
+  } catch (e) {
+    return false;
+  }
 }
 
 function defaultServerUrl() {
@@ -1889,7 +1944,7 @@ function updateServerNote() {
     text = `Sem servidor configurado — status: ${statusLabel()} (PWA local).`;
   }
   if (location.protocol === 'https:') {
-    text += ' Esta página está em HTTPS e o navegador bloqueia conexões ws:// sem TLS. Para sincronizar, use um túnel wss:// ou abra o app pelo endereço local (http://localhost:3000 ou http://IP_DO_ANFITRIAO:3000).';
+    text += ' Esta página está em HTTPS e o navegador bloqueia conexões ws:// sem TLS. Use "Ler QR Code" para abrir o endereço local, um túnel wss://, ou abra o app pelo endereço do anfitrião (http://IP_DO_ANFITRIAO:3000).';
   }
   note.textContent = text;
   note.hidden = false;
@@ -1923,9 +1978,9 @@ function connectWS() {
     setStatus('offline');
     return;
   }
-  if (location.protocol === 'https:' && url.startsWith('ws://')) {
+  if (location.protocol === 'https:' && url.startsWith('ws://') && !isLoopbackWs(url)) {
     setStatus('blocked');
-    console.warn('N3 Munchas: o navegador bloqueia ws:// em páginas HTTPS. Use wss:// ou abra o app em http://IP_DO_NOTE:3000.');
+    console.warn('N3 Munchas: o navegador bloqueia ws:// em páginas HTTPS. Use wss:// ou abra o app em http://IP_DO_ANFITRIAO:3000.');
     return;
   }
 
@@ -2377,9 +2432,199 @@ function openModal(id) {
 }
 
 function closeModals() {
+  stopScan();
   document.querySelectorAll('.overlay').forEach((o) => { o.hidden = true; });
   editingId = null;
   confirmCallback = null;
+}
+
+// ---------- Entrar na mesa: leitura do QR do anfitrião e procura do padrão ----------
+let scanStream = null;
+let scanRaf = 0;
+let scanActive = false;
+let scanSession = 0;
+let scanCanvas = null;
+let scanLastAt = 0;
+let findBusy = false;
+
+function canScanQr() {
+  return !!(window.isSecureContext && navigator.mediaDevices
+    && typeof navigator.mediaDevices.getUserMedia === 'function'
+    && typeof window.jsQR === 'function');
+}
+
+function parseJoinUrl(text) {
+  let raw = String(text || '').trim();
+  if (!raw) return null;
+  if (/^ws:\/\//i.test(raw)) raw = 'http://' + raw.slice(5);
+  else if (/^wss:\/\//i.test(raw)) raw = 'https://' + raw.slice(6);
+  else if (!/^https?:\/\//i.test(raw) && /^[^\s/:]+(?::\d+)?(?:\/.*)?$/.test(raw)) raw = 'http://' + raw;
+  let url;
+  try { url = new URL(raw); } catch (e) { return null; }
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') return null;
+  return url.toString();
+}
+
+function stopScan() {
+  scanSession += 1;
+  scanActive = false;
+  if (scanRaf) { cancelAnimationFrame(scanRaf); scanRaf = 0; }
+  if (scanStream) {
+    try { scanStream.getTracks().forEach((track) => track.stop()); } catch (e) { /* ignora */ }
+    scanStream = null;
+  }
+  const video = $('scanVideo');
+  if (video) {
+    try { video.pause(); } catch (e) { /* ignora */ }
+    video.srcObject = null;
+  }
+}
+
+async function openScanModal() {
+  if (!canScanQr()) {
+    showToast('Leitor de QR indisponível aqui. Digite o endereço do anfitrião.');
+    setTimeout(() => $('serverInput').focus(), 30);
+    return;
+  }
+  stopScan();
+  const session = scanSession;
+  scanCanvas = null;
+  scanLastAt = 0;
+  $('scanNote').textContent = 'Aponte a câmera para o QR Code exibido no celular anfitrião. O app abre o endereço da mesa automaticamente.';
+  openModal('modalScan');
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      audio: false,
+      video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
+    });
+    if (session !== scanSession || $('modalScan').hidden) {
+      stream.getTracks().forEach((track) => track.stop());
+      return;
+    }
+    scanStream = stream;
+    const video = $('scanVideo');
+    video.srcObject = stream;
+    await video.play();
+    if (session !== scanSession) return;
+    scanActive = true;
+    scanRaf = requestAnimationFrame(() => scanFrame(session));
+  } catch (err) {
+    stopScan();
+    $('scanNote').textContent = 'Não foi possível abrir a câmera. Permita o acesso nas configurações do navegador ou digite o endereço do anfitrião.';
+  }
+}
+
+function scanFrame(session) {
+  if (!scanActive || session !== scanSession) return;
+  const video = $('scanVideo');
+  const now = performance.now();
+  if (video && video.readyState >= 2 && video.videoWidth && video.videoHeight && now - scanLastAt >= 110) {
+    scanLastAt = now;
+    const scale = Math.min(1, 720 / Math.max(video.videoWidth, video.videoHeight));
+    const w = Math.max(1, Math.round(video.videoWidth * scale));
+    const h = Math.max(1, Math.round(video.videoHeight * scale));
+    if (!scanCanvas) scanCanvas = document.createElement('canvas');
+    scanCanvas.width = w;
+    scanCanvas.height = h;
+    const ctx = scanCanvas.getContext('2d', { willReadFrequently: true });
+    if (ctx) {
+      ctx.drawImage(video, 0, 0, w, h);
+      const image = ctx.getImageData(0, 0, w, h);
+      let code = null;
+      try { code = window.jsQR(image.data, w, h, { inversionAttempts: 'attemptBoth' }); } catch (e) { code = null; }
+      if (code && code.data) {
+        if (acceptScannedServer(code.data)) return;
+        scanLastAt = now + 900;
+      }
+    }
+  }
+  scanRaf = requestAnimationFrame(() => scanFrame(session));
+}
+
+function acceptScannedServer(text) {
+  const target = parseJoinUrl(text);
+  if (!target) {
+    $('scanNote').textContent = 'QR lido, mas não é um endereço do N3 Munchas. Aponte para o QR exibido no app anfitrião.';
+    return false;
+  }
+  stopScan();
+  try { localStorage.setItem(JOIN_KEY, target); } catch (e) { /* ignora */ }
+  closeModals();
+  showToast('QR lido! Abrindo a mesa…');
+  location.assign(target);
+  return true;
+}
+
+function probeWebSocket(url, timeoutMs = 1200) {
+  return new Promise((resolve) => {
+    let done = false;
+    let socket = null;
+    let timer = 0;
+    const finish = (ok) => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      try { if (socket) socket.close(); } catch (e) { /* ignora */ }
+      resolve(ok);
+    };
+    timer = setTimeout(() => finish(false), timeoutMs);
+    try {
+      socket = new WebSocket(url);
+      socket.onopen = () => finish(true);
+      socket.onerror = () => finish(false);
+      socket.onclose = () => finish(false);
+    } catch (e) {
+      finish(false);
+    }
+  });
+}
+
+async function findDefaultServer() {
+  if (findBusy) return;
+  findBusy = true;
+  const note = $('joinNote');
+  note.textContent = 'Procurando servidor padrão…';
+  try {
+    if (location.protocol === 'http:') {
+      try { localStorage.removeItem(SERVER_KEY); } catch (e) { /* ignora */ }
+      $('serverInput').value = '';
+      connectWS();
+      closeModals();
+      showToast('Usando o servidor desta página');
+      return;
+    }
+    let lastJoin = '';
+    try { lastJoin = localStorage.getItem(JOIN_KEY) || ''; } catch (e) { lastJoin = ''; }
+    if (lastJoin) {
+      const target = parseJoinUrl(lastJoin);
+      if (target) {
+        note.textContent = `Abrindo a última mesa: ${target}`;
+        location.assign(target);
+        return;
+      }
+    }
+    if (remoteLanUrl) {
+      const target = parseJoinUrl(remoteLanUrl);
+      if (target) {
+        note.textContent = `Abrindo o servidor publicado: ${target}`;
+        location.assign(target);
+        return;
+      }
+    }
+    const local = await probeWebSocket('ws://localhost:3000');
+    note.textContent = '';
+    if (local) {
+      try { localStorage.setItem(SERVER_KEY, 'ws://localhost:3000'); } catch (e) { /* ignora */ }
+      $('serverInput').value = 'ws://localhost:3000';
+      connectWS();
+      closeModals();
+      showToast('Servidor local encontrado');
+      return;
+    }
+    $('joinNote').textContent = 'Nenhum servidor padrão encontrado. No GitHub Pages o navegador não pode procurar o IP local sozinho; use "Ler QR Code" ou digite o endereço do anfitrião.';
+  } finally {
+    findBusy = false;
+  }
 }
 
 function openEdit(id = currentId) {
@@ -2532,6 +2777,15 @@ function openSettings() {
   try { saved = localStorage.getItem(SERVER_KEY) || ''; } catch (e) { saved = ''; }
   $('serverInput').setCustomValidity('');
   $('serverInput').value = saved;
+  const scanReady = canScanQr();
+  $('btnScanQr').disabled = !scanReady;
+  if (location.protocol === 'http:') {
+    $('joinNote').textContent = 'Você já está usando o servidor local desta página. Para ler o QR em outro celular, abra o app pelo GitHub Pages (HTTPS).';
+  } else if (!scanReady) {
+    $('joinNote').textContent = 'Leitor de QR indisponível neste navegador; digite o endereço do anfitrião ou toque em Procurar padrão.';
+  } else {
+    $('joinNote').textContent = 'No celular convidado, leia o QR exibido no app anfitrião para abrir a mesa e sincronizar automaticamente.';
+  }
   updateServerNote();
   openModal('modalSettings');
   setTimeout(() => $('serverInput').focus(), 40);
@@ -2661,6 +2915,13 @@ function init() {
   $('btnWinBannerReset').addEventListener('click', askResetRound);
   $('btnSaveServer').addEventListener('click', saveSettings);
   $('btnResetServer').addEventListener('click', resetSettings);
+  $('btnScanQr').addEventListener('click', openScanModal);
+  $('btnFindServer').addEventListener('click', findDefaultServer);
+  $('btnScanCancel').addEventListener('click', closeModals);
+  $('btnScanManual').addEventListener('click', () => {
+    closeModals();
+    openSettings();
+  });
 
   $('editName').addEventListener('keydown', (e) => { if (e.key === 'Enter') saveEdit(); });
   $('editName').addEventListener('input', () => $('editName').setCustomValidity(''));

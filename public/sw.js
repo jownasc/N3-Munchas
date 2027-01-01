@@ -1,4 +1,4 @@
-const CACHE = 'n3-munchas-v10';
+const CACHE = 'n3-munchas-v11';
 // Caminhos relativos funcionam tanto em http://localhost:3000/ quanto em GitHub Pages (/N3-Munchas/)
 const INDEX = './index.html';
 const ASSETS = [
@@ -9,6 +9,7 @@ const ASSETS = [
   './icons/icon-512.png',
   './fonts/bree-serif-400.woff2',
   './fonts/nunito-var.woff2',
+  './vendor/jsQR.min.js',
 ];
 const SPRITE_MANIFEST = './sprites/sprites.json';
 

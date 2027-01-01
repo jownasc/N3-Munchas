@@ -2,6 +2,7 @@ package com.n3munchas.host;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.ComponentName;
@@ -10,6 +11,7 @@ import android.content.Intent;
 import android.content.ServiceConnection;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
+import android.graphics.Color;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.Uri;
@@ -20,6 +22,7 @@ import android.os.IBinder;
 import android.os.Looper;
 import android.provider.Settings;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -38,6 +41,7 @@ public class MainActivity extends Activity {
     private TextView txtBattery;
     private ImageView imgQr;
     private Button btnOpenGame;
+    private Button btnShare;
     private Button btnCopy;
     private Button btnWifi;
     private Button btnBattery;
@@ -47,6 +51,7 @@ public class MainActivity extends Activity {
     private boolean bound;
     private String currentGuestUrl;
     private String lastQrUrl;
+    private Bitmap lastQrBitmap;
     private boolean networkRegistered;
 
     private final ServiceConnection connection = new ServiceConnection() {
@@ -100,16 +105,24 @@ public class MainActivity extends Activity {
         txtBattery = findViewById(R.id.txtBattery);
         imgQr = findViewById(R.id.imgQr);
         btnOpenGame = findViewById(R.id.btnOpenGame);
+        btnShare = findViewById(R.id.btnShare);
         btnCopy = findViewById(R.id.btnCopy);
         btnWifi = findViewById(R.id.btnWifi);
         btnBattery = findViewById(R.id.btnBattery);
         btnToggleServer = findViewById(R.id.btnToggleServer);
 
         btnOpenGame.setOnClickListener(v -> openGame());
+        btnShare.setOnClickListener(v -> shareGuestLink());
         btnCopy.setOnClickListener(v -> copyGuestLink());
         btnWifi.setOnClickListener(v -> openWifiSettings());
         btnBattery.setOnClickListener(v -> requestBatteryExemption());
         btnToggleServer.setOnClickListener(v -> toggleServer());
+        findViewById(R.id.qrWrap).setOnClickListener(v -> showQrFullscreen());
+
+        // Facilita a leitura do QR por outro celular enquanto este painel está aberto.
+        WindowManager.LayoutParams windowParams = getWindow().getAttributes();
+        windowParams.screenBrightness = WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_FULL;
+        getWindow().setAttributes(windowParams);
 
         btnToggleServer.setEnabled(false);
         txtStatus.setText("Iniciando servidor...");
@@ -236,11 +249,13 @@ public class MainActivity extends Activity {
             if (!url.equals(lastQrUrl)) {
                 Bitmap qr = QrCodeUtils.generate(url, 720);
                 if (qr != null) {
+                    lastQrBitmap = qr;
                     imgQr.setImageBitmap(qr);
                     imgQr.setVisibility(View.VISIBLE);
                     txtQrPlaceholder.setVisibility(View.GONE);
                     lastQrUrl = url;
                 } else {
+                    lastQrBitmap = null;
                     imgQr.setImageBitmap(null);
                     imgQr.setVisibility(View.GONE);
                     txtQrPlaceholder.setVisibility(View.VISIBLE);
@@ -248,11 +263,13 @@ public class MainActivity extends Activity {
                     lastQrUrl = null;
                 }
             }
+            btnShare.setEnabled(true);
             btnCopy.setEnabled(true);
-            txtGuestNote.setText("Os convidados abrem o link no navegador, sem instalar nada. O QR foi gerado com o IP real deste celular na Wi-Fi. Evite rede de visitantes ou isolamento de clientes.");
+            txtGuestNote.setText("Os convidados abrem o link no navegador, sem instalar nada. Toque no QR para ampliar ou compartilhe o link. O QR usa o IP real deste celular na Wi-Fi; evite rede de visitantes ou isolamento de clientes.");
         } else {
             currentGuestUrl = null;
             lastQrUrl = null;
+            lastQrBitmap = null;
             txtGuestUrl.setText("http://IP_DO_ANFITRIAO:3000");
             imgQr.setImageBitmap(null);
             imgQr.setVisibility(View.GONE);
@@ -260,8 +277,59 @@ public class MainActivity extends Activity {
             txtQrPlaceholder.setText(info.wifi
                     ? "Wi-Fi conectada, mas sem IP local. Toque em Abrir Wi-Fi e reconecte a rede."
                     : "Conecte este celular a uma rede Wi-Fi para gerar o QR Code.");
+            btnShare.setEnabled(false);
             btnCopy.setEnabled(false);
             txtGuestNote.setText("O Android não ativa o roteador Wi-Fi sozinho. Conecte o celular a uma rede Wi-Fi ou ative manualmente o roteador do aparelho e conecte os convidados.");
+        }
+    }
+
+    private void showQrFullscreen() {
+        if (currentGuestUrl == null || lastQrBitmap == null) return;
+        int width = getResources().getDisplayMetrics().widthPixels;
+        int height = getResources().getDisplayMetrics().heightPixels;
+        int size = Math.max(480, Math.round(Math.min(width, height) * 0.82f));
+        Bitmap big = QrCodeUtils.generate(currentGuestUrl, size);
+        if (big == null) big = lastQrBitmap;
+
+        ImageView view = new ImageView(this);
+        view.setImageBitmap(big);
+        view.setBackgroundColor(Color.WHITE);
+        int pad = dp(18);
+        view.setPadding(pad, pad, pad, pad);
+        view.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        view.setContentDescription("QR Code ampliado para os convidados: " + currentGuestUrl);
+
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setView(view)
+                .setPositiveButton("Fechar", null)
+                .setNegativeButton("Copiar link", (d, which) -> copyGuestLink())
+                .create();
+        dialog.show();
+        if (dialog.getWindow() != null) {
+            WindowManager.LayoutParams lp = dialog.getWindow().getAttributes();
+            lp.screenBrightness = WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_FULL;
+            dialog.getWindow().setAttributes(lp);
+            dialog.getWindow().setBackgroundDrawableResource(android.R.color.white);
+        }
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    private void shareGuestLink() {
+        if (currentGuestUrl == null) {
+            Toast.makeText(this, "Conecte-se a uma Wi-Fi primeiro.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        try {
+            Intent send = new Intent(Intent.ACTION_SEND);
+            send.setType("text/plain");
+            send.putExtra(Intent.EXTRA_TEXT, "Entre na mesa do N3 Munchas: " + currentGuestUrl);
+            startActivity(Intent.createChooser(send, "Compartilhar link da mesa"));
+        } catch (Exception e) {
+            copyGuestLink();
+            Toast.makeText(this, "Link copiado para compartilhar.", Toast.LENGTH_SHORT).show();
         }
     }
 

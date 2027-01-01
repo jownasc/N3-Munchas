@@ -32,7 +32,8 @@ O app funciona como uma **PWA instalável**: pode ser usado online com sincroniz
 - **Vitória no Nível 10:** certificado de vitória em papel, confete e coroa no nome do vencedor. A tela de vitória exibe o **personagem Lv10 do(s) vencedor(es)** com efeitos dourados, na classe, sexo e cor de cada um; em empate, os personagens aparecem lado a lado (suporta até 8 vencedores). Os ajustes ficam bloqueados até **Salvar e resetar**, que guarda um snapshot no histórico, avança a rodada e zera todos para `0/0`.
 - **Histórico de rodadas:** até 50 snapshots expansíveis em fichas de papel, com data, vencedor, classificação e estatísticas finais. Snapshots antigos são migrados automaticamente.
 - **Elenco fixo de 8 jogadores:** os 4 primeiros começam habilitados e os demais desabilitados. Não é possível desabilitar o último jogador ativo; com 5 ou mais ativos o modo 8 é ativado automaticamente.
-- **PWA offline:** Service Worker com cache local (`n3-munchas-v10`), fontes próprias, sprites pré-cacheados e instalação na tela inicial.
+- **PWA offline:** Service Worker com cache local (`n3-munchas-v11`), fontes próprias, sprites pré-cacheados, leitor de QR local e instalação na tela inicial.
+- **Entrar na mesa pelo GitHub Pages:** ao abrir o PWA instalado do Pages em um celular convidado, a engrenagem ⚙ oferece **Ler QR Code** (lê o QR do anfitrião com a câmera e abre o link local automaticamente) e **Procurar padrão** (tenta a última mesa lida, um endereço `lanUrl` publicado ou `localhost:3000`). O leitor usa o `jsQR` local, sem enviar imagem para servidor nenhum.
 - **Sincronização em tempo real:** WebSocket com reconexão automática e fallback para o estado salvo no `localStorage`.
 - **Tela sempre acesa:** Screen Wake Lock enquanto o app está visível (em HTTPS ou localhost). No app Android, o servidor também mantém wake lock e Wi-Fi lock.
 - **Interface pensada para o celular:** viewport de referência `390×844`, com suporte a safe areas e `100dvh`.
@@ -49,13 +50,14 @@ Sem um servidor configurado, o app funciona como PWA local: o estado fica salvo 
 
 Para jogar sem notebook, instale o app anfitrião no celular que vai comandar a mesa:
 
-1. **Baixe o APK:** [n3-munchas-servidor.apk](https://jownasc.github.io/N3-Munchas/download/n3-munchas-servidor.apk) (Android 8.0 ou superior; ~0,9 MB).
+1. **Baixe o APK:** [n3-munchas-servidor.apk](https://jownasc.github.io/N3-Munchas/download/n3-munchas-servidor.apk) (Android 8.0 ou superior; ~0,9 MB; versão 1.1.0). Quem já tem a versão 1.0 pode instalar por cima para atualizar.
 2. Instale o APK no celular anfitrião (o Android pode pedir permissão para instalar apps de fontes desconhecidas).
 3. Abra **N3 Munchas Servidor**, permita as notificações e conecte o celular na mesma rede Wi-Fi dos convidados. Toque em **Liberar bateria** para evitar que o Android pause o servidor com a tela apagada.
-4. O painel mostra o endereço local do anfitrião (`http://localhost:3000`) e gera um **QR Code com o IP real do celular na Wi-Fi** (ex.: `http://192.168.1.160:3000/`). Toque em **Abrir jogo como anfitrião** para jogar neste celular.
-5. Os convidados escaneiam o QR Code e abrem o link no navegador — não precisam instalar nada. Todos precisam estar na mesma Wi-Fi (evite rede de visitantes ou isolamento de clientes).
-6. Pode deixar o app em segundo plano ou apagar a tela: o servidor continua ativo como serviço em primeiro plano, com uma notificação fixa e botão **Parar**. Se quiser encerrar, toque em **Parar servidor** no painel ou na notificação.
-7. O estado do jogo é salvo automaticamente no celular a cada mudança e restaurado ao reabrir o app. O Android **não ativa o roteador Wi-Fi sozinho**; se a mesa usar o roteador do próprio celular, ative-o manualmente nas configurações de Wi-Fi.
+4. O painel mostra o endereço local do anfitrião (`http://localhost:3000`) e gera um **QR Code com o IP real do celular na Wi-Fi** (ex.: `http://192.168.1.160:3000/`). O QR usa correção de erro Q, margem branca de 4 módulos e a tela fica no brilho máximo enquanto o painel está aberto. Toque em **Abrir jogo como anfitrião** para jogar neste celular.
+5. Os convidados escaneiam o QR Code com a câmera e abrem o link no navegador — não precisam instalar nada. **Se a câmera não ler o QR:** toque no QR para abrir uma versão ampliada em destaque, ou toque em **Compartilhar link** para enviar o endereço por WhatsApp/Telegram, ou ainda em **Copiar link**. Todos precisam estar na mesma Wi-Fi (evite rede de visitantes ou isolamento de clientes).
+6. Se o convidado já tiver o PWA do GitHub Pages instalado, também pode abrir a engrenagem ⚙ → **Ler QR Code** e apontar a câmera para o QR do anfitrião: o PWA lê o código e navega para o endereço local da mesa.
+7. Pode deixar o app em segundo plano ou apagar a tela: o servidor continua ativo como serviço em primeiro plano, com uma notificação fixa e botão **Parar**. Se quiser encerrar, toque em **Parar servidor** no painel ou na notificação.
+8. O estado do jogo é salvo automaticamente no celular a cada mudança e restaurado ao reabrir o app. O Android **não ativa o roteador Wi-Fi sozinho**; se a mesa usar o roteador do próprio celular, ative-o manualmente nas configurações de Wi-Fi.
 
 O app Android já inclui o PWA empacotado no APK (funciona offline) e um servidor HTTP/1.1 + WebSocket em Java puro na porta `3000`. O anfitrião usa `http://localhost:3000` dentro de um WebView; os convidados usam `http://IP_DO_ANFITRIAO:3000` no navegador.
 
@@ -76,9 +78,27 @@ O servidor sobe em `http://localhost:3000` (ou na porta definida em `PORT`), ser
 
 > Em `http://IP_LOCAL:3000` o app funciona online com sincronização, mas o Service Worker e o Screen Wake Lock exigem `localhost` ou HTTPS. Nesse cenário, use o link do GitHub Pages como PWA local/offline ou configure um túnel `wss://` para sincronizar a partir dele. No app Android, o anfitrião usa `localhost:3000` e os convidados usam o IP local; o PWA incluído no APK já funciona offline.
 
-### Sincronizar pelo link do GitHub Pages
+### Entrar na mesa pelo PWA do GitHub Pages
 
-O Pages é HTTPS, então o navegador só conecta a um servidor WebSocket seguro (`wss://`). Configure um túnel para a porta 3000 do notebook e informe a URL em `public/server-config.json`:
+O PWA do GitHub Pages é HTTPS, e o navegador **bloqueia conexões `ws://` e o acesso direto a IPs da rede local a partir de uma página HTTPS**. Por isso, no celular convidado, o caminho normal é abrir o link local pelo QR (o PWA passa a rodar em `http://IP_DO_ANFITRIAO:3000/`, na mesma origem do servidor, e sincroniza sozinho).
+
+Na engrenagem ⚙ do PWA do Pages há duas alternativas:
+
+- **Ler QR Code:** abre a câmera do celular (o Pages é HTTPS, então a câmera é permitida), lê o QR do app anfitrião com o `jsQR` local e abre o endereço local da mesa automaticamente. O endereço lido fica guardado como “última mesa” neste aparelho.
+- **Procurar padrão:** tenta abrir a última mesa lida, um endereço `lanUrl` publicado em `server-config.json` ou `ws://localhost:3000` (quando o servidor está no mesmo aparelho). O navegador não permite que uma página HTTPS descubra sozinha o IP do anfitrião na Wi-Fi; por isso, se nada estiver salvo/publicado, use o leitor de QR ou digite o endereço manualmente.
+
+O `public/server-config.json` aceita:
+
+```json
+{ "wsUrl": "", "lanUrl": "" }
+```
+
+- `wsUrl`: túnel `wss://` para sincronizar diretamente pelo Pages (ver abaixo).
+- `lanUrl`: endereço local opcional para o botão **Procurar padrão**, por exemplo `"http://192.168.1.160:3000/"`. Se o IP do anfitrião mudar, atualize o arquivo e faça push.
+
+### Sincronizar pelo link do GitHub Pages via túnel `wss://`
+
+Configure um túnel para a porta 3000 do notebook e informe a URL em `public/server-config.json`:
 
 ```json
 { "wsUrl": "wss://SEU_TUNEL" }
@@ -103,7 +123,8 @@ Para voltar ao modo PWA local no Pages, deixe `"wsUrl": ""` e faça push novamen
 
 - **Frontend:** HTML, CSS e JavaScript puros, sem etapa de build.
 - **Backend no notebook:** Node.js, Express e `ws`.
-- **App Android anfitrião:** Java nativo (sem AndroidX/Kotlin), `minSdk 26`, `targetSdk 34`, AGP 8.5.2 e Gradle 8.7. Servidor HTTP + WebSocket em Java puro, com apenas `com.google.zxing:core` para gerar o QR Code localmente.
+- **App Android anfitrião:** Java nativo (sem AndroidX/Kotlin), `minSdk 26`, `targetSdk 34`, AGP 8.5.2 e Gradle 8.7. Servidor HTTP + WebSocket em Java puro, com apenas `com.google.zxing:core` para gerar o QR Code localmente. Versão 1.1.0 (código 2).
+- **Leitura de QR no PWA:** `jsQR` 1.4.0 local (licença Apache-2.0 em `public/vendor/jsQR.LICENSE.txt`), sem CDN nem envio de imagens para fora.
 - **Visual:** mesa de madeira escura, cartas de papelão, fichas redondas, papel envelhecido, fontes locais **Bree Serif** e **Nunito**, SVG inline e sprites pixel-art.
 - **Hospedagem:** GitHub Pages para o PWA estático e para o APK em `public/download/`.
 - **Deploy:** workflow do GitHub Actions que publica a pasta `public/` a cada push na `main`.
@@ -141,6 +162,9 @@ N3-Munchas/
 │   ├── fonts/
 │   ├── icons/
 │   ├── sprites/
+│   ├── vendor/
+│   │   ├── jsQR.min.js
+│   │   └── jsQR.LICENSE.txt
 │   ├── download/
 │   │   └── n3-munchas-servidor.apk
 │   └── .nojekyll
@@ -174,7 +198,7 @@ O build `release` deste repositório usa a assinatura de debug (suficiente para 
 
 ### Cache e offline
 
-O Service Worker atual usa o cache `n3-munchas-v10`. Além dos 7 assets básicos (`./`, `index.html`, `manifest.json`, os 2 ícones e as 2 fontes locais), ele pré-cacheia `sprites/sprites.json` e todos os PNGs listados em `files` (com tolerância a arquivos ausentes). Ao alterar `public/`, incremente `CACHE` em `public/sw.js` para que quem já instalou o app receba a atualização.
+O Service Worker atual usa o cache `n3-munchas-v11`. Além dos 8 assets básicos (`./`, `index.html`, `manifest.json`, os 2 ícones, as 2 fontes locais e `vendor/jsQR.min.js`), ele pré-cacheia `sprites/sprites.json` e todos os PNGs listados em `files` (com tolerância a arquivos ausentes). Ao alterar `public/`, incremente `CACHE` em `public/sw.js` para que quem já instalou o app receba a atualização.
 
 ### WebSocket
 
@@ -191,7 +215,8 @@ O Service Worker atual usa o cache `n3-munchas-v10`. Além dos 7 assets básicos
 - `EmbeddedServer` implementa HTTP/1.1 com keep-alive, `HEAD`, MIME types, proteção contra path traversal, `/health` e WebSocket RFC 6455 (handshake, ping/pong, close, frames fragmentados e limite de payload). Aceita WebSocket em qualquer caminho, como o servidor Node.
 - `GameStore` porta a mesma sanitização/migração do `server/server.js` e persiste o estado em `filesDir/game-state.json` com escrita atômica a cada update aceito.
 - `HostServerService` é um foreground service (`specialUse`) que mantém o servidor em `0.0.0.0:3000`, adquire `PARTIAL_WAKE_LOCK` e Wi-Fi lock, mostra notificação persistente com ação **Parar** e tenta reiniciar se o sistema recriar o serviço.
-- `MainActivity` descobre o IPv4 real da Wi-Fi (via `LinkProperties` ou interfaces `wlan*`/`ap*`/`swlan*`, sem pedir permissão de localização), gera o QR Code localmente com ZXing e solicita isenção de otimização de bateria quando o usuário toca em **Liberar bateria**.
+- `QrCodeUtils` gera o QR localmente com ZXing usando correção de erro Q, margem branca de 4 módulos e bitmap de 720 px (ou maior na visualização ampliada), decodificado nos testes com o mesmo `jsQR` usado no PWA.
+- `MainActivity` descobre o IPv4 real da Wi-Fi (via `LinkProperties` ou interfaces `wlan*`/`ap*`/`swlan*`, sem pedir permissão de localização), gera o QR Code, mantém a tela no brilho máximo enquanto o painel está visível, abre o QR ampliado em um diálogo ao tocar na imagem, oferece **Compartilhar link** (Android `ACTION_SEND`), **Copiar link** e **Abrir Wi-Fi**, e solicita isenção de otimização de bateria quando o usuário toca em **Liberar bateria**.
 - `GameActivity` abre o PWA em `http://localhost:3000/` em um WebView com JavaScript e DOM storage, bloqueando navegação para fora dessa origem local e mantendo a tela acesa durante a partida do anfitrião.
 
 ## Sobre
