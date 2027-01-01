@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">N3 Munchas Servidor</string>
+    <string name="notification_channel_name">Servidor local</string>
+    <string name="notification_channel_desc">Mantém o servidor do N3 Munchas ativo para os jogadores na mesma Wi-Fi.</string>
+    <string name="notification_title">N3 Munchas — servidor ativo</string>
+    <string name="notification_starting">Iniciando servidor local em http://localhost:3000…</string>
+    <string name="notification_active">Aberto em http://localhost:3000 · toque para ver o QR e os convidados.</string>
+    <string name="notification_stop">Parar</string>
+    <string name="battery_optimized_hint">O Android pode pausar o servidor quando a tela apagar ou o app ficar em segundo plano. Libere a otimização de bateria para esta mesa.</string>
+    <string name="battery_ignored_hint">Isenção de bateria ativa: o Android não deve interromper o servidor em segundo plano.</string>
+</resources>

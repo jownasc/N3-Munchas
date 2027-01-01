@@ -215,10 +215,35 @@
     color: var(--total); font-variant-numeric: tabular-nums;
   }
 
+  /* Personagem na Tela 1: retrato em idle estático (frame 0), sem animação nem partículas */
+  .slot:not(.empty) .top {
+    flex-direction: column; justify-content: center; align-items: center; gap: 4px; text-align: center;
+  }
+  .slot:not(.empty) .top .nm { flex: 0 1 auto; justify-content: center; max-width: 100%; }
+  .slot .slot-sprite { width: 88px; height: 88px; border-radius: 14px; }
+  .slot .slot-sprite .sprite-canvas { width: 64px; height: 64px; }
+  .slot .slot-sprite .sprite-fallback { font-size: 36px; }
+  .slot .slot-sprite.has-sprite .sprite-fallback { display: none; }
+  .slot .slot-sprite::before { width: 56px; height: 56px; margin: -28px 0 0 -28px; }
+  .slot .slot-sprite .sprite-fx { display: none; }
+  .slot .slot-sprite, .slot .slot-sprite *, .slot .slot-sprite::before, .slot .slot-sprite::after {
+    animation: none !important; transition: none !important;
+  }
+  @media (max-height: 640px) {
+    .slot .slot-sprite { width: 74px; height: 74px; }
+    .slot .slot-sprite::before { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
+  }
+
   /* Modo 8: quatro linhas compactas, mesma linguagem de carta */
   .grid.mode-8 .slot { padding: 6px 7px 6px; border-radius: 11px; box-shadow: 0 3px 0 #0d0a07, inset 0 1px 0 rgba(255, 255, 255, .06); }
   .grid.mode-8 .slot::after { inset: 3px; border-radius: 7px; }
   .grid.mode-8 .slot-top, .grid.mode-8 .slot .top { gap: 5px; }
+  .grid.mode-8 .slot:not(.empty) .top { flex-direction: row; justify-content: flex-start; align-items: center; gap: 6px; text-align: left; }
+  .grid.mode-8 .slot:not(.empty) .top .nm { flex: 1; justify-content: flex-start; }
+  .grid.mode-8 .slot .slot-sprite { width: 48px; height: 48px; border-radius: 10px; }
+  .grid.mode-8 .slot .slot-sprite .sprite-canvas { width: 32px; height: 32px; }
+  .grid.mode-8 .slot .slot-sprite .sprite-fallback { font-size: 21px; }
+  .grid.mode-8 .slot .slot-sprite::before { width: 30px; height: 30px; margin: -15px 0 0 -15px; border-width: 1.5px; }
   .grid.mode-8 .slot .ic { width: 24px; height: 24px; font-size: 12px; border-width: 1.5px; }
   .grid.mode-8 .slot .sex-tag { width: 12px; height: 12px; font-size: 7px; right: -3px; bottom: -3px; border-width: 1px; }
   .grid.mode-8 .slot .nm { font-size: 11px; gap: 3px; }
@@ -697,15 +722,15 @@
 
   .win-layer {
     position: fixed; inset: 0; z-index: 60;
-    display: flex; align-items: center; justify-content: center;
-    padding: 32px 18px 18px; background: rgba(9, 6, 3, .78);
+    display: flex; align-items: flex-start; justify-content: center;
+    padding: 52px 18px 22px; background: rgba(9, 6, 3, .78);
     -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
-    overflow: hidden;
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
   }
   .win-layer[hidden] { display: none; }
   .win-card {
     --ink: #35291d; --ink-muted: #756049;
-    position: relative; width: 100%; max-width: 326px;
+    position: relative; width: 100%; max-width: 326px; margin: auto 0;
     display: flex; flex-direction: column; align-items: center; text-align: center;
     color: var(--ink); padding: 54px 20px 18px; border-radius: 17px;
     border: 1.5px solid #c9ac74;
@@ -746,7 +771,30 @@
     color: #3a2a17; overflow-wrap: anywhere; text-wrap: balance; margin-bottom: 7px; max-width: 100%;
   }
   .win-card h1 .pre { display: block; font-size: 21px; color: #705636; margin-bottom: 1px; }
+  .win-card[data-winners="many"] h1 { font-size: 26px; line-height: 1.08; }
+  .win-card[data-winners="many"] h1 .pre { font-size: 17px; }
   .win-sub { font-size: 12.5px; font-weight: 700; color: var(--ink-muted); line-height: 1.4; }
+  /* Personagens vencedores no Level 10: retrato dourado + aura lendária */
+  .win-sprites {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start;
+    gap: 8px 10px; width: 100%; margin: 11px 0 2px;
+  }
+  .win-champ { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 84px; min-width: 0; }
+  .win-champ-box { width: 84px; height: 84px; border-radius: 14px; --fx-rgb: 245, 197, 66; --fx-hot-rgb: 255, 244, 199; }
+  .win-champ-box .sprite-canvas { width: 64px; height: 64px; }
+  .win-champ-box .sprite-fallback { font-size: 32px; }
+  .win-champ-box.has-sprite .sprite-fallback { display: none; }
+  .win-champ-box::before { width: 58px; height: 58px; margin: -29px 0 0 -29px; border-width: 2px; }
+  .win-sprites[data-count="1"] .win-champ { width: 116px; }
+  .win-sprites[data-count="1"] .win-champ-box { width: 112px; height: 112px; border-radius: 18px; }
+  .win-sprites[data-count="1"] .win-champ-box .sprite-canvas { width: 96px; height: 96px; }
+  .win-sprites[data-count="1"] .win-champ-box .sprite-fallback { font-size: 44px; }
+  .win-sprites[data-count="1"] .win-champ-box::before { width: 78px; height: 78px; margin: -39px 0 0 -39px; }
+  .win-champ-name {
+    max-width: 100%; font-size: 10.5px; font-weight: 800; line-height: 1.2; color: #5a4225;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .win-sprites[data-count="1"] .win-champ-name { font-size: 12.5px; }
   .win-rule { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 12px 4px 13px; width: 100%; }
   .win-rule::before, .win-rule::after { content: ""; flex: 1; border-top: 1.5px solid rgba(139, 106, 44, .35); }
   .win-rule i { width: 7px; height: 7px; background: #c29a49; transform: rotate(45deg); display: block; flex-shrink: 0; }
@@ -899,7 +947,7 @@
       <button class="sheet-close" data-close aria-label="Fechar"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="sheet-body">
-      <p class="hint">No celular, conecte ao notebook na mesma rede Wi-Fi. Preencha para forçar um servidor neste aparelho; em branco, o app usa o servidor desta página (se aberto pelo notebook) ou o endereço publicado em <code>server-config.json</code> (GitHub Pages).</p>
+      <p class="hint">Todos precisam estar na mesma rede Wi-Fi. Preencha para forçar um servidor neste aparelho; em branco, o app usa o servidor desta página (ao abrir pelo app anfitrião no celular ou pelo notebook) ou o endereço publicado em <code>server-config.json</code> (GitHub Pages).</p>
       <label class="field-label" for="serverInput">Endereço do servidor</label>
       <input id="serverInput" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="192.168.0.10:3000">
       <p class="hint small">Exemplos: <code>192.168.0.10:3000</code>, <code>ws://192.168.0.10:3000</code> ou <code>wss://seu-tunel</code>.</p>
@@ -979,6 +1027,7 @@
     <div class="win-kicker">Vencedor da rodada</div>
     <h1 id="winTitle">Parabéns!</h1>
     <p id="winSub" class="win-sub">Level 10 — vencedor(a) da rodada!</p>
+    <div id="winSprites" class="win-sprites" aria-label="Personagens vencedores"></div>
     <div class="win-rule" aria-hidden="true"><i></i></div>
     <div class="win-actions">
       <button id="btnWinReset" class="win-btn-primary" type="button">Salvar e resetar</button>
@@ -1151,6 +1200,50 @@ function applyColorVars(el, p) {
   for (const k in vars) el.style.setProperty(k, vars[k]);
 }
 
+// Ramps de tinta do sprite: Lv 1–3 derivam da cor escolhida pelo jogador
+// (primário mais escuro no Lv1 e mais vivo até o Lv3; detalhes num tom claro
+// quente da mesma cor). Lv 0 e Lv 4–10 mantêm as rampas simbólicas do nível.
+function mixRgb(a, b, t) {
+  return a.map((v, i) => Math.round(v * (1 - t) + b[i] * t));
+}
+function rampFromBase(baseRgb, dark = [28, 22, 38]) {
+  const cols = [mixRgb(dark, baseRgb, 0.52), mixRgb(dark, baseRgb, 0.74), baseRgb, mixRgb(baseRgb, [255, 255, 255], 0.38)];
+  return cols.map((c) => c.map((v) => Math.max(0, Math.min(255, Math.round(v)))));
+}
+function rgbToHex(c) {
+  return '#' + c.map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+}
+function spriteRamps(level, corId) {
+  const lv = clampInt(level, 0, MAX_LEVEL, 0);
+  const baseRgb = hexToRgb(colorOf(corId).hex);
+  const baseRamp = rampFromBase(baseRgb);
+  if (lv >= 1 && lv <= 3) {
+    const shade = lv === 1 ? 0.18 : lv === 2 ? 0.09 : 0;
+    const primary = baseRamp.map((c) => mixRgb(c, [18, 13, 22], shade));
+    const accentBase = mixRgb(baseRgb, [248, 236, 214], 0.42);
+    const secondary = rampFromBase(accentBase);
+    return { primary, secondary, fx: primary };
+  }
+  const levelRamp = LEVEL_TINTS[lv].map(hexToRgb);
+  return { primary: levelRamp, secondary: baseRamp, fx: levelRamp };
+}
+// Aplica as classes e variáveis CSS dos efeitos de nível a qualquer caixa de sprite.
+function setSpriteBoxFx(box, level, corId) {
+  if (!box) return 0;
+  const lv = clampInt(level, 0, MAX_LEVEL, 0);
+  const ramps = spriteRamps(lv, corId);
+  const main = ramps.fx[2];
+  const hot = ramps.fx[3];
+  box.style.setProperty('--fx-rgb', `${main[0]}, ${main[1]}, ${main[2]}`);
+  box.style.setProperty('--fx-hot-rgb', `${hot[0]}, ${hot[1]}, ${hot[2]}`);
+  box.classList.toggle('fx-on', lv >= 1);
+  box.classList.toggle('fx-mid', lv >= 4);
+  box.classList.toggle('fx-high', lv >= 8);
+  box.classList.toggle('fx-fury', lv === 9);
+  box.classList.toggle('fx-legend', lv === 10);
+  return lv;
+}
+
 // ---------- Sprites pixel-art (Tela 2 e miniaturas do seletor de classe) ----------
 // Renderiza os PNGs originais do pacote em canvas 32x32, sem alterar os arquivos:
 // recorta o frame idle_down, troca as cores-chave pelos ramps do nível/cor do jogador
@@ -1172,14 +1265,6 @@ const SpriteRenderer = (() => {
   const motionQuery = typeof window.matchMedia === 'function'
     ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   let reducedMotion = !!(motionQuery && motionQuery.matches);
-
-  function makeRamp(hex) {
-    const base = hexToRgb(hex);
-    const dark = [28, 22, 38];
-    const mix = (a, b, t) => a.map((v, i) => Math.round(v * (1 - t) + b[i] * t));
-    const cols = [mix(dark, base, 0.52), mix(dark, base, 0.74), base, mix(base, [255, 255, 255], 0.38)];
-    return cols.map((c) => '#' + c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join(''));
-  }
 
   function parseHexList(list) { return list.map(hexToRgb); }
   function keyMap(hexList) {
@@ -1295,8 +1380,9 @@ const SpriteRenderer = (() => {
 
     const primaryMap = keyMap(meta.tint.primaryKeys);
     const secondaryMap = keyMap(meta.tint.secondaryKeys);
-    const primaryRamp = parseHexList(meta.tint.levelRamps[rampKey] || meta.tint.levelRamps.lvl0);
-    const secondaryRamp = parseHexList(makeRamp(cor.hex));
+    const ramps = spriteRamps(level, cor.id);
+    const primaryRamp = ramps.primary;
+    const secondaryRamp = ramps.secondary;
     const hairRamp = parseHexList(meta.tint.hairRamps[hairColor] || meta.tint.hairRamps.hair_brown);
     const frameCount = meta.idle && meta.idle.frames ? meta.idle.frames : 4;
     const frameSize = meta.frame && meta.frame[0] ? meta.frame[0] : 32;
@@ -1496,17 +1582,7 @@ let fxPulseTimer = 0;
 function applySpriteFx(p) {
   const box = $('a-sprite-box');
   if (!box || !p) return;
-  const lv = clampInt(p.level, 0, MAX_LEVEL, 0);
-  const ramp = LEVEL_TINTS[lv];
-  const main = hexToRgb(ramp[2]);
-  const hot = hexToRgb(ramp[3]);
-  box.style.setProperty('--fx-rgb', `${main[0]}, ${main[1]}, ${main[2]}`);
-  box.style.setProperty('--fx-hot-rgb', `${hot[0]}, ${hot[1]}, ${hot[2]}`);
-  box.classList.toggle('fx-on', lv >= 1);
-  box.classList.toggle('fx-mid', lv >= 4);
-  box.classList.toggle('fx-high', lv >= 8);
-  box.classList.toggle('fx-fury', lv === 9);
-  box.classList.toggle('fx-legend', lv === 10);
+  const lv = setSpriteBoxFx(box, p.level, p.cor);
   box.dataset.level = String(lv);
   const prev = lastSpriteFx;
   lastSpriteFx = { id: p.id, level: lv };
@@ -1657,6 +1733,19 @@ function iconBox(p) {
   return `<div class="ic-wrap"><div class="ic">${esc(p.icone)}</div>${sexoTag(p)}</div>`;
 }
 
+// Retrato da Tela 1: canvas com o frame 0 do idle (estático). O glifo continua
+// como fallback até os sprites carregarem (ou se falharem).
+function slotPortrait(p) {
+  return `<div class="ic-wrap slot-avatar">
+    <div class="sprite-box slot-sprite">
+      <span class="sprite-aura" aria-hidden="true"></span>
+      <span class="sprite-fallback" aria-hidden="true">${esc(p.icone)}</span>
+      <canvas class="sprite-canvas" width="32" height="32" aria-hidden="true" hidden></canvas>
+    </div>
+    ${sexoTag(p)}
+  </div>`;
+}
+
 function crownTag(p) {
   return p.coroa
     ? '<span class="crown" role="img" aria-label="Vencedor da rodada" title="Vencedor da rodada"><svg aria-hidden="true"><use href="#i-crown"/></svg></span>'
@@ -1800,7 +1889,7 @@ function updateServerNote() {
     text = `Sem servidor configurado — status: ${statusLabel()} (PWA local).`;
   }
   if (location.protocol === 'https:') {
-    text += ' Esta página está em HTTPS e o navegador bloqueia conexões ws:// sem TLS. Para sincronizar, use um túnel wss:// ou abra o app em http://IP_DO_NOTE:3000.';
+    text += ' Esta página está em HTTPS e o navegador bloqueia conexões ws:// sem TLS. Para sincronizar, use um túnel wss:// ou abra o app pelo endereço local (http://localhost:3000 ou http://IP_DO_ANFITRIAO:3000).';
   }
   note.textContent = text;
   note.hidden = false;
@@ -1947,7 +2036,7 @@ function renderGrid() {
     const p = act[i];
     if (p) {
       html += `<div class="slot" data-id="${esc(p.id)}" style="${styleAttr(p)}" role="button" tabindex="0" aria-label="${esc(p.nome)}: Level ${p.level}, Força ${p.forca}, Total ${total(p)}">
-        <div class="top">${iconBox(p)}<div class="nm"><span class="nm-text">${esc(p.nome)}</span>${crownTag(p)}</div></div>
+        <div class="top">${slotPortrait(p)}<div class="nm"><span class="nm-text">${esc(p.nome)}</span>${crownTag(p)}</div></div>
         <div class="slot-stats">
           <div class="stat kpi-item lv"><span class="stat-lbl lbl">Level</span><span class="stat-val val" style="color:${levelColor(p.level)}">${p.level}</span></div>
           <div class="stat kpi-item f"><span class="stat-lbl lbl">Força</span><span class="stat-val val">${p.forca}</span></div>
@@ -1962,6 +2051,23 @@ function renderGrid() {
     }
   }
   $('grid').innerHTML = html;
+  paintSlotSprites();
+}
+
+// Pinta os retratos da Tela 1 sem animação: só o frame 0 do idle.
+function paintSlotSprites() {
+  const grid = $('grid');
+  if (!grid) return;
+  grid.querySelectorAll('.slot[data-id]').forEach((slot) => {
+    const p = players.find((x) => x.id === slot.dataset.id);
+    const box = slot.querySelector('.slot-sprite');
+    const canvas = box && box.querySelector('.sprite-canvas');
+    if (!p || !box || !canvas) return;
+    setSpriteBoxFx(box, p.level, p.cor);
+    const ok = SpriteRenderer.renderStatic(canvas, p);
+    box.classList.toggle('has-sprite', ok);
+    canvas.hidden = !ok;
+  });
 }
 
 function renderActive() {
@@ -2140,6 +2246,42 @@ function adjust(stat, delta) {
 }
 
 // ---------- Vitória no Level 10: animação, coroa, snapshot e reset ----------
+let winChampions = [];
+
+function paintWinSprites() {
+  const host = $('winSprites');
+  if (!host) return;
+  host.querySelectorAll('.win-champ').forEach((el) => {
+    const p = winChampions.find((x) => String(x.id) === el.dataset.id);
+    const box = el.querySelector('.win-champ-box');
+    const canvas = box && box.querySelector('.sprite-canvas');
+    if (!p || !box || !canvas) return;
+    const meta = CLASS_BY_ID[p.classe] || CLASS_META[0];
+    const ok = SpriteRenderer.renderStatic(canvas, p);
+    box.classList.toggle('has-sprite', ok);
+    canvas.hidden = !ok;
+    if (ok) {
+      const sexLabel = p.sexo === 'f' ? 'feminino' : 'masculino';
+      canvas.setAttribute('aria-label', `${meta.nome}, Nível 10, personagem ${sexLabel}`);
+    } else {
+      canvas.removeAttribute('aria-label');
+    }
+  });
+}
+
+function winnerSpriteMarkup(p) {
+  const meta = CLASS_BY_ID[p.classe] || CLASS_META[0];
+  return `<div class="win-champ" data-id="${esc(p.id)}">
+    <div class="sprite-box win-champ-box fx-on fx-mid fx-high fx-legend" style="--fx-rgb:245, 197, 66;--fx-hot-rgb:255, 244, 199">
+      <span class="sprite-aura" aria-hidden="true"></span>
+      <span class="sprite-fx" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="sprite-fallback" aria-hidden="true">${esc(meta.glyph)}</span>
+      <canvas class="sprite-canvas" width="32" height="32" role="img" hidden></canvas>
+    </div>
+    <span class="win-champ-name">${esc(p.nome)}</span>
+  </div>`;
+}
+
 function openWinOverlay(winners) {
   // O aviso de vitória não deve ficar escondido atrás do toast de uma ação anterior
   clearTimeout(toastTimer);
@@ -2149,6 +2291,15 @@ function openWinOverlay(winners) {
   $('winSub').textContent = winners.length > 1
     ? 'Level 10 — vencedores da rodada!'
     : 'Level 10 — vencedor(a) da rodada!';
+  winChampions = winners.map((p) => ({ ...p, level: MAX_LEVEL }));
+  const winCard = document.querySelector('#winLayer .win-card');
+  if (winCard) winCard.dataset.winners = winners.length > 2 ? 'many' : String(winners.length);
+  const host = $('winSprites');
+  if (host) {
+    host.dataset.count = String(winChampions.length);
+    host.innerHTML = winChampions.map(winnerSpriteMarkup).join('');
+    paintWinSprites();
+  }
   $('winLayer').hidden = false;
 }
 
@@ -2570,8 +2721,10 @@ function init() {
   });
 
   SpriteRenderer.onReady(() => {
+    paintSlotSprites();
     if ($('t2').classList.contains('active')) renderActive();
     if (!$('modalEdit').hidden) paintClassePreviews();
+    if (!$('winLayer').hidden) paintWinSprites();
   });
   SpriteRenderer.init();
   renderAll();

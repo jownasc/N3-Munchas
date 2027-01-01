@@ -1,0 +1,56 @@
+plugins {
+    id 'com.android.application'
+}
+
+def webAssetsDir = layout.buildDirectory.dir('generated/webAssets')
+def syncWebAssets = tasks.register('syncWebAssets', Sync) {
+    from(file("${rootDir}/../public")) {
+        exclude('download/**')
+    }
+    into(webAssetsDir)
+}
+
+android {
+    namespace 'com.n3munchas.host'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.n3munchas.host'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main {
+            assets.srcDirs += [webAssetsDir.get().asFile]
+        }
+    }
+
+    packaging {
+        resources {
+            excludes += ['META-INF/DEPENDENCIES', 'META-INF/LICENSE*', 'META-INF/NOTICE*']
+        }
+    }
+}
+
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn(syncWebAssets)
+}
+
+dependencies {
+    implementation 'com.google.zxing:core:3.5.3'
+}
