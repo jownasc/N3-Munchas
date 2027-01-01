@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "frame": [
     32,
     32
@@ -51,29 +51,71 @@
       "#beb0ec"
     ],
     "levelRamps": {
-      "natural": [
+      "lvl0": [
         "#6c605c",
         "#8e8073",
         "#b6a58e",
         "#d2c7b9"
       ],
-      "low": [
-        "#456285",
-        "#5682ad",
-        "#6aa8dd",
-        "#a3c9ea"
+      "lvl1": [
+        "#3f5878",
+        "#52769f",
+        "#6d9fcc",
+        "#a4c8e6"
       ],
-      "mid": [
-        "#81673f",
-        "#ac894a",
-        "#dfb257",
-        "#ebcf97"
+      "lvl2": [
+        "#45638a",
+        "#5a84b1",
+        "#75a8da",
+        "#afd0ee"
       ],
-      "high": [
+      "lvl3": [
+        "#4a6f99",
+        "#6392c1",
+        "#7fb4e6",
+        "#bbdcf5"
+      ],
+      "lvl4": [
+        "#725a34",
+        "#9c773e",
+        "#c79b45",
+        "#e3c481"
+      ],
+      "lvl5": [
+        "#7b5e34",
+        "#a97e3e",
+        "#d9a63c",
+        "#eccd82"
+      ],
+      "lvl6": [
+        "#83653a",
+        "#b28742",
+        "#e5b043",
+        "#f2d692"
+      ],
+      "lvl7": [
+        "#8b6a3e",
+        "#bd9147",
+        "#efbd4e",
+        "#f8e2a4"
+      ],
+      "lvl8": [
         "#814745",
         "#ac5c52",
         "#de7462",
         "#eba99e"
+      ],
+      "lvl9": [
+        "#6e1b2b",
+        "#a6263b",
+        "#f04a3e",
+        "#ffbe8f"
+      ],
+      "lvl10": [
+        "#8a6117",
+        "#c28d20",
+        "#f5c542",
+        "#fff4c7"
       ]
     },
     "hairRamps": {
@@ -125,26 +167,74 @@
         "hairColor": "hair_brown",
         "legs": "pants"
       },
-      "stages": [
+      "levels": [
+        {
+          "torso": "shirt"
+        },
         {
           "torso": "tunic",
-          "legs": "pants",
-          "offhand": "round_shield",
           "weapon": "sword"
+        },
+        {
+          "torso": "tunic",
+          "weapon": "sword",
+          "offhand": "round_shield"
+        },
+        {
+          "torso": "tunic",
+          "weapon": "sword",
+          "offhand": "round_shield",
+          "legs": "boots"
         },
         {
           "torso": "chainmail",
+          "weapon": "sword",
+          "offhand": "round_shield",
+          "legs": "boots"
+        },
+        {
+          "torso": "chainmail",
+          "weapon": "sword",
+          "offhand": "round_shield",
           "legs": "boots",
-          "head": "bandana",
+          "head": "bandana"
+        },
+        {
+          "torso": "chainmail",
+          "weapon": "sword",
           "offhand": "kite_shield",
-          "weapon": "sword"
+          "legs": "boots",
+          "head": "bandana"
+        },
+        {
+          "torso": "chainmail",
+          "weapon": "greatsword",
+          "offhand": "kite_shield",
+          "legs": "boots",
+          "head": "bandana"
         },
         {
           "torso": "plate",
+          "weapon": "greatsword",
+          "offhand": "kite_shield",
+          "legs": "greaves",
+          "head": "knight_helm"
+        },
+        {
+          "torso": "plate",
+          "weapon": "greatsword",
+          "offhand": "kite_shield",
           "legs": "greaves",
           "head": "knight_helm",
+          "cape": "cape"
+        },
+        {
+          "torso": "plate",
+          "weapon": "greatsword",
           "offhand": "kite_shield",
-          "weapon": "greatsword"
+          "legs": "greaves",
+          "head": "knight_helm",
+          "cape": "cape"
         }
       ]
     },
@@ -160,25 +250,74 @@
         "hairBack": true,
         "legs": "pants"
       },
-      "stages": [
+      "levels": [
+        {
+          "torso": "shirt"
+        },
         {
           "torso": "vest",
-          "legs": "shorts",
-          "accessory": "beard",
           "weapon": "axe"
+        },
+        {
+          "torso": "vest",
+          "weapon": "axe",
+          "legs": "shorts"
+        },
+        {
+          "torso": "vest",
+          "weapon": "axe",
+          "legs": "shorts",
+          "accessory": "beard"
         },
         {
           "torso": "leather",
+          "weapon": "axe",
+          "legs": "shorts",
+          "accessory": "beard"
+        },
+        {
+          "torso": "leather",
+          "weapon": "axe",
+          "legs": "boots",
+          "accessory": "beard"
+        },
+        {
+          "torso": "leather",
+          "weapon": "axe",
           "legs": "boots",
           "accessory": "beard",
-          "weapon": "axe"
+          "head": "bandana"
+        },
+        {
+          "torso": "leather",
+          "weapon": "axe",
+          "legs": "boots",
+          "accessory": "beard",
+          "head": "bandana",
+          "cape": "tattered_cape"
         },
         {
           "torso": "plate",
+          "weapon": "axe",
           "legs": "greaves",
-          "head": "viking_helm",
           "accessory": "beard",
-          "weapon": "axe"
+          "head": "viking_helm"
+        },
+        {
+          "torso": "plate",
+          "weapon": "axe",
+          "legs": "greaves",
+          "accessory": "beard",
+          "head": "viking_helm",
+          "cape": "tattered_cape"
+        },
+        {
+          "torso": "plate",
+          "weapon": "axe",
+          "legs": "greaves",
+          "accessory": "beard",
+          "head": "viking_helm",
+          "cape": "tattered_cape"
         }
       ]
     },
@@ -193,24 +332,72 @@
         "hairColor": "hair_silver",
         "legs": "pants"
       },
-      "stages": [
+      "levels": [
+        {
+          "torso": "shirt"
+        },
         {
           "torso": "chainmail",
-          "legs": "pants",
           "weapon": "sword"
         },
         {
-          "torso": "plate",
+          "torso": "chainmail",
+          "weapon": "sword",
+          "legs": "boots"
+        },
+        {
+          "torso": "chainmail",
+          "weapon": "sword",
           "legs": "boots",
-          "cape": "tattered_cape",
-          "weapon": "greatsword"
+          "cape": "tattered_cape"
         },
         {
           "torso": "plate",
+          "weapon": "sword",
+          "legs": "boots",
+          "cape": "tattered_cape"
+        },
+        {
+          "torso": "plate",
+          "weapon": "greatsword",
+          "legs": "boots",
+          "cape": "tattered_cape"
+        },
+        {
+          "torso": "plate",
+          "weapon": "greatsword",
           "legs": "greaves",
-          "head": "knight_helm",
+          "cape": "tattered_cape"
+        },
+        {
+          "torso": "plate",
+          "weapon": "greatsword",
+          "legs": "greaves",
           "cape": "tattered_cape",
-          "weapon": "greatsword"
+          "head": "hood"
+        },
+        {
+          "torso": "plate",
+          "weapon": "greatsword",
+          "legs": "greaves",
+          "cape": "tattered_cape",
+          "head": "knight_helm"
+        },
+        {
+          "torso": "plate",
+          "weapon": "greatsword",
+          "legs": "greaves",
+          "cape": "tattered_cape",
+          "head": "knight_helm",
+          "offhand": "kite_shield"
+        },
+        {
+          "torso": "plate",
+          "weapon": "greatsword",
+          "legs": "greaves",
+          "cape": "tattered_cape",
+          "head": "knight_helm",
+          "offhand": "kite_shield"
         }
       ]
     },
@@ -226,24 +413,76 @@
         "hairBack": true,
         "legs": "robe"
       },
-      "stages": [
+      "levels": [
+        {
+          "torso": "shirt"
+        },
         {
           "torso": "robe",
           "weapon": "wand"
         },
         {
           "torso": "robe",
-          "head": "wizard_hat",
-          "offhand": "tome",
-          "weapon": "staff"
+          "weapon": "wand",
+          "offhand": "tome"
         },
         {
           "torso": "robe",
+          "weapon": "wand",
+          "offhand": "tome",
+          "head": "wizard_hat"
+        },
+        {
+          "torso": "robe",
+          "weapon": "staff",
+          "offhand": "tome",
+          "head": "wizard_hat"
+        },
+        {
+          "torso": "robe",
+          "weapon": "staff",
+          "offhand": "tome",
+          "head": "wizard_hat",
+          "cape": "tattered_cape"
+        },
+        {
+          "torso": "robe",
+          "weapon": "staff",
+          "offhand": "tome",
+          "head": "wizard_hat",
+          "cape": "tattered_cape"
+        },
+        {
+          "torso": "robe",
+          "weapon": "staff",
+          "offhand": "tome",
+          "head": "wizard_hat",
+          "cape": "tattered_cape",
+          "accessory": "beard"
+        },
+        {
+          "torso": "robe",
+          "weapon": "staff",
+          "offhand": "tome",
           "head": "wizard_hat",
           "cape": "cape",
-          "accessory": "beard",
+          "accessory": "beard"
+        },
+        {
+          "torso": "robe",
+          "weapon": "staff",
           "offhand": "tome",
-          "weapon": "staff"
+          "head": "wizard_hat",
+          "cape": "cape",
+          "accessory": "beard"
+        },
+        {
+          "torso": "robe",
+          "weapon": "staff",
+          "offhand": "tome",
+          "head": "wizard_hat",
+          "cape": "cape",
+          "accessory": "beard"
         }
       ]
     },
@@ -258,26 +497,80 @@
         "hairColor": "hair_brown",
         "legs": "pants"
       },
-      "stages": [
+      "levels": [
+        {
+          "torso": "shirt"
+        },
         {
           "torso": "tunic",
-          "offhand": "lantern",
           "weapon": "hammer"
+        },
+        {
+          "torso": "tunic",
+          "weapon": "hammer",
+          "offhand": "lantern"
+        },
+        {
+          "torso": "tunic",
+          "weapon": "hammer",
+          "offhand": "lantern",
+          "legs": "boots"
         },
         {
           "torso": "robe",
+          "weapon": "hammer",
+          "offhand": "lantern",
+          "legs": "robe",
+          "head": "circlet"
+        },
+        {
+          "torso": "robe",
+          "weapon": "hammer",
+          "offhand": "tome",
+          "legs": "robe",
+          "head": "circlet"
+        },
+        {
+          "torso": "robe",
+          "weapon": "hammer",
+          "offhand": "tome",
           "legs": "robe",
           "head": "circlet",
-          "offhand": "tome",
-          "weapon": "hammer"
+          "cape": "cape"
+        },
+        {
+          "torso": "robe",
+          "weapon": "hammer",
+          "offhand": "kite_shield",
+          "legs": "robe",
+          "head": "circlet",
+          "cape": "cape"
         },
         {
           "torso": "plate",
+          "weapon": "hammer",
+          "offhand": "kite_shield",
+          "legs": "greaves",
+          "head": "circlet",
+          "cape": "cape"
+        },
+        {
+          "torso": "plate",
+          "weapon": "hammer",
+          "offhand": "kite_shield",
           "legs": "greaves",
           "head": "circlet",
           "cape": "cape",
+          "accessory": "scarf"
+        },
+        {
+          "torso": "plate",
+          "weapon": "hammer",
           "offhand": "kite_shield",
-          "weapon": "hammer"
+          "legs": "greaves",
+          "head": "circlet",
+          "cape": "cape",
+          "accessory": "scarf"
         }
       ]
     },
@@ -292,23 +585,78 @@
         "hairColor": "hair_black",
         "legs": "pants"
       },
-      "stages": [
+      "levels": [
+        {
+          "torso": "shirt"
+        },
         {
           "torso": "leather",
           "weapon": "dagger"
         },
         {
           "torso": "leather",
+          "weapon": "dagger",
+          "legs": "boots"
+        },
+        {
+          "torso": "leather",
+          "weapon": "dagger",
+          "legs": "boots",
+          "accessory": "mask"
+        },
+        {
+          "torso": "leather",
+          "weapon": "dagger",
           "legs": "boots",
           "accessory": "mask",
-          "weapon": "dagger"
+          "cape": "tattered_cape"
         },
         {
-          "torso": "hooded_cloak",
+          "torso": "leather",
+          "weapon": "dagger",
           "legs": "boots",
           "accessory": "mask",
           "cape": "tattered_cape",
-          "weapon": "dagger"
+          "head": "bandana"
+        },
+        {
+          "torso": "hooded_cloak",
+          "weapon": "dagger",
+          "legs": "boots",
+          "accessory": "mask",
+          "cape": "tattered_cape",
+          "head": "bandana"
+        },
+        {
+          "torso": "hooded_cloak",
+          "weapon": "dagger",
+          "legs": "boots",
+          "accessory": "mask",
+          "cape": "tattered_cape",
+          "head": "bandana"
+        },
+        {
+          "torso": "hooded_cloak",
+          "weapon": "dagger",
+          "legs": "boots",
+          "accessory": "mask",
+          "cape": "tattered_cape"
+        },
+        {
+          "torso": "hooded_cloak",
+          "weapon": "dagger",
+          "legs": "boots",
+          "accessory": "mask",
+          "cape": "tattered_cape",
+          "head": "hood"
+        },
+        {
+          "torso": "hooded_cloak",
+          "weapon": "dagger",
+          "legs": "boots",
+          "accessory": "mask",
+          "cape": "tattered_cape",
+          "head": "hood"
         }
       ]
     },
@@ -323,23 +671,78 @@
         "hairColor": "hair_brown",
         "legs": "pants"
       },
-      "stages": [
+      "levels": [
+        {
+          "torso": "shirt"
+        },
         {
           "torso": "leather",
           "weapon": "bow"
         },
         {
           "torso": "leather",
+          "weapon": "bow",
+          "legs": "boots"
+        },
+        {
+          "torso": "leather",
+          "weapon": "bow",
+          "legs": "boots",
+          "head": "feather_hat"
+        },
+        {
+          "torso": "leather",
+          "weapon": "bow",
           "legs": "boots",
           "head": "feather_hat",
-          "weapon": "bow"
+          "accessory": "scarf"
         },
         {
           "torso": "leather",
+          "weapon": "bow",
+          "legs": "boots",
+          "head": "feather_hat",
+          "accessory": "scarf",
+          "cape": "tattered_cape"
+        },
+        {
+          "torso": "leather",
+          "weapon": "bow",
+          "legs": "boots",
+          "head": "feather_hat",
+          "accessory": "scarf",
+          "cape": "tattered_cape"
+        },
+        {
+          "torso": "leather",
+          "weapon": "bow",
+          "legs": "boots",
+          "head": "feather_hat",
+          "accessory": "scarf",
+          "cape": "tattered_cape"
+        },
+        {
+          "torso": "leather",
+          "weapon": "crossbow",
+          "legs": "boots",
+          "head": "hood",
+          "cape": "tattered_cape"
+        },
+        {
+          "torso": "leather",
+          "weapon": "crossbow",
           "legs": "boots",
           "head": "hood",
           "cape": "tattered_cape",
-          "weapon": "crossbow"
+          "accessory": "scarf"
+        },
+        {
+          "torso": "leather",
+          "weapon": "crossbow",
+          "legs": "boots",
+          "head": "hood",
+          "cape": "tattered_cape",
+          "accessory": "scarf"
         }
       ]
     },
@@ -355,23 +758,74 @@
         "hairBack": true,
         "legs": "robe"
       },
-      "stages": [
+      "levels": [
+        {
+          "torso": "shirt"
+        },
         {
           "torso": "robe",
           "weapon": "necro_staff"
         },
         {
           "torso": "robe",
-          "head": "necro_cowl",
+          "weapon": "necro_staff",
+          "offhand": "lantern"
+        },
+        {
+          "torso": "robe",
+          "weapon": "necro_staff",
+          "offhand": "lantern",
+          "accessory": "scarf"
+        },
+        {
+          "torso": "robe",
+          "weapon": "necro_staff",
           "offhand": "tome",
-          "weapon": "necro_staff"
+          "head": "necro_cowl"
+        },
+        {
+          "torso": "robe",
+          "weapon": "necro_staff",
+          "offhand": "tome",
+          "head": "necro_cowl",
+          "cape": "tattered_cape"
         },
         {
           "torso": "hooded_cloak",
+          "weapon": "necro_staff",
+          "offhand": "tome",
+          "head": "necro_cowl",
+          "cape": "tattered_cape"
+        },
+        {
+          "torso": "hooded_cloak",
+          "weapon": "necro_staff",
+          "offhand": "tome",
+          "head": "necro_cowl",
+          "cape": "tattered_cape"
+        },
+        {
+          "torso": "hooded_cloak",
+          "weapon": "necro_staff",
+          "offhand": "tome",
+          "head": "necro_cowl",
+          "cape": "tattered_cape"
+        },
+        {
+          "torso": "hooded_cloak",
+          "weapon": "necro_staff",
+          "offhand": "tome",
           "head": "necro_cowl",
           "cape": "tattered_cape",
+          "accessory": "mask"
+        },
+        {
+          "torso": "hooded_cloak",
+          "weapon": "necro_staff",
           "offhand": "tome",
-          "weapon": "necro_staff"
+          "head": "necro_cowl",
+          "cape": "tattered_cape",
+          "accessory": "mask"
         }
       ]
     },
@@ -386,25 +840,72 @@
         "hairColor": "hair_brown",
         "legs": "pants"
       },
-      "stages": [
+      "levels": [
+        {
+          "torso": "shirt"
+        },
         {
           "torso": "overalls",
-          "head": "cap",
           "weapon": "wrench"
         },
         {
+          "torso": "overalls",
+          "weapon": "wrench",
+          "head": "cap"
+        },
+        {
+          "torso": "overalls",
+          "weapon": "wrench",
+          "head": "cap",
+          "legs": "boots"
+        },
+        {
           "torso": "leather",
-          "legs": "boots",
+          "weapon": "wrench",
           "head": "goggles",
-          "offhand": "lantern",
-          "weapon": "hammer"
+          "legs": "boots"
+        },
+        {
+          "torso": "leather",
+          "weapon": "wrench",
+          "head": "goggles",
+          "legs": "boots",
+          "offhand": "lantern"
+        },
+        {
+          "torso": "leather",
+          "weapon": "hammer",
+          "head": "goggles",
+          "legs": "boots",
+          "offhand": "lantern"
+        },
+        {
+          "torso": "leather",
+          "weapon": "hammer",
+          "head": "goggles",
+          "legs": "boots",
+          "offhand": "lantern"
         },
         {
           "torso": "chainmail",
-          "legs": "boots",
+          "weapon": "hammer",
           "head": "goggles",
-          "offhand": "lantern",
-          "weapon": "hammer"
+          "legs": "boots",
+          "offhand": "lantern"
+        },
+        {
+          "torso": "chainmail",
+          "weapon": "hammer",
+          "head": "cyber_visor",
+          "legs": "boots",
+          "offhand": "lantern"
+        },
+        {
+          "torso": "chainmail",
+          "weapon": "hammer",
+          "head": "cyber_visor",
+          "legs": "boots",
+          "offhand": "lantern"
         }
       ]
     },
@@ -419,24 +920,73 @@
         "hairColor": "hair_black",
         "legs": "pants"
       },
-      "stages": [
+      "levels": [
+        {
+          "torso": "shirt"
+        },
         {
           "torso": "shirt",
           "offhand": "lantern"
         },
         {
+          "torso": "shirt",
+          "offhand": "lantern",
+          "legs": "boots"
+        },
+        {
+          "torso": "shirt",
+          "offhand": "lantern",
+          "legs": "boots",
+          "head": "turban"
+        },
+        {
           "torso": "vest",
+          "offhand": "lantern",
+          "legs": "boots",
+          "head": "turban"
+        },
+        {
+          "torso": "vest",
+          "offhand": "lantern",
+          "legs": "boots",
+          "head": "turban"
+        },
+        {
+          "torso": "vest",
+          "offhand": "lantern",
           "legs": "boots",
           "head": "turban",
-          "accessory": "beard",
-          "offhand": "lantern"
+          "accessory": "beard"
+        },
+        {
+          "torso": "vest",
+          "offhand": "tome",
+          "legs": "boots",
+          "head": "turban",
+          "accessory": "beard"
         },
         {
           "torso": "coat",
+          "offhand": "tome",
+          "legs": "boots",
+          "head": "turban",
+          "accessory": "beard"
+        },
+        {
+          "torso": "coat",
+          "offhand": "tome",
           "legs": "boots",
           "head": "turban",
           "accessory": "beard",
-          "offhand": "tome"
+          "cape": "cape"
+        },
+        {
+          "torso": "coat",
+          "offhand": "tome",
+          "legs": "boots",
+          "head": "turban",
+          "accessory": "beard",
+          "cape": "cape"
         }
       ]
     },
@@ -451,26 +1001,81 @@
         "hairColor": "hair_brown",
         "legs": "pants"
       },
-      "stages": [
+      "levels": [
+        {
+          "torso": "shirt"
+        },
         {
           "torso": "shirt",
           "head": "straw_hat",
           "weapon": "hoe"
         },
         {
-          "torso": "overalls",
-          "legs": "boots",
+          "torso": "shirt",
           "head": "straw_hat",
-          "accessory": "scarf",
-          "weapon": "hoe"
+          "weapon": "hoe",
+          "legs": "boots"
+        },
+        {
+          "torso": "shirt",
+          "head": "straw_hat",
+          "weapon": "hoe",
+          "legs": "boots",
+          "accessory": "scarf"
+        },
+        {
+          "torso": "overalls",
+          "head": "straw_hat",
+          "weapon": "hoe",
+          "legs": "boots",
+          "accessory": "scarf"
+        },
+        {
+          "torso": "overalls",
+          "head": "straw_hat",
+          "weapon": "hoe",
+          "legs": "boots",
+          "accessory": "beard"
         },
         {
           "torso": "leather",
-          "legs": "boots",
           "head": "straw_hat",
+          "weapon": "hoe",
+          "legs": "boots",
+          "accessory": "beard"
+        },
+        {
+          "torso": "leather",
+          "head": "straw_hat",
+          "weapon": "scythe",
+          "legs": "boots",
+          "accessory": "beard"
+        },
+        {
+          "torso": "leather",
+          "head": "straw_hat",
+          "weapon": "scythe",
+          "legs": "boots",
+          "accessory": "beard",
+          "offhand": "lantern"
+        },
+        {
+          "torso": "leather",
+          "head": "straw_hat",
+          "weapon": "scythe",
+          "legs": "boots",
           "accessory": "beard",
           "offhand": "lantern",
-          "weapon": "scythe"
+          "cape": "tattered_cape"
+        },
+        {
+          "torso": "leather",
+          "head": "straw_hat",
+          "weapon": "scythe",
+          "legs": "boots",
+          "accessory": "beard",
+          "offhand": "lantern",
+          "cape": "tattered_cape"
         }
       ]
     },
@@ -486,25 +1091,78 @@
         "hairBack": true,
         "legs": "pants"
       },
-      "stages": [
+      "levels": [
+        {
+          "torso": "shirt"
+        },
         {
           "torso": "shirt",
           "head": "bandana",
           "weapon": "dagger"
         },
         {
-          "torso": "vest",
-          "legs": "boots",
+          "torso": "shirt",
           "head": "bandana",
-          "accessory": "eyepatch",
-          "weapon": "cutlass"
+          "weapon": "dagger",
+          "legs": "boots"
+        },
+        {
+          "torso": "shirt",
+          "head": "bandana",
+          "weapon": "dagger",
+          "legs": "boots",
+          "accessory": "eyepatch"
+        },
+        {
+          "torso": "vest",
+          "head": "bandana",
+          "weapon": "dagger",
+          "legs": "boots",
+          "accessory": "eyepatch"
+        },
+        {
+          "torso": "vest",
+          "head": "bandana",
+          "weapon": "cutlass",
+          "legs": "boots",
+          "accessory": "eyepatch"
+        },
+        {
+          "torso": "vest",
+          "head": "bandana",
+          "weapon": "cutlass",
+          "legs": "boots",
+          "accessory": "beard"
         },
         {
           "torso": "coat",
+          "head": "bandana",
+          "weapon": "cutlass",
           "legs": "boots",
+          "accessory": "beard"
+        },
+        {
+          "torso": "coat",
           "head": "tricorn",
+          "weapon": "cutlass",
+          "legs": "boots",
+          "accessory": "beard"
+        },
+        {
+          "torso": "coat",
+          "head": "tricorn",
+          "weapon": "cutlass",
+          "legs": "boots",
           "accessory": "beard",
-          "weapon": "cutlass"
+          "cape": "tattered_cape"
+        },
+        {
+          "torso": "coat",
+          "head": "tricorn",
+          "weapon": "cutlass",
+          "legs": "boots",
+          "accessory": "beard",
+          "cape": "tattered_cape"
         }
       ]
     },
@@ -519,23 +1177,68 @@
         "hairColor": "hair_silver",
         "legs": "pants"
       },
-      "stages": [
+      "levels": [
+        {
+          "torso": "shirt"
+        },
         {
           "torso": "shirt",
           "accessory": "glasses",
           "weapon": "flask"
         },
         {
-          "torso": "labcoat",
-          "legs": "pants",
-          "head": "goggles",
-          "weapon": "scanner"
+          "torso": "shirt",
+          "accessory": "glasses",
+          "weapon": "flask",
+          "legs": "boots"
         },
         {
           "torso": "labcoat",
+          "accessory": "glasses",
+          "weapon": "flask",
+          "legs": "boots"
+        },
+        {
+          "torso": "labcoat",
+          "weapon": "flask",
+          "legs": "boots",
+          "head": "goggles"
+        },
+        {
+          "torso": "labcoat",
+          "weapon": "scanner",
+          "legs": "boots",
+          "head": "goggles"
+        },
+        {
+          "torso": "labcoat",
+          "weapon": "scanner",
           "legs": "cyber",
-          "head": "goggles",
-          "weapon": "blaster"
+          "head": "goggles"
+        },
+        {
+          "torso": "labcoat",
+          "weapon": "scanner",
+          "legs": "cyber",
+          "head": "goggles"
+        },
+        {
+          "torso": "labcoat",
+          "weapon": "blaster",
+          "legs": "cyber",
+          "head": "goggles"
+        },
+        {
+          "torso": "labcoat",
+          "weapon": "blaster",
+          "legs": "cyber",
+          "head": "cyber_visor"
+        },
+        {
+          "torso": "labcoat",
+          "weapon": "blaster",
+          "legs": "cyber",
+          "head": "cyber_visor"
         }
       ]
     },
@@ -550,25 +1253,79 @@
         "hairColor": "hair_brown",
         "legs": "pants"
       },
-      "stages": [
+      "levels": [
+        {
+          "torso": "shirt"
+        },
         {
           "torso": "shirt",
           "head": "cap",
           "weapon": "scanner"
         },
         {
-          "torso": "spacesuit",
-          "legs": "suit",
+          "torso": "shirt",
           "head": "cap",
-          "accessory": "scarf",
-          "weapon": "blaster"
+          "weapon": "scanner",
+          "legs": "boots"
+        },
+        {
+          "torso": "shirt",
+          "head": "cap",
+          "weapon": "scanner",
+          "legs": "boots",
+          "accessory": "scarf"
         },
         {
           "torso": "spacesuit",
+          "head": "cap",
+          "weapon": "scanner",
           "legs": "suit",
+          "accessory": "scarf"
+        },
+        {
+          "torso": "spacesuit",
+          "head": "cap",
+          "weapon": "blaster",
+          "legs": "suit",
+          "accessory": "scarf"
+        },
+        {
+          "torso": "spacesuit",
+          "head": "cap",
+          "weapon": "blaster",
+          "legs": "suit",
+          "accessory": "scarf"
+        },
+        {
+          "torso": "spacesuit",
+          "head": "cap",
+          "weapon": "blaster",
+          "legs": "suit",
+          "accessory": "scarf",
+          "offhand": "energy_shield"
+        },
+        {
+          "torso": "spacesuit",
           "head": "space_helmet",
+          "weapon": "blaster",
+          "legs": "suit",
+          "offhand": "energy_shield"
+        },
+        {
+          "torso": "spacesuit",
+          "head": "space_helmet",
+          "weapon": "blaster",
+          "legs": "suit",
           "offhand": "energy_shield",
-          "weapon": "blaster"
+          "cape": "cape"
+        },
+        {
+          "torso": "spacesuit",
+          "head": "space_helmet",
+          "weapon": "blaster",
+          "legs": "suit",
+          "offhand": "energy_shield",
+          "cape": "cape"
         }
       ]
     },
@@ -583,26 +1340,80 @@
         "hairColor": "hair_blue",
         "legs": "pants"
       },
-      "stages": [
+      "levels": [
+        {
+          "torso": "shirt"
+        },
         {
           "torso": "shirt",
           "accessory": "headphones",
           "weapon": "dagger"
         },
         {
-          "torso": "cyberjacket",
-          "legs": "cyber",
-          "head": "cyber_visor",
+          "torso": "shirt",
           "accessory": "headphones",
-          "weapon": "katana"
+          "weapon": "dagger",
+          "legs": "cyber"
         },
         {
           "torso": "cyberjacket",
+          "accessory": "headphones",
+          "weapon": "dagger",
+          "legs": "cyber"
+        },
+        {
+          "torso": "cyberjacket",
+          "accessory": "headphones",
+          "weapon": "dagger",
+          "legs": "cyber",
+          "head": "cyber_visor"
+        },
+        {
+          "torso": "cyberjacket",
+          "accessory": "headphones",
+          "weapon": "katana",
+          "legs": "cyber",
+          "head": "cyber_visor"
+        },
+        {
+          "torso": "cyberjacket",
+          "accessory": "headphones",
+          "weapon": "katana",
+          "legs": "cyber",
+          "head": "cyber_visor"
+        },
+        {
+          "torso": "cyberjacket",
+          "accessory": "headphones",
+          "weapon": "katana",
+          "legs": "cyber",
+          "head": "cyber_visor"
+        },
+        {
+          "torso": "cyberjacket",
+          "accessory": "headphones",
+          "weapon": "katana",
           "legs": "cyber",
           "head": "cyber_visor",
+          "offhand": "energy_shield"
+        },
+        {
+          "torso": "cyberjacket",
           "accessory": "headphones",
+          "weapon": "katana",
+          "legs": "cyber",
+          "head": "cyber_visor",
           "offhand": "energy_shield",
-          "weapon": "katana"
+          "cape": "tattered_cape"
+        },
+        {
+          "torso": "cyberjacket",
+          "accessory": "headphones",
+          "weapon": "katana",
+          "legs": "cyber",
+          "head": "cyber_visor",
+          "offhand": "energy_shield",
+          "cape": "tattered_cape"
         }
       ]
     }
