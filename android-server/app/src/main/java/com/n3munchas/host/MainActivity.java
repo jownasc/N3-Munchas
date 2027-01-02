@@ -46,13 +46,96 @@ public class MainActivity extends Activity {
     private Button btnWifi;
     private Button btnBattery;
     private Button btnToggleServer;
+    private TextView txtUpdate;
+    private Button btnUpdate;
 
+    private AppUpdater updater;
+    private AppUpdater.Info pendingUpdate;
+    private boolean pendingInstallPermission;
     private HostServerService service;
     private boolean bound;
     private String currentGuestUrl;
     private String lastQrUrl;
     private Bitmap lastQrBitmap;
     private boolean networkRegistered;
+
+    private final AppUpdater.Listener updaterListener = new AppUpdater.Listener() {
+        @Override
+        public void onChecking(boolean manual) {
+            if (!canUpdateUi()) return;
+            txtUpdate.setText(manual ? "Verificando atualização..." : "Buscando atualização...");
+            setUpdateButton("Verificando...", false, false);
+        }
+
+        @Override
+        public void onUpToDate(String currentVersionName) {
+            if (!canUpdateUi()) return;
+            pendingUpdate = null;
+            txtUpdate.setText("Você está na versão mais recente (" + currentVersionName + ").");
+            setUpdateButton("Verificar atualização", false, true);
+        }
+
+        @Override
+        public void onUpdateAvailable(AppUpdater.Info info) {
+            if (!canUpdateUi()) return;
+            pendingUpdate = info;
+            String extra = info.notes.isEmpty() ? "" : "\n" + info.notes;
+            txtUpdate.setText("Nova versão " + info.versionName + " disponível (você tem "
+                    + AppUpdater.installedVersionName(MainActivity.this)
+                    + "). Baixe e instale pelo próprio app, sem baixar arquivo manualmente." + extra);
+            setUpdateButton("Atualizar para " + info.versionName, true, true);
+        }
+
+        @Override
+        public void onCheckFailed(String message, boolean manual) {
+            if (!canUpdateUi()) return;
+            if (manual) {
+                txtUpdate.setText("Não foi possível verificar agora (" + message
+                        + "). Confira a internet e toque em Verificar atualização.");
+            } else {
+                txtUpdate.setText("Versão " + AppUpdater.installedVersionName(MainActivity.this)
+                        + " · verificação automática indisponível agora (" + message + ").");
+            }
+            setUpdateButton("Verificar atualização", false, true);
+        }
+
+        @Override
+        public void onDownloadProgress(int percent, long downloaded, long total) {
+            if (!canUpdateUi()) return;
+            String progress;
+            if (percent >= 0) {
+                progress = percent + "%";
+                if (total > 0) progress += " (" + formatMegabytes(total) + ")";
+            } else {
+                progress = formatMegabytes(downloaded);
+            }
+            txtUpdate.setText("Baixando atualização " + progress
+                    + " pelo próprio app. Depois o Android só pede a confirmação de instalação.");
+            setUpdateButton(percent >= 0 ? "Baixando... " + percent + "%" : "Baixando...", true, false);
+        }
+
+        @Override
+        public void onInstallPrompt() {
+            if (!canUpdateUi()) return;
+            txtUpdate.setText("Download concluído e verificado. Abrindo a confirmação de instalação do Android...");
+            setUpdateButton("Abrindo instalador...", true, false);
+        }
+
+        @Override
+        public void onInstallStatus(String message, boolean success, boolean needsConfirmation) {
+            if (!canUpdateUi()) return;
+            txtUpdate.setText(message);
+            if (success) {
+                setUpdateButton("Atualização instalada", false, false);
+            } else if (needsConfirmation) {
+                setUpdateButton("Aguardando confirmação...", true, false);
+            } else if (pendingUpdate != null) {
+                setUpdateButton("Atualizar para " + pendingUpdate.versionName, true, true);
+            } else {
+                setUpdateButton("Verificar atualização", false, true);
+            }
+        }
+    };
 
     private final ServiceConnection connection = new ServiceConnection() {
         @Override
@@ -110,6 +193,15 @@ public class MainActivity extends Activity {
         btnWifi = findViewById(R.id.btnWifi);
         btnBattery = findViewById(R.id.btnBattery);
         btnToggleServer = findViewById(R.id.btnToggleServer);
+        txtUpdate = findViewById(R.id.txtUpdate);
+        btnUpdate = findViewById(R.id.btnUpdate);
+
+        TextView versionFooter = findViewById(R.id.txtVersionFooter);
+        versionFooter.setText("Versão " + AppUpdater.installedVersionName(this)
+                + " · Funciona offline, sem serviços externos.");
+
+        updater = new AppUpdater(this, updaterListener);
+        updater.registerReceiver();
 
         btnOpenGame.setOnClickListener(v -> openGame());
         btnShare.setOnClickListener(v -> shareGuestLink());
@@ -117,6 +209,7 @@ public class MainActivity extends Activity {
         btnWifi.setOnClickListener(v -> openWifiSettings());
         btnBattery.setOnClickListener(v -> requestBatteryExemption());
         btnToggleServer.setOnClickListener(v -> toggleServer());
+        btnUpdate.setOnClickListener(v -> onUpdateButton());
         findViewById(R.id.qrWrap).setOnClickListener(v -> showQrFullscreen());
 
         // Facilita a leitura do QR por outro celular enquanto este painel está aberto.
@@ -133,6 +226,7 @@ public class MainActivity extends Activity {
         }
         refreshNetwork();
         refreshBatteryUi();
+        updater.checkForUpdate(false);
     }
 
     @Override
@@ -150,6 +244,26 @@ public class MainActivity extends Activity {
         refreshNetwork();
         refreshBatteryUi();
         refreshServiceUi();
+        if (pendingInstallPermission) {
+            pendingInstallPermission = false;
+            if (pendingUpdate != null && updater != null && !updater.isDownloading()) {
+                if (canInstallPackages()) {
+                    updater.downloadAndInstall(pendingUpdate);
+                } else {
+                    txtUpdate.setText("Permissão não concedida. Para atualizar, permita instalar apps desconhecidos para o N3 Munchas e toque no botão abaixo.");
+                    setUpdateButton("Atualizar para " + pendingUpdate.versionName, true, true);
+                }
+            }
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (updater != null) {
+            updater.cancel();
+            updater.unregisterReceiver();
+        }
+        super.onDestroy();
     }
 
     @Override
@@ -415,6 +529,52 @@ public class MainActivity extends Activity {
         } catch (RuntimeException ignored) {
         }
         networkRegistered = false;
+    }
+
+    private boolean canUpdateUi() {
+        return txtUpdate != null && btnUpdate != null && !isFinishing() && !isDestroyed();
+    }
+
+    private boolean canInstallPackages() {
+        return getPackageManager().canRequestPackageInstalls();
+    }
+
+    private void onUpdateButton() {
+        if (updater == null || updater.isDownloading()) return;
+        AppUpdater.Info info = pendingUpdate;
+        if (info == null) {
+            updater.checkForUpdate(true);
+            return;
+        }
+        if (!canInstallPackages()) {
+            pendingInstallPermission = true;
+            txtUpdate.setText("Permita instalar apps desconhecidos para o N3 Munchas. Ao voltar, o download começa automaticamente.");
+            setUpdateButton("Abrindo permissão...", true, false);
+            try {
+                startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                        Uri.parse("package:" + getPackageName())));
+            } catch (Exception e) {
+                pendingInstallPermission = false;
+                txtUpdate.setText("Não foi possível abrir a permissão. Ative \"Instalar apps desconhecidos\" nas configurações do Android para o N3 Munchas e tente de novo.");
+                setUpdateButton("Atualizar para " + info.versionName, true, true);
+            }
+            return;
+        }
+        updater.downloadAndInstall(info);
+    }
+
+    private void setUpdateButton(String label, boolean primary, boolean enabled) {
+        if (btnUpdate == null) return;
+        btnUpdate.setText(label);
+        btnUpdate.setBackgroundResource(primary ? R.drawable.btn_primary : R.drawable.btn_ghost);
+        btnUpdate.setTextColor(color(primary ? R.color.ink : R.color.text));
+        btnUpdate.setEnabled(enabled);
+        btnUpdate.setAlpha(enabled ? 1f : 0.68f);
+    }
+
+    private static String formatMegabytes(long bytes) {
+        if (bytes <= 0) return "0 MB";
+        return String.format(java.util.Locale.US, "%.1f MB", bytes / (1024.0 * 1024.0));
     }
 
     private int color(int resId) {

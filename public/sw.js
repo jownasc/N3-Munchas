@@ -1,4 +1,4 @@
-const CACHE = 'n3-munchas-v13';
+const CACHE = 'n3-munchas-v14';
 // Caminhos relativos funcionam tanto em http://localhost:3000/ quanto em GitHub Pages (/N3-Munchas/)
 const INDEX = './index.html';
 const ASSETS = [
@@ -80,6 +80,9 @@ self.addEventListener('fetch', (e) => {
   // server-config.json é sempre buscado na rede (nunca do cache do SW),
   // para que a troca de servidor publicada no repositório valha na próxima abertura.
   if (url.pathname.endsWith('/server-config.json')) return;
+
+  // /health do monitor de conexão: sempre rede, sem passar pelo cache do SW.
+  if (url.pathname.endsWith('/health')) return;
 
   e.respondWith(
     caches.match(req).then((cached) => {

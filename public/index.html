@@ -118,15 +118,44 @@
     font-family: var(--font-display); font-weight: 400; font-size: 18px; line-height: 1.05;
     color: #f6ecd9; letter-spacing: .2px; white-space: nowrap;
   }
-  .brand-sub { display: flex; align-items: center; gap: 5px; font-size: 9.5px; font-weight: 800; color: #a9967c; line-height: 1; letter-spacing: .2px; }
-  .conn-dot {
-    width: 6px; height: 6px; border-radius: 50%; background: #7f7567; flex-shrink: 0;
-    box-shadow: 0 0 0 1.5px rgba(0, 0, 0, .35);
+  .brand-sub { display: flex; align-items: center; gap: 6px; font-size: 9.5px; font-weight: 800; color: #a9967c; line-height: 1; letter-spacing: .2px; }
+  .conn-pill {
+    appearance: none; -webkit-appearance: none; border: 1.5px solid #567345;
+    display: inline-flex; align-items: center; gap: 5px; height: 19px; padding: 0 7px 0 6px;
+    border-radius: 999px; background: #273a20; color: #e4f2d8;
+    font-family: var(--font-ui); font-size: 10px; font-weight: 900; line-height: 1;
+    letter-spacing: .2px; white-space: nowrap; cursor: pointer;
+    box-shadow: 0 1.5px 0 #0d0a07, inset 0 1px 0 rgba(255, 255, 255, .1);
+    transition: transform .06s, background .15s, border-color .15s;
   }
-  .conn-dot.online { background: var(--total); }
-  .conn-dot.connecting { background: var(--lvl-mid); animation: pulse 1s infinite; }
-  .conn-dot.offline { background: #7f7567; }
+  .conn-pill .conn-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; background: #b6a58e; box-shadow: 0 0 0 1.5px rgba(0, 0, 0, .3); }
+  .conn-pill.online { background: #273a20; border-color: #5e8a48; color: #e4f2d8; }
+  .conn-pill.online .conn-dot { background: #9fd47c; box-shadow: 0 0 6px rgba(159, 212, 124, .8); }
+  .conn-pill.connecting { background: #3b2f17; border-color: #806526; color: #f4e4b8; }
+  .conn-pill.connecting .conn-dot { background: var(--lvl-mid); animation: pulse 1s infinite; }
+  .conn-pill.offline { background: #4a1f1a; border-color: #a33c32; color: #ffd9d2; }
+  .conn-pill.offline .conn-dot { background: #ff7a68; box-shadow: 0 0 5px rgba(255, 122, 104, .65); }
+  .conn-pill.local { background: #2b241c; border-color: #67543f; color: #d8cbb8; }
+  .conn-pill.local .conn-dot { background: #b6a58e; }
+  .conn-pill:active { transform: translateY(1px); }
   @keyframes pulse { 50% { opacity: .35; } }
+
+  .conn-alert {
+    flex-shrink: 0; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 9px 14px; border: 0; border-bottom: 2px solid #3d120d;
+    background: linear-gradient(180deg, #a63429 0%, #7d241c 100%);
+    color: #fff3ec; font-family: var(--font-ui); font-size: 12.5px; font-weight: 900; line-height: 1.15;
+    letter-spacing: .1px; text-align: center; box-shadow: 0 3px 10px rgba(0, 0, 0, .35);
+    z-index: 60; cursor: pointer;
+  }
+  .conn-alert[hidden] { display: none; }
+  .conn-alert .ca-ico {
+    display: inline-grid; place-items: center; flex-shrink: 0; width: 17px; height: 17px; border-radius: 50%;
+    background: #fff3ec; color: #8b261d; font-size: 12px; font-weight: 900; line-height: 1;
+  }
+  .conn-alert.blocked { background: linear-gradient(180deg, #8a5a1c 0%, #633f12 100%); border-bottom-color: #2b1c08; }
+  .conn-alert.blocked .ca-ico { color: #6b420d; }
+  .conn-alert:active { filter: brightness(.92); }
 
   .t1-top .actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
   .t1-top button, .sq-btn, .wb-btn, .hdr-btn {
@@ -142,6 +171,12 @@
   .t1-top button svg { width: 15px; height: 15px; display: block; }
   .t1-top button.icon-btn { padding: 0; width: 34px; }
   .t1-top button.locked { color: #9d8d77; border-color: #3b2f24; background: #251e17; }
+  .t1-top button.conn-pill {
+    height: 22px; min-width: 0; padding: 0 8px 0 7px; border-radius: 999px; gap: 5px;
+    font-family: var(--font-ui); font-size: 10.5px; font-weight: 900; letter-spacing: .15px;
+    box-shadow: 0 1.5px 0 #0d0a07, inset 0 1px 0 rgba(255, 255, 255, .1);
+  }
+  .t1-top button.conn-pill:active { transform: translateY(1px); box-shadow: 0 1px 0 #0d0a07; }
   .t1-top button:active, .sq-btn:active, .wb-btn:active, .hdr-btn:active {
     transform: translateY(1px); box-shadow: 0 1px 0 #0c0907;
   }
@@ -948,6 +983,11 @@
   </symbol>
 </svg>
 
+<button id="connAlert" class="conn-alert" type="button" hidden>
+  <span class="ca-ico" aria-hidden="true">!</span>
+  <span id="connAlertText">Sem conexão com o servidor — toque para reconectar</span>
+</button>
+
 <div id="winBanner" class="win-banner" hidden>
   <svg class="wb-ico" aria-hidden="true"><use href="#i-crown"/></svg>
   <span class="wb-text" id="winBannerText">Vencedor da rodada!</span>
@@ -958,7 +998,7 @@
   <div class="t1-top">
     <div class="t1-title">
       <span class="title">N3 Munchas</span>
-      <span class="brand-sub"><span id="connDot" class="conn-dot offline" role="status" aria-label="Offline"></span><span id="rodadaLabel">Rodada 1</span></span>
+      <span class="brand-sub"><button id="connPill" class="conn-pill connecting" type="button" aria-label="Conectando ao servidor" title="Status da conexão"><span id="connDot" class="conn-dot connecting" aria-hidden="true"></span><span id="connPillText" role="status" aria-live="polite">Conectando</span></button><span id="rodadaLabel">Rodada 1</span></span>
     </div>
     <div class="actions">
       <button id="btnSettings" class="icon-btn" aria-label="Configurar servidor" title="Configurar servidor"><svg aria-hidden="true"><use href="#i-gear"/></svg></button>
@@ -1869,7 +1909,7 @@ function crownTag(p) {
 // ---------- Estado local ----------
 let players = [];
 let currentId = null;
-let status = 'offline'; // offline | connecting | online | blocked
+let status = 'connecting'; // offline | connecting | online | blocked
 let rodada = 1;
 let historico = [];
 let celebratedKey = '';
@@ -1901,8 +1941,15 @@ function loadLocal() {
 let ws = null;
 let wsUrl = null;
 let reconnectTimer = null;
+let connectTimer = null;
+let healthTimer = null;
+let healthChecking = false;
+let linkLost = false;
 let remoteConfigUrl = '';
 let remoteLanUrl = '';
+const HEALTH_INTERVAL_MS = 5000;
+const CONNECT_TIMEOUT_MS = 5000;
+const PROBE_TIMEOUT_MS = 4000;
 
 // Endereço publicado no repositório (public/server-config.json).
 // Retorna string (pode ser vazia), ou null quando está offline/sem o arquivo.
@@ -1972,10 +2019,11 @@ function resolveServerUrl() {
 }
 
 function statusLabel() {
+  const localOnly = status === 'offline' && !resolveServerUrl();
   return {
     online: 'conectado',
-    connecting: 'conectando…',
-    offline: 'offline',
+    connecting: linkLost ? 'reconectando…' : 'conectando…',
+    offline: localOnly ? 'offline (PWA local)' : 'sem conexão',
     blocked: 'bloqueado pelo navegador (HTTPS → ws://)',
   }[status] || status;
 }
@@ -1983,16 +2031,90 @@ function statusLabel() {
 function setStatus(next) {
   status = next;
   const dot = $('connDot');
-  dot.className = 'conn-dot ' + (next === 'blocked' ? 'offline' : next);
+  const pill = $('connPill');
+  const pillText = $('connPillText');
+  const alert = $('connAlert');
+  const alertText = $('connAlertText');
+  const noServer = next === 'offline' && !resolveServerUrl();
+  const visual = next === 'blocked' ? 'offline' : (noServer ? 'local' : next);
+  if (dot) dot.className = 'conn-dot ' + visual;
+  const short = next === 'connecting' && linkLost ? 'Reconectando'
+    : ({ online: 'Conectado', connecting: 'Conectando', offline: noServer ? 'Offline' : 'Sem conexão', blocked: 'Sem conexão' }[next] || next);
   const labels = {
     online: 'Conectado ao servidor',
-    connecting: 'Conectando ao servidor…',
-    offline: 'Offline (sem servidor)',
+    connecting: linkLost ? 'Sem conexão: reconectando ao servidor…' : 'Conectando ao servidor…',
+    offline: noServer ? 'Offline (PWA local, sem servidor configurado)' : 'Sem conexão com o servidor',
     blocked: 'Conexão bloqueada: página HTTPS não pode usar ws://',
   };
-  dot.title = labels[next] || '';
-  dot.setAttribute('aria-label', labels[next] || 'Status da conexão');
+  if (pill) {
+    pill.className = 'conn-pill ' + visual;
+    pill.dataset.status = next;
+    pill.title = labels[next] || 'Status da conexão';
+    pill.setAttribute('aria-label', (labels[next] || 'Status da conexão') + '. Toque para ' + (next === 'online' ? 'ver o servidor' : 'conectar'));
+  }
+  if (pillText) pillText.textContent = short;
+  if (alert) {
+    const showAlert = next === 'blocked' || (next === 'connecting' && linkLost) || (next === 'offline' && !noServer);
+    alert.hidden = !showAlert;
+    alert.classList.toggle('blocked', next === 'blocked');
+    if (alertText) {
+      if (next === 'blocked') alertText.textContent = 'Conexão bloqueada nesta página — toque para configurar o servidor';
+      else if (next === 'connecting' && linkLost) alertText.textContent = 'Sem conexão com o servidor — reconectando…';
+      else alertText.textContent = 'Sem conexão com o servidor — toque para reconectar';
+    }
+  }
   updateServerNote();
+}
+
+// URL de /health derivada do servidor WebSocket atual (os servidores Node e Android já expõem /health).
+function healthUrlFor(wsCandidate) {
+  if (!wsCandidate) return null;
+  try {
+    const u = new URL(wsCandidate);
+    if (u.protocol === 'ws:') u.protocol = 'http:';
+    else if (u.protocol === 'wss:') u.protocol = 'https:';
+    else return null;
+    // Página HTTPS não pode buscar http:// (conteúdo misto): nesse caso depende do onclose/erro do WS.
+    if (location.protocol === 'https:' && u.protocol === 'http:') return null;
+    u.pathname = '/health';
+    u.search = '';
+    u.hash = '';
+    return u.toString();
+  } catch (e) {
+    return null;
+  }
+}
+
+// Testa se o servidor ainda responde. Detecta Wi-Fi caído mesmo quando o WebSocket fica meio-aberto.
+async function probeServer(timeoutMs) {
+  const target = healthUrlFor(wsUrl);
+  if (!target) return true; // sem como testar (ou conteúdo misto): confia no WebSocket
+  let sameOrigin = false;
+  try { sameOrigin = new URL(target).origin === location.origin; } catch (e) { sameOrigin = false; }
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => { try { ctrl.abort(); } catch (e) { /* ignora */ } }, timeoutMs || PROBE_TIMEOUT_MS);
+  try {
+    const url = target + '?_=' + Date.now();
+    const res = await fetch(url, sameOrigin
+      ? { cache: 'no-store', signal: ctrl.signal }
+      : { mode: 'no-cors', cache: 'no-store', signal: ctrl.signal });
+    // 502/503/504 = o proxy/servidor não alcançou o anfitrião. 404 = servidor respondeu (sem rota /health).
+    if (sameOrigin && (res.status === 502 || res.status === 503 || res.status === 504)) return false;
+    return true;
+  } catch (e) {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function markConnectionLost(showBannerToast) {
+  const wasOnline = status === 'online';
+  linkLost = true;
+  disconnectWS();
+  setStatus('offline');
+  if (showBannerToast && wasOnline) showToast('Sem conexão com o servidor. Tentando reconectar…');
+  scheduleReconnect();
 }
 
 function updateServerNote() {
@@ -2018,9 +2140,20 @@ function updateServerNote() {
   note.hidden = false;
 }
 
+function stopHeartbeat() {
+  if (healthTimer) {
+    clearInterval(healthTimer);
+    healthTimer = null;
+  }
+  healthChecking = false;
+}
+
 function disconnectWS() {
   clearTimeout(reconnectTimer);
   reconnectTimer = null;
+  clearTimeout(connectTimer);
+  connectTimer = null;
+  stopHeartbeat();
   if (ws) {
     ws.onopen = null;
     ws.onmessage = null;
@@ -2031,11 +2164,26 @@ function disconnectWS() {
   }
 }
 
-function scheduleReconnect() {
+function scheduleReconnect(delay) {
   clearTimeout(reconnectTimer);
   reconnectTimer = setTimeout(() => {
+    reconnectTimer = null;
     if (!ws) connectWS();
-  }, 2000);
+  }, delay || 2000);
+}
+
+function startHeartbeat(socket) {
+  stopHeartbeat();
+  healthTimer = setInterval(async () => {
+    if (ws !== socket || socket.readyState !== WebSocket.OPEN || healthChecking) return;
+    healthChecking = true;
+    const ok = await probeServer(PROBE_TIMEOUT_MS);
+    healthChecking = false;
+    if (!ok && ws === socket && socket.readyState === WebSocket.OPEN) {
+      linkLost = true;
+      markConnectionLost(true);
+    }
+  }, HEALTH_INTERVAL_MS);
 }
 
 function connectWS() {
@@ -2043,10 +2191,12 @@ function connectWS() {
   const url = resolveServerUrl();
   wsUrl = url;
   if (!url) {
+    linkLost = false;
     setStatus('offline');
     return;
   }
   if (location.protocol === 'https:' && url.startsWith('ws://') && !isLoopbackWs(url)) {
+    linkLost = true;
     setStatus('blocked');
     console.warn('N3 Munchas: o navegador bloqueia ws:// em páginas HTTPS. Use wss:// ou abra o app em http://IP_DO_ANFITRIAO:3000.');
     return;
@@ -2056,6 +2206,7 @@ function connectWS() {
   try {
     socket = new WebSocket(url);
   } catch (e) {
+    linkLost = true;
     setStatus('offline');
     scheduleReconnect();
     return;
@@ -2063,9 +2214,23 @@ function connectWS() {
   ws = socket;
   setStatus('connecting');
 
+  connectTimer = setTimeout(() => {
+    if (ws !== socket || socket.readyState !== WebSocket.CONNECTING) return;
+    linkLost = true;
+    disconnectWS();
+    setStatus('offline');
+    scheduleReconnect();
+  }, CONNECT_TIMEOUT_MS);
+
   socket.onopen = () => {
     if (ws !== socket) return;
+    clearTimeout(connectTimer);
+    connectTimer = null;
+    const wasLost = linkLost;
+    linkLost = false;
     setStatus('online');
+    startHeartbeat(socket);
+    if (wasLost) showToast('Conexão restaurada com o servidor');
   };
 
   socket.onmessage = (e) => {
@@ -2079,12 +2244,53 @@ function connectWS() {
 
   socket.onclose = () => {
     if (ws !== socket) return;
+    const wasOnline = status === 'online';
     ws = null;
+    clearTimeout(connectTimer);
+    connectTimer = null;
+    stopHeartbeat();
+    linkLost = true;
     setStatus('offline');
+    if (wasOnline) showToast('Sem conexão com o servidor. Tentando reconectar…');
     scheduleReconnect();
   };
 
   socket.onerror = () => { /* o onclose cuida da reconexão */ };
+}
+
+function handleConnectionAction() {
+  if (status === 'online') {
+    showToast('Conectado ao servidor');
+    return;
+  }
+  if (status === 'blocked' || !resolveServerUrl()) {
+    openSettings();
+    return;
+  }
+  linkLost = true;
+  connectWS();
+}
+
+function checkConnectionOnResume() {
+  if (!resolveServerUrl()) {
+    setStatus('offline');
+    return;
+  }
+  if (status === 'blocked') return;
+  if (!ws) {
+    connectWS();
+    return;
+  }
+  if (ws.readyState === WebSocket.OPEN && !healthChecking) {
+    healthChecking = true;
+    probeServer(3000).then((ok) => {
+      healthChecking = false;
+      if (!ok && ws && ws.readyState === WebSocket.OPEN) {
+        linkLost = true;
+        markConnectionLost(true);
+      }
+    });
+  }
 }
 
 function syncState() {
@@ -2937,6 +3143,8 @@ function init() {
 
   $('btnSettings').addEventListener('click', openSettings);
   $('btnRanking').addEventListener('click', () => go('t3'));
+  $('connPill').addEventListener('click', handleConnectionAction);
+  $('connAlert').addEventListener('click', handleConnectionAction);
   $('btnBack2').addEventListener('click', () => go('t1'));
   $('btnBack3').addEventListener('click', () => go('t1'));
   $('btnEdit').addEventListener('click', () => openEdit(currentId));
@@ -3036,8 +3244,22 @@ function init() {
     if (value !== null) remoteConfigUrl = value;
     connectWS();
   });
-  document.addEventListener('visibilitychange', refreshRemoteConfig);
-  window.addEventListener('online', refreshRemoteConfig);
+  // Ao voltar para o app ou recuperar a rede, atualiza a configuração e testa/reconecta na hora.
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') return;
+    refreshRemoteConfig().then(checkConnectionOnResume);
+  });
+  window.addEventListener('online', () => {
+    refreshRemoteConfig().then(checkConnectionOnResume);
+  });
+  window.addEventListener('offline', () => {
+    if (!resolveServerUrl()) return;
+    linkLost = true;
+    markConnectionLost(true);
+  });
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) refreshRemoteConfig().then(checkConnectionOnResume);
+  });
 
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(() => {});

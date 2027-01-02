@@ -1,0 +1,8 @@
+{
+  "versionCode": 3,
+  "versionName": "1.2.0",
+  "apkUrl": "n3-munchas-servidor.apk",
+  "sha256": "469674222af7e22a9388d8165ae3e7ff823445453dbb758f069939a379706dee",
+  "size": 955423,
+  "notes": "Indicador de conexão com alerta e reconexão. Atualização do app pelo próprio app."
+}
