@@ -149,11 +149,23 @@
 
   /* ---------- Tela 1: mesa / cartas de jogador ---------- */
   .grid {
-    flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr;
+    flex: 1; min-height: 0; display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px; padding: 8px; background: transparent;
   }
-  .grid.mode-4 { grid-template-rows: repeat(2, 1fr); }
-  .grid.mode-8 { grid-template-rows: repeat(4, 1fr); gap: 6px; padding: 6px; }
+  .grid.count-1, .grid.count-2 { grid-template-columns: minmax(0, 1fr); }
+  .grid.count-1 { grid-template-rows: minmax(0, 1fr); }
+  .grid.count-2 { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  .grid.count-3 { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  .grid.count-3 .slot:nth-child(3) { grid-column: 1 / -1; }
+  .grid.count-4 { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  .grid.count-5, .grid.count-6 { grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 7px; padding: 7px; }
+  .grid.count-7, .grid.count-8 { grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 6px; }
+  .grid.count-5 .slot:last-child, .grid.count-7 .slot:last-child { grid-column: 1 / -1; }
+  .grid-empty {
+    grid-column: 1 / -1; display: grid; place-items: center; padding: 24px;
+    color: var(--muted); font-weight: 800; text-align: center;
+  }
 
   .slot {
     position: relative; min-height: 0; overflow: hidden; display: flex; flex-direction: column;
@@ -244,33 +256,80 @@
     .score-row .val { font-size: 48px; }
   }
 
-  /* Modo 8: quatro linhas compactas, mesma linguagem de carta */
-  .grid.mode-8 .slot { padding: 6px 7px 6px; border-radius: 11px; box-shadow: 0 3px 0 #0d0a07, inset 0 1px 0 rgba(255, 255, 255, .06); }
-  .grid.mode-8 .slot::after { inset: 3px; border-radius: 7px; }
-  .grid.mode-8 .slot:not(.empty)::before { height: 4px; }
-  .grid.mode-8 .slot-top, .grid.mode-8 .slot .top { gap: 5px; }
-  .grid.mode-8 .slot:not(.empty) .top { flex-direction: row; justify-content: flex-start; align-items: center; gap: 6px; text-align: left; }
-  .grid.mode-8 .slot:not(.empty) .top .nm { flex: 1; justify-content: flex-start; }
-  .grid.mode-8 .slot .slot-sprite { width: 48px; height: 48px; border-radius: 10px; }
-  .grid.mode-8 .slot .slot-sprite .sprite-canvas { width: 32px; height: 32px; }
-  .grid.mode-8 .slot .slot-sprite .sprite-fallback { font-size: 21px; }
-  .grid.mode-8 .slot .slot-sprite::before { width: 30px; height: 30px; margin: -15px 0 0 -15px; border-width: 1.5px; }
-  .grid.mode-8 .slot .ic { width: 24px; height: 24px; font-size: 12px; border-width: 1.5px; }
-  .grid.mode-8 .slot .sex-tag { width: 12px; height: 12px; font-size: 7px; right: -3px; bottom: -3px; border-width: 1px; }
-  .grid.mode-8 .slot .nm { font-size: 14px; line-height: 1.1; gap: 3px; }
-  .grid.mode-8 .slot .crown { width: 12px; height: 12px; }
-  .grid.mode-8 .slot.empty .ic { width: 22px; height: 22px; font-size: 11px; }
-  .grid.mode-8 .slot.empty .nm { font-size: 9.5px; }
-  .grid.mode-8 .slot.empty .empty-hint { gap: 1px; }
-  .grid.mode-8 .slot.empty .empty-lbl { font-size: 7.5px; }
-  .grid.mode-8 .slot.empty .empty-sub { font-size: 9px; }
-  .grid.mode-8 .slot-stats { padding: 2px 0 1px; }
-  .grid.mode-8 .stat { flex-direction: row; justify-content: center; gap: 4px; }
-  .grid.mode-8 .stat-lbl { font-size: 8px; }
-  .grid.mode-8 .stat-val { font-size: 24px; }
-  .grid.mode-8 .score-row { padding-top: 3px; margin-top: 1px; gap: 6px; border-top-width: 1px; }
-  .grid.mode-8 .score-row .lbl { font-size: 11px; letter-spacing: .45px; }
-  .grid.mode-8 .score-row .val { font-size: 29px; }
+  /* 5–6 jogadores: 2 colunas em 3 linhas, cartas médias */
+  .grid.medium .slot { padding: 8px 9px; border-radius: 12px; }
+  .grid.medium .slot::after { inset: 3px; border-radius: 8px; }
+  .grid.medium .slot:not(.empty)::before { height: 4px; }
+  .grid.medium .slot:not(.empty) .top { flex-direction: row; justify-content: flex-start; align-items: center; gap: 7px; text-align: left; }
+  .grid.medium .slot:not(.empty) .top .nm { flex: 1; justify-content: flex-start; font-size: 16px; line-height: 1.1; }
+  .grid.medium .slot .slot-sprite { width: 64px; height: 64px; border-radius: 12px; }
+  .grid.medium .slot .slot-sprite .sprite-canvas { width: 48px; height: 48px; }
+  .grid.medium .slot .slot-sprite .sprite-fallback { font-size: 28px; }
+  .grid.medium .slot .slot-sprite::before { width: 36px; height: 36px; margin: -18px 0 0 -18px; }
+  .grid.medium .slot .sex-tag { width: 13px; height: 13px; font-size: 7.5px; right: -4px; bottom: -4px; }
+  .grid.medium .slot .nm { font-size: 16px; line-height: 1.1; gap: 3px; }
+  .grid.medium .slot .crown { width: 14px; height: 14px; }
+  .grid.medium .slot-stats { padding: 3px 0 1px; }
+  .grid.medium .stat { flex-direction: row; justify-content: center; gap: 4px; }
+  .grid.medium .stat-lbl { font-size: 10px; }
+  .grid.medium .stat-val { font-size: 32px; }
+  .grid.medium .score-row { padding-top: 5px; margin-top: 2px; gap: 7px; border-top-width: 1px; }
+  .grid.medium .score-row .lbl { font-size: 12px; letter-spacing: .5px; }
+  .grid.medium .score-row .val { font-size: 38px; }
+
+  /* 7–8 jogadores: quatro linhas compactas, mesma linguagem de carta */
+  .grid.dense .slot { padding: 6px 7px 6px; border-radius: 11px; box-shadow: 0 3px 0 #0d0a07, inset 0 1px 0 rgba(255, 255, 255, .06); }
+  .grid.dense .slot::after { inset: 3px; border-radius: 7px; }
+  .grid.dense .slot:not(.empty)::before { height: 4px; }
+  .grid.dense .slot:not(.empty) .top { flex-direction: row; justify-content: flex-start; align-items: center; gap: 6px; text-align: left; }
+  .grid.dense .slot:not(.empty) .top .nm { flex: 1; justify-content: flex-start; }
+  .grid.dense .slot .slot-sprite { width: 48px; height: 48px; border-radius: 10px; }
+  .grid.dense .slot .slot-sprite .sprite-canvas { width: 32px; height: 32px; }
+  .grid.dense .slot .slot-sprite .sprite-fallback { font-size: 21px; }
+  .grid.dense .slot .slot-sprite::before { width: 30px; height: 30px; margin: -15px 0 0 -15px; border-width: 1.5px; }
+  .grid.dense .slot .sex-tag { width: 12px; height: 12px; font-size: 7px; right: -3px; bottom: -3px; border-width: 1px; }
+  .grid.dense .slot .nm { font-size: 14px; line-height: 1.1; gap: 3px; }
+  .grid.dense .slot .crown { width: 12px; height: 12px; }
+  .grid.dense .slot-stats { padding: 2px 0 1px; }
+  .grid.dense .stat { flex-direction: row; justify-content: center; gap: 4px; }
+  .grid.dense .stat-lbl { font-size: 8px; }
+  .grid.dense .stat-val { font-size: 24px; }
+  .grid.dense .score-row { padding-top: 3px; margin-top: 1px; gap: 6px; border-top-width: 1px; }
+  .grid.dense .score-row .lbl { font-size: 11px; letter-spacing: .45px; }
+  .grid.dense .score-row .val { font-size: 29px; }
+
+  /* Última carta ímpar (5 ou 7 jogadores): faixa horizontal ocupando a linha toda */
+  .grid .slot.slot-wide {
+    display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) auto;
+    grid-template-areas: "top stats score"; align-items: center; column-gap: 10px;
+  }
+  .slot.slot-wide .top { grid-area: top; min-width: 0; }
+  .slot.slot-wide .slot-stats { grid-area: stats; padding: 0; min-width: 0; }
+  .slot.slot-wide .score-row {
+    grid-area: score; align-self: stretch; justify-content: center; margin: 0;
+    padding: 0 0 0 10px; gap: 2px; border-top: 0;
+    border-left: 1.5px dashed var(--pc-line, var(--border));
+    flex-direction: column; align-items: center;
+  }
+
+  @media (max-height: 640px) {
+    .grid.medium .slot { padding: 5px 7px; }
+    .grid.medium .slot:not(.empty) .top { gap: 5px; }
+    .grid.medium .slot:not(.empty) .top .nm { font-size: 14px; }
+    .grid.medium .slot .slot-sprite { width: 48px; height: 48px; border-radius: 10px; }
+    .grid.medium .slot .slot-sprite .sprite-canvas { width: 32px; height: 32px; }
+    .grid.medium .slot .slot-sprite .sprite-fallback { font-size: 21px; }
+    .grid.medium .slot .slot-sprite::before { width: 30px; height: 30px; margin: -15px 0 0 -15px; border-width: 1.5px; }
+    .grid.medium .slot .sex-tag { width: 12px; height: 12px; font-size: 7px; right: -3px; bottom: -3px; border-width: 1px; }
+    .grid.medium .slot .nm { font-size: 14px; }
+    .grid.medium .slot .crown { width: 12px; height: 12px; }
+    .grid.medium .slot-stats { padding: 1px 0 0; }
+    .grid.medium .stat-lbl { font-size: 8px; }
+    .grid.medium .stat-val { font-size: 26px; }
+    .grid.medium .score-row { padding-top: 3px; margin-top: 1px; }
+    .grid.medium .score-row .lbl { font-size: 11px; }
+    .grid.medium .score-row .val { font-size: 32px; }
+  }
 
   /* ---------- Tela 2: foco no jogador ---------- */
   .active-header {
@@ -903,11 +962,10 @@
     </div>
     <div class="actions">
       <button id="btnSettings" class="icon-btn" aria-label="Configurar servidor" title="Configurar servidor"><svg aria-hidden="true"><use href="#i-gear"/></svg></button>
-      <button id="btnMode" title="Alternar entre 4 e 8 espaços">Modo 8</button>
       <button id="btnRanking">Ranking</button>
     </div>
   </div>
-  <div id="grid" class="grid mode-4"></div>
+  <div id="grid" class="grid count-4 roomy"></div>
 </section>
 
 <section id="t2" class="screen">
@@ -1811,7 +1869,6 @@ function crownTag(p) {
 // ---------- Estado local ----------
 let players = [];
 let currentId = null;
-let mode8 = false;
 let status = 'offline'; // offline | connecting | online | blocked
 let rodada = 1;
 let historico = [];
@@ -1820,7 +1877,7 @@ let confirmCallback = null;
 
 function saveLocal() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ players, mode8, rodada, historico }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ players, rodada, historico }));
   } catch (e) { /* armazenamento indisponível */ }
 }
 
@@ -1832,7 +1889,6 @@ function loadLocal() {
     if (!list) return null;
     return {
       players: list,
-      mode8: !!raw.mode8,
       rodada: normalizeRodada(raw.rodada),
       historico: normalizeHistorico(raw.historico),
     };
@@ -2063,8 +2119,6 @@ function ensureCurrent() {
   if (!act.some((p) => p.id === currentId)) currentId = act[0]?.id ?? null;
 }
 
-function isEight() { return mode8 || activePlayers().length > 4; }
-
 function sortByRank(list) {
   // Ordenação: Level DESC, depois Força DESC (sort estável preserva empates)
   return [...list].sort((a, b) => b.level - a.level || b.forca - a.forca);
@@ -2074,19 +2128,8 @@ function sortedPlayers(list = players) {
   return sortByRank(list);
 }
 
-function updateModeButton() {
-  const eight = isEight();
-  const activeCount = activePlayers().length;
-  const btn = $('btnMode');
-  btn.textContent = eight ? 'Modo 4' : 'Modo 8';
-  btn.classList.toggle('locked', activeCount > 4);
-  btn.title = activeCount > 4 ? 'Com mais de 4 jogadores habilitados o modo é 8' : (eight ? 'Mostrar 4 espaços' : 'Mostrar 8 espaços');
-  $('grid').className = 'grid ' + (eight ? 'mode-8' : 'mode-4');
-}
-
 function renderAll() {
   ensureCurrent();
-  updateModeButton();
   const roundLabel = $('rodadaLabel');
   if (roundLabel) roundLabel.textContent = `Rodada ${rodada}`;
   renderGrid();
@@ -2096,28 +2139,26 @@ function renderAll() {
 }
 
 function renderGrid() {
-  const slots = isEight() ? 8 : 4;
   const act = activePlayers();
-  let html = '';
-  for (let i = 0; i < slots; i++) {
-    const p = act[i];
-    if (p) {
-      html += `<div class="slot" data-id="${esc(p.id)}" style="${styleAttr(p)}" role="button" tabindex="0" aria-label="${esc(p.nome)}: Level ${p.level}, Força ${p.forca}, Total ${total(p)}">
+  const count = act.length;
+  const grid = $('grid');
+  if (!count) {
+    grid.className = 'grid count-0 roomy';
+    grid.innerHTML = '<div class="grid-empty">Nenhum jogador habilitado. Use o Ranking para ativar alguém.</div>';
+    return;
+  }
+  const density = count >= 7 ? 'dense' : count >= 5 ? 'medium' : 'roomy';
+  grid.className = `grid count-${count} ${density}`;
+  const wideLast = (count === 5 || count === 7) ? count - 1 : -1;
+  const html = act.map((p, i) => `<div class="slot${i === wideLast ? ' slot-wide' : ''}" data-id="${esc(p.id)}" style="${styleAttr(p)}" role="button" tabindex="0" aria-label="${esc(p.nome)}: Level ${p.level}, Força ${p.forca}, Total ${total(p)}">
         <div class="top">${slotPortrait(p)}<div class="nm"><span class="nm-text">${esc(p.nome)}</span>${crownTag(p)}</div></div>
         <div class="slot-stats">
           <div class="stat kpi-item lv"><span class="stat-lbl lbl">Level</span><span class="stat-val val" style="color:${levelColor(p.level)}">${p.level}</span></div>
           <div class="stat kpi-item f"><span class="stat-lbl lbl">Força</span><span class="stat-val val">${p.forca}</span></div>
         </div>
         <div class="score-row kpi-item tt"><span class="lbl">Total</span><span class="val">${total(p)}</span></div>
-      </div>`;
-    } else {
-      html += `<div class="slot empty" data-empty="1" role="button" tabindex="0" aria-label="Habilitar jogadores no Ranking">
-        <div class="top"><div class="ic">＋</div><div class="nm"><span class="nm-text">Habilitar no Ranking</span></div></div>
-        <div class="empty-hint"><span class="empty-lbl">Jogador desabilitado</span><span class="empty-sub">Toque para abrir</span></div>
-      </div>`;
-    }
-  }
-  $('grid').innerHTML = html;
+      </div>`).join('');
+  grid.innerHTML = html;
   paintSlotSprites();
 }
 
@@ -2260,17 +2301,6 @@ function go(id) {
 function select(id) {
   currentId = id;
   go('t2');
-}
-
-function toggleMode() {
-  if (activePlayers().length > 4) {
-    showToast('Com mais de 4 jogadores habilitados o modo é 8');
-    return;
-  }
-  mode8 = !mode8;
-  saveLocal();
-  updateModeButton();
-  renderGrid();
 }
 
 // Jogadores são fixos: o botão ON/OFF do Ranking (e do modal) só habilita/desabilita a exibição
@@ -2898,7 +2928,6 @@ function init() {
   const local = loadLocal();
   if (local) {
     players = local.players;
-    mode8 = local.mode8;
     rodada = local.rodada;
     historico = local.historico;
   } else {
@@ -2907,7 +2936,6 @@ function init() {
   ensureCurrent();
 
   $('btnSettings').addEventListener('click', openSettings);
-  $('btnMode').addEventListener('click', toggleMode);
   $('btnRanking').addEventListener('click', () => go('t3'));
   $('btnBack2').addEventListener('click', () => go('t1'));
   $('btnBack3').addEventListener('click', () => go('t1'));
@@ -2941,7 +2969,6 @@ function init() {
   $('serverInput').addEventListener('input', () => $('serverInput').setCustomValidity(''));
 
   const handleGrid = (e) => {
-    if (e.target.closest('[data-empty]')) { go('t3'); return; }
     const slot = e.target.closest('.slot[data-id]');
     if (slot) select(slot.dataset.id);
   };
