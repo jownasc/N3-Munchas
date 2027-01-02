@@ -169,6 +169,10 @@
     content: ""; position: absolute; inset: 4px; border-radius: 9px; pointer-events: none;
     border: 1px solid rgba(255, 255, 255, .055);
   }
+  .slot:not(.empty)::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px;
+    background: var(--pc, #d4a64a); pointer-events: none; z-index: 1;
+  }
   .slot:active { transform: translateY(2px); box-shadow: 0 2px 0 #0d0a07, inset 0 1px 0 rgba(255, 255, 255, .07); }
   .slot.empty {
     background-color: #1b1611; border-color: #45372a; border-style: dashed;
@@ -189,7 +193,7 @@
   .slot .top { display: flex; align-items: center; gap: 8px; min-width: 0; flex-shrink: 0; }
   .slot .nm {
     flex: 1; min-width: 0; display: flex; align-items: center; gap: 4px;
-    font-size: 14.5px; font-weight: 800; color: #f6ecd9; letter-spacing: .1px;
+    font-size: 19px; line-height: 1.1; font-weight: 800; color: #f6ecd9; letter-spacing: .1px;
   }
   .slot .nm-text { min-width: 0; }
   .slot-stats {
@@ -198,7 +202,7 @@
   }
   .slot .kpi-item { min-width: 0; min-height: 0; }
   .stat { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; }
-  .stat + .stat { border-left: 1.5px dashed var(--pc-bd, var(--border)); }
+  .stat + .stat { border-left: 1.5px dashed var(--pc-line, var(--border)); }
   .stat-lbl { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: .25px; line-height: 1; }
   .stat-val {
     font-family: var(--font-display); font-weight: 400; line-height: .95;
@@ -206,12 +210,15 @@
   }
   .stat-val.f { color: var(--forca); }
   .score-row {
-    flex-shrink: 0; display: flex; align-items: baseline; justify-content: center; gap: 9px;
-    border-top: 1.5px dashed var(--pc-bd, var(--border)); padding-top: 7px; margin-top: 4px;
+    flex-shrink: 0; display: flex; align-items: baseline; justify-content: center; gap: 10px;
+    border-top: 1.5px dashed var(--pc-line, var(--border)); padding-top: 8px; margin-top: 4px;
   }
-  .score-row .lbl { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: .25px; }
+  .score-row .lbl {
+    font-size: 14.5px; font-weight: 800; color: #d8c7ac; letter-spacing: .6px;
+    text-transform: uppercase;
+  }
   .score-row .val {
-    font-family: var(--font-display); font-weight: 400; font-size: 43px; line-height: .9;
+    font-family: var(--font-display); font-weight: 400; font-size: 56px; line-height: .9;
     color: var(--total); font-variant-numeric: tabular-nums;
   }
 
@@ -232,11 +239,15 @@
   @media (max-height: 640px) {
     .slot .slot-sprite { width: 74px; height: 74px; }
     .slot .slot-sprite::before { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
+    .slot .nm { font-size: 17px; }
+    .score-row .lbl { font-size: 13px; }
+    .score-row .val { font-size: 48px; }
   }
 
   /* Modo 8: quatro linhas compactas, mesma linguagem de carta */
   .grid.mode-8 .slot { padding: 6px 7px 6px; border-radius: 11px; box-shadow: 0 3px 0 #0d0a07, inset 0 1px 0 rgba(255, 255, 255, .06); }
   .grid.mode-8 .slot::after { inset: 3px; border-radius: 7px; }
+  .grid.mode-8 .slot:not(.empty)::before { height: 4px; }
   .grid.mode-8 .slot-top, .grid.mode-8 .slot .top { gap: 5px; }
   .grid.mode-8 .slot:not(.empty) .top { flex-direction: row; justify-content: flex-start; align-items: center; gap: 6px; text-align: left; }
   .grid.mode-8 .slot:not(.empty) .top .nm { flex: 1; justify-content: flex-start; }
@@ -246,7 +257,7 @@
   .grid.mode-8 .slot .slot-sprite::before { width: 30px; height: 30px; margin: -15px 0 0 -15px; border-width: 1.5px; }
   .grid.mode-8 .slot .ic { width: 24px; height: 24px; font-size: 12px; border-width: 1.5px; }
   .grid.mode-8 .slot .sex-tag { width: 12px; height: 12px; font-size: 7px; right: -3px; bottom: -3px; border-width: 1px; }
-  .grid.mode-8 .slot .nm { font-size: 11px; gap: 3px; }
+  .grid.mode-8 .slot .nm { font-size: 14px; line-height: 1.1; gap: 3px; }
   .grid.mode-8 .slot .crown { width: 12px; height: 12px; }
   .grid.mode-8 .slot.empty .ic { width: 22px; height: 22px; font-size: 11px; }
   .grid.mode-8 .slot.empty .nm { font-size: 9.5px; }
@@ -257,9 +268,9 @@
   .grid.mode-8 .stat { flex-direction: row; justify-content: center; gap: 4px; }
   .grid.mode-8 .stat-lbl { font-size: 8px; }
   .grid.mode-8 .stat-val { font-size: 24px; }
-  .grid.mode-8 .score-row { padding-top: 3px; margin-top: 1px; gap: 5px; border-top-width: 1px; }
-  .grid.mode-8 .score-row .lbl { font-size: 8px; }
-  .grid.mode-8 .score-row .val { font-size: 21px; }
+  .grid.mode-8 .score-row { padding-top: 3px; margin-top: 1px; gap: 6px; border-top-width: 1px; }
+  .grid.mode-8 .score-row .lbl { font-size: 11px; letter-spacing: .45px; }
+  .grid.mode-8 .score-row .val { font-size: 29px; }
 
   /* ---------- Tela 2: foco no jogador ---------- */
   .active-header {
@@ -290,7 +301,7 @@
   }
   .kpi-top {
     display: flex; align-items: center; gap: 11px; margin: 0 0 9px; padding: 0 0 9px;
-    border-bottom: 1.5px dashed var(--pc-bd, var(--border));
+    border-bottom: 1.5px dashed var(--pc-line, var(--border));
   }
   .sprite-box {
     --fx-rgb: 182, 165, 142; --fx-hot-rgb: 210, 199, 185;
@@ -399,7 +410,7 @@
   }
   .board-grid { display: grid; grid-template-columns: 1fr 1fr; }
   .kpi-col { display: flex; flex-direction: column; align-items: center; padding: 0 6px; min-width: 0; }
-  .kpi-col + .kpi-col { border-left: 1.5px dashed var(--pc-bd, var(--border)); }
+  .kpi-col + .kpi-col { border-left: 1.5px dashed var(--pc-line, var(--border)); }
   .kpi-col .stat-lbl { font-size: 12px; letter-spacing: .2px; }
   .stat-big {
     font-family: var(--font-display); font-weight: 400; font-size: 68px; line-height: 1;
@@ -420,7 +431,7 @@
   .ctrl-pair button:active { transform: translateY(2px); box-shadow: 0 1px 0 #0c0907; }
   .total-zone {
     margin-top: 10px; padding-top: 8px; display: flex; align-items: baseline; justify-content: center; gap: 10px;
-    border-top: 2px dashed var(--pc-bd, var(--border));
+    border-top: 2px dashed var(--pc-line, var(--border));
   }
   .total-zone .lbl { font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: .3px; }
   .total-zone .val {
@@ -1125,18 +1136,18 @@ function sexoFromRaw(item) {
   if (key === '♂') return 'm';
   return '';
 }
-// Cores base dos jogadores: fogem das cores semânticas do texto (azul/âmbar/vermelho
-// de Level, terracota de Força e verde-oliva de Total). São usadas só em fundo/contorno,
-// em tons suaves (misturadas ao fundo escuro) para não cansar a vista.
+// Cores base dos jogadores: 8 matizes bem separados no círculo cromático.
+// Os IDs são preservados porque o servidor (Node e Android) aceita só estes 8 valores;
+// o nome visível acompanha o novo matiz mesmo quando o ID antigo tinha outro nome.
 const CORES = [
-  { id: 'violeta', nome: 'Violeta', hex: '#a78bfa' },
-  { id: 'ciano', nome: 'Ciano', hex: '#22d3ee' },
-  { id: 'rosa', nome: 'Rosa', hex: '#f472b6' },
-  { id: 'lima', nome: 'Lima', hex: '#a3e635' },
-  { id: 'magenta', nome: 'Magenta', hex: '#e879f9' },
-  { id: 'turquesa', nome: 'Turquesa', hex: '#2dd4bf' },
-  { id: 'indigo', nome: 'Índigo', hex: '#818cf8' },
-  { id: 'perola', nome: 'Pérola', hex: '#e2e8f0' },
+  { id: 'violeta', nome: 'Violeta', hex: '#a878ff' },
+  { id: 'ciano', nome: 'Ciano', hex: '#2fd0ff' },
+  { id: 'rosa', nome: 'Rosa', hex: '#ff70d0' },
+  { id: 'lima', nome: 'Lima', hex: '#b9ea3c' },
+  { id: 'magenta', nome: 'Laranja', hex: '#ff9838' },
+  { id: 'turquesa', nome: 'Verde', hex: '#35d98a' },
+  { id: 'indigo', nome: 'Vermelho', hex: '#ff5252' },
+  { id: 'perola', nome: 'Pérola', hex: '#f0f4f8' },
 ];
 const COR_IDS = CORES.map((c) => c.id);
 const MAX_PLAYERS = 8;
@@ -1221,17 +1232,18 @@ function mixHex(top, base, amount) {
   return '#' + part(0) + part(1) + part(2);
 }
 
-// Variáveis CSS da identidade do jogador: fundo tingido + contornos (texto não muda).
-// Proporções baixas = visual suave, sem "golpe no rosto", mas ainda distinguível de longe.
+// Variáveis CSS da identidade do jogador: faixa/barra vivas, contorno forte e
+// fundo tingido o bastante para separar as cores de longe sem atrapalhar a leitura.
 function colorVars(p) {
   const hex = colorOf(p.cor).hex;
   return {
     '--pc': hex,
-    '--pc-bg': mixHex(hex, '#1d1711', 0.20),
-    '--pc-soft': mixHex(hex, '#1f1913', 0.24),
-    '--pc-row': mixHex(hex, '#1c1712', 0.10),
-    '--pc-bd': mixHex(hex, '#34281d', 0.50),
-    '--pc-bar': mixHex(hex, '#1c1712', 0.70),
+    '--pc-bg': mixHex(hex, '#1a1511', 0.26),
+    '--pc-soft': mixHex(hex, '#1b1612', 0.34),
+    '--pc-row': mixHex(hex, '#1a1511', 0.14),
+    '--pc-bd': mixHex(hex, '#2b2219', 0.82),
+    '--pc-line': mixHex(hex, '#34281d', 0.46),
+    '--pc-bar': mixHex(hex, '#1c1712', 0.86),
   };
 }
 
